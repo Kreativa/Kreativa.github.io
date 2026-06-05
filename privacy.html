@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy — Kreativa Tech</title>
+    <meta name="description" content="Kreativa Tech Privacy Policy. How we collect, use, and protect your personal data. GDPR and CCPA compliant.">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/logos/favicon/favicon-32x32.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .legal-hero { padding: calc(var(--nav-height) + 4rem) 5% 3rem; background: var(--bg-primary); border-bottom: 1px solid var(--border); }
+        .legal-hero-inner { max-width: 760px; }
+        .legal-hero h1 { font-size: clamp(1.8rem, 3vw, 2.5rem); margin-bottom: 0.75rem; }
+        .legal-hero p { font-size: 0.9rem; color: var(--text-muted); margin: 0; }
+        .legal-body { background: var(--bg-deep); padding: 4rem 5%; }
+        .legal-content { max-width: 760px; }
+        .legal-content h2 { font-size: 1.3rem; margin: 2.5rem 0 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--border); }
+        .legal-content h3 { font-size: 1rem; margin: 1.5rem 0 0.6rem; color: var(--text-secondary); }
+        .legal-content p { font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 1rem; line-height: 1.75; }
+        .legal-content ul { list-style: none; padding: 0; margin-bottom: 1rem; display: flex; flex-direction: column; gap: 0.5rem; }
+        .legal-content ul li { font-size: 0.9rem; color: var(--text-secondary); padding-left: 1.25rem; position: relative; line-height: 1.65; }
+        .legal-content ul li::before { content: '–'; position: absolute; left: 0; color: var(--accent-blue); }
+        .legal-content a { color: var(--accent-blue); text-decoration: underline; }
+        .legal-content a:hover { color: var(--accent-cyan); }
+        .legal-toc { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; margin-bottom: 2.5rem; }
+        .legal-toc h3 { font-size: 0.85rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 0.75rem; }
+        .legal-toc ol { padding-left: 1.25rem; margin: 0; display: flex; flex-direction: column; gap: 0.35rem; }
+        .legal-toc ol li a { font-size: 0.875rem; color: var(--accent-blue); text-decoration: none; }
+        .legal-toc ol li a:hover { text-decoration: underline; }
+        .legal-highlight { background: rgba(59,130,246,0.06); border: 1px solid var(--border-accent); border-radius: var(--radius); padding: 1.25rem 1.5rem; margin: 1.5rem 0; }
+        .legal-highlight p { margin: 0; font-size: 0.875rem; color: var(--text-secondary); }
+    </style>
+</head>
+<body>
+
+<nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="nav-container">
+        <a href="/" class="nav-logo" aria-label="Kreativa Tech home">
+            <img src="assets/logos/Logo - White.png" alt="Kreativa Tech" height="36" width="auto">
+        </a>
+        <div class="nav-links">
+            <a href="index.html#solutions" class="nav-link">Solutions</a>
+            <a href="pricing.html" class="nav-link">Pricing</a>
+            <a href="about.html" class="nav-link">About</a>
+        </div>
+        <div class="nav-cta">
+            <a href="index.html#contact" class="nav-demo-btn">Book Demo</a>
+        </div>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false">
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+        </button>
+    </div>
+</nav>
+<div id="mobileMenu" class="mobile-menu" aria-hidden="true">
+    <div class="mobile-menu-content">
+        <button id="mobileMenuClose" class="mobile-close-btn" aria-label="Close menu">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+        <nav><a href="index.html" class="mobile-nav-link">Home</a><a href="pricing.html" class="mobile-nav-link">Pricing</a><a href="about.html" class="mobile-nav-link">About</a></nav>
+        <div class="mobile-menu-cta"><a href="index.html#contact" class="mobile-demo-btn">Book Demo</a></div>
+    </div>
+</div>
+<div id="mobileOverlay" class="mobile-overlay" aria-hidden="true"></div>
+
+<header class="legal-hero">
+    <div class="legal-hero-inner">
+        <div class="section-badge">LEGAL</div>
+        <h1>Privacy Policy</h1>
+        <p>Last updated: 1 June 2025 &nbsp;|&nbsp; Effective: 1 June 2025</p>
+    </div>
+</header>
+
+<main class="legal-body" id="main-content">
+    <div class="legal-content">
+
+        <div class="legal-highlight">
+            <p><strong>Summary:</strong> We collect only the data we need to provide our services, we never sell it, and we give you full control to access, correct, or delete it. This policy explains the details.</p>
+        </div>
+
+        <div class="legal-toc">
+            <h3>Contents</h3>
+            <ol>
+                <li><a href="#controller">1. Data Controller</a></li>
+                <li><a href="#data-collected">2. Data We Collect</a></li>
+                <li><a href="#how-we-use">3. How We Use Your Data</a></li>
+                <li><a href="#legal-basis">4. Legal Basis (GDPR)</a></li>
+                <li><a href="#sharing">5. Data Sharing</a></li>
+                <li><a href="#retention">6. Data Retention</a></li>
+                <li><a href="#security">7. Security Measures</a></li>
+                <li><a href="#international">8. International Transfers</a></li>
+                <li><a href="#your-rights">9. Your Rights</a></li>
+                <li><a href="#cookies" id="cookies">10. Cookies</a></li>
+                <li><a href="#ccpa">11. CCPA (California)</a></li>
+                <li><a href="#children">12. Children's Privacy</a></li>
+                <li><a href="#changes">13. Changes to This Policy</a></li>
+                <li><a href="#contact-dpo">14. Contact &amp; DPO</a></li>
+            </ol>
+        </div>
+
+        <h2 id="controller">1. Data Controller</h2>
+        <p>Kreativa Tech S.A. ("Kreativa", "we", "us", "our") is the data controller for personal data processed through our website (kreativacr.com) and our security platform.</p>
+        <p><strong>Registered address:</strong> San José, Costa Rica<br><strong>Email:</strong> <a href="mailto:privacy@kreativacr.com">privacy@kreativacr.com</a><br><strong>EU Representative:</strong> Available on request for EU/EEA data subjects</p>
+
+        <h2 id="data-collected">2. Data We Collect</h2>
+        <h3>Information you provide</h3>
+        <ul>
+            <li>Contact form submissions: name, work email, company, role, and message content</li>
+            <li>Account registration: email address, company name, billing information (processed by our payment provider)</li>
+            <li>Support requests: correspondence and diagnostic information you share with us</li>
+        </ul>
+        <h3>Information collected automatically</h3>
+        <ul>
+            <li>Usage analytics: pages visited, time on site, referring URL (anonymised IP)</li>
+            <li>Technical data: browser type, operating system, screen resolution</li>
+            <li>Cookies: see Section 10 for full cookie details</li>
+        </ul>
+        <h3>Platform data (enterprise customers)</h3>
+        <p>When you use our security platform, we process security event data (network logs, alerts, endpoint telemetry) as a data processor on your behalf. This is governed by our Data Processing Agreement (DPA), not this Privacy Policy.</p>
+
+        <h2 id="how-we-use">3. How We Use Your Data</h2>
+        <ul>
+            <li>Responding to demo requests and sales inquiries</li>
+            <li>Providing and improving our platform and services</li>
+            <li>Sending product updates and security advisories (opt-in only for marketing)</li>
+            <li>Preventing fraud, abuse, and ensuring platform security</li>
+            <li>Legal compliance obligations</li>
+        </ul>
+        <p>We do not sell, rent, or trade personal data to third parties for their marketing purposes.</p>
+
+        <h2 id="legal-basis">4. Legal Basis for Processing (GDPR)</h2>
+        <ul>
+            <li><strong>Contract performance:</strong> Processing required to provide our services to you</li>
+            <li><strong>Legitimate interests:</strong> Analytics, fraud prevention, product improvement (balanced against your privacy rights)</li>
+            <li><strong>Consent:</strong> Marketing communications — you may withdraw consent at any time</li>
+            <li><strong>Legal obligation:</strong> Compliance with applicable laws and regulations</li>
+        </ul>
+
+        <h2 id="sharing">5. Data Sharing</h2>
+        <p>We share data with the following categories of processors, all bound by data processing agreements:</p>
+        <ul>
+            <li><strong>Cloud infrastructure:</strong> AWS (EU regions) and Microsoft Azure</li>
+            <li><strong>Form processing:</strong> Formspree (contact form submissions)</li>
+            <li><strong>Analytics:</strong> Anonymised usage data only</li>
+            <li><strong>Payment processing:</strong> Stripe (we never store card numbers)</li>
+        </ul>
+        <p>We may disclose data where required by law, court order, or to protect the rights and safety of Kreativa, our customers, or the public.</p>
+
+        <h2 id="retention">6. Data Retention</h2>
+        <ul>
+            <li><strong>Contact form data:</strong> 3 years from last interaction, unless you request deletion</li>
+            <li><strong>Account data:</strong> Duration of contract + 7 years for legal/financial records</li>
+            <li><strong>Analytics data:</strong> 26 months, then deleted or fully anonymised</li>
+            <li><strong>Platform security data:</strong> Per the retention schedule in your DPA</li>
+        </ul>
+
+        <h2 id="security">7. Security Measures</h2>
+        <p>We implement industry-leading security controls including:</p>
+        <ul>
+            <li>AES-256 encryption at rest and TLS 1.3 in transit</li>
+            <li>SOC 2 Type II certified infrastructure</li>
+            <li>ISO 27001:2022 certified management systems</li>
+            <li>Annual third-party penetration testing</li>
+            <li>Role-based access control and multi-factor authentication for all staff</li>
+        </ul>
+
+        <h2 id="international">8. International Data Transfers</h2>
+        <p>By default, data from EU/EEA visitors is processed and stored within the EU (Ireland and Frankfurt). Any transfer outside the EEA is covered by Standard Contractual Clauses (SCCs) approved by the European Commission. US customers' data is processed in AWS US-East-1 and US-West-2.</p>
+
+        <h2 id="your-rights">9. Your Rights</h2>
+        <p>Under GDPR and applicable law, you have the right to:</p>
+        <ul>
+            <li><strong>Access:</strong> Request a copy of personal data we hold about you</li>
+            <li><strong>Rectification:</strong> Correct inaccurate or incomplete data</li>
+            <li><strong>Erasure:</strong> Request deletion of your personal data ("right to be forgotten")</li>
+            <li><strong>Portability:</strong> Receive your data in a machine-readable format</li>
+            <li><strong>Objection:</strong> Object to processing based on legitimate interests</li>
+            <li><strong>Restriction:</strong> Request that we restrict processing in certain circumstances</li>
+            <li><strong>Withdraw consent:</strong> For marketing emails, click unsubscribe in any email</li>
+        </ul>
+        <p>To exercise any right, email <a href="mailto:privacy@kreativacr.com">privacy@kreativacr.com</a>. We respond within 30 days. You also have the right to lodge a complaint with your national data protection authority.</p>
+
+        <h2 id="cookies">10. Cookies</h2>
+        <p>We use the following cookie categories:</p>
+        <ul>
+            <li><strong>Strictly necessary:</strong> Session management and security. Cannot be disabled.</li>
+            <li><strong>Analytics (opt-in):</strong> Anonymised page view analytics to improve the site</li>
+            <li><strong>Marketing (opt-in):</strong> Used only if you accept cookies on our banner</li>
+        </ul>
+        <p>You can manage cookie preferences at any time by clicking "Cookie Settings" in our banner, or by clearing cookies in your browser. Most browsers also allow you to block all cookies; note this may affect site functionality.</p>
+
+        <h2 id="ccpa">11. California Consumer Privacy Act (CCPA)</h2>
+        <p>If you are a California resident, you have additional rights under CCPA, including the right to know what personal information is collected, the right to delete personal information, and the right to opt out of the sale of personal information. We do not sell personal information. To exercise CCPA rights, contact us at <a href="mailto:privacy@kreativacr.com">privacy@kreativacr.com</a> or write to us at our address above.</p>
+
+        <h2 id="children">12. Children's Privacy</h2>
+        <p>Our services are intended for business users aged 18 and over. We do not knowingly collect data from children under 16. If you believe we have inadvertently collected data from a child, please contact us immediately.</p>
+
+        <h2 id="changes">13. Changes to This Policy</h2>
+        <p>We will post any material changes to this policy on this page with a revised "Last updated" date. For significant changes, we will notify active customers by email at least 30 days before the changes take effect.</p>
+
+        <h2 id="contact-dpo">14. Contact &amp; Data Protection Officer</h2>
+        <p>For privacy questions, data requests, or to contact our DPO:</p>
+        <p><strong>Email:</strong> <a href="mailto:privacy@kreativacr.com">privacy@kreativacr.com</a><br>
+        <strong>Post:</strong> Kreativa Tech S.A., Attn: Privacy Team, San José, Costa Rica</p>
+        <p>We aim to respond to all requests within 5 business days and to complete them within 30 days.</p>
+
+    </div>
+</main>
+
+<footer class="site-footer">
+    <div class="footer-inner">
+        <div class="footer-brand">
+            <img src="assets/logos/Logo - White.png" alt="Kreativa Tech" height="32" loading="lazy">
+        </div>
+        <div class="footer-links-grid">
+            <div class="footer-col">
+                <h4>Legal</h4>
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="terms.html">Terms of Service</a>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <a href="about.html">About</a>
+                <a href="index.html#contact">Contact</a>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2025 Kreativa Tech. All rights reserved.</p>
+    </div>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const btn = document.getElementById('mobileMenuBtn');
+    const menu = document.getElementById('mobileMenu');
+    const overlay = document.getElementById('mobileOverlay');
+    const close = document.getElementById('mobileMenuClose');
+    btn?.addEventListener('click', () => { menu.classList.add('open'); menu.setAttribute('aria-hidden','false'); overlay.classList.add('visible'); document.body.style.overflow='hidden'; });
+    const closeMenu = () => { menu.classList.remove('open'); menu.setAttribute('aria-hidden','true'); overlay.classList.remove('visible'); document.body.style.overflow=''; };
+    close?.addEventListener('click', closeMenu);
+    overlay?.addEventListener('click', closeMenu);
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+});
+</script>
+</body>
+</html>

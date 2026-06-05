@@ -1,118 +1,600 @@
-// Initialize all components when DOM is loaded
+/* =====================================================
+   Kreativa Tech — Main Script
+   Single DOMContentLoaded, all features consolidated
+   ===================================================== */
+
 document.addEventListener('DOMContentLoaded', () => {
-    // 1. Initialize visible content first
+    initNav();
     initServices();
     initCaseStudies();
-    const chart = initRadarChart();
     initAppsShowcase();
     initContactForm();
-    
-    // 2. Initialize interactive elements
-    initChat();
-    setupScanButton(chart);
-    
-    // 3. Initialize decorative elements last
-    initParticles();
-    initCardGlowEffects();
+    initThreatTicker();
+    initROICalculator();
+    initRadarChart();
     initThreatMap();
-	initThreatTicker();
-    
-    console.log("Website fully initialized");
+    initCardGlowEffects();
+    initCounterObserver();
+    initDemoBar();
+    initCookieBanner();
+    initExitIntent();
+    initMobileMenuLinks();
+    initParticles();
 });
 
-// Service Cards
+/* =====================================================
+   NAVIGATION
+   ===================================================== */
+function initNav() {
+    const btn = document.getElementById('mobileMenuBtn');
+    const menu = document.getElementById('mobileMenu');
+    const overlay = document.getElementById('mobileOverlay');
+    const closeBtn = document.getElementById('mobileMenuClose');
+    const navbar = document.querySelector('.navbar');
+
+    if (!btn || !menu) return;
+
+    const openMenu = () => {
+        menu.classList.add('open');
+        menu.setAttribute('aria-hidden', 'false');
+        btn.setAttribute('aria-expanded', 'true');
+        overlay.classList.add('visible');
+        overlay.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+    };
+
+    const closeMenu = () => {
+        menu.classList.remove('open');
+        menu.setAttribute('aria-hidden', 'true');
+        btn.setAttribute('aria-expanded', 'false');
+        overlay.classList.remove('visible');
+        overlay.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+    };
+
+    btn.addEventListener('click', openMenu);
+    if (closeBtn) closeBtn.addEventListener('click', closeMenu);
+    if (overlay) overlay.addEventListener('click', closeMenu);
+
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && menu.classList.contains('open')) closeMenu();
+    });
+
+    // Scroll-based navbar shadow
+    window.addEventListener('scroll', () => {
+        if (navbar) {
+            navbar.style.background = window.scrollY > 60
+                ? 'rgba(2, 8, 23, 0.97)'
+                : 'rgba(2, 8, 23, 0.85)';
+        }
+    }, { passive: true });
+}
+
+function initMobileMenuLinks() {
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', () => {
+            const menu = document.getElementById('mobileMenu');
+            const overlay = document.getElementById('mobileOverlay');
+            const btn = document.getElementById('mobileMenuBtn');
+            if (menu) { menu.classList.remove('open'); menu.setAttribute('aria-hidden', 'true'); }
+            if (overlay) { overlay.classList.remove('visible'); overlay.setAttribute('aria-hidden', 'true'); }
+            if (btn) btn.setAttribute('aria-expanded', 'false');
+            document.body.style.overflow = '';
+        });
+    });
+}
+
+/* =====================================================
+   STICKY DEMO BAR
+   ===================================================== */
+function initDemoBar() {
+    const bar = document.getElementById('demoBar');
+    const closeBtn = document.getElementById('demoBarClose');
+    let dismissed = false;
+
+    if (!bar) return;
+
+    const showBar = () => {
+        if (!dismissed) {
+            bar.classList.add('visible');
+            bar.setAttribute('aria-hidden', 'false');
+        }
+    };
+
+    if (closeBtn) {
+        closeBtn.addEventListener('click', () => {
+            dismissed = true;
+            bar.classList.remove('visible');
+            bar.setAttribute('aria-hidden', 'true');
+        });
+    }
+
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 600) showBar();
+    }, { passive: true });
+}
+
+/* =====================================================
+   COOKIE BANNER
+   ===================================================== */
+function initCookieBanner() {
+    const banner = document.getElementById('cookieBanner');
+    const acceptBtn = document.getElementById('cookieAccept');
+    const declineBtn = document.getElementById('cookieDecline');
+
+    if (!banner) return;
+    if (localStorage.getItem('kt_cookies')) return;
+
+    setTimeout(() => banner.classList.add('visible'), 1200);
+
+    const dismiss = () => {
+        banner.classList.remove('visible');
+    };
+
+    acceptBtn?.addEventListener('click', () => {
+        localStorage.setItem('kt_cookies', 'accepted');
+        dismiss();
+    });
+
+    declineBtn?.addEventListener('click', () => {
+        localStorage.setItem('kt_cookies', 'declined');
+        dismiss();
+    });
+}
+
+/* =====================================================
+   EXIT INTENT MODAL
+   ===================================================== */
+function initExitIntent() {
+    const modal = document.getElementById('exitModal');
+    const closeBtn = document.getElementById('exitModalClose');
+    const backdrop = document.getElementById('modalBackdrop');
+    const form = document.getElementById('exitForm');
+
+    if (!modal) return;
+    if (sessionStorage.getItem('kt_exit_shown')) return;
+
+    const openModal = () => {
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        sessionStorage.setItem('kt_exit_shown', '1');
+        const firstInput = modal.querySelector('input, button');
+        if (firstInput) setTimeout(() => firstInput.focus(), 100);
+    };
+
+    const closeModal = () => {
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+    };
+
+    // Trigger on mouse leaving viewport (exit intent)
+    let triggered = false;
+    document.addEventListener('mouseleave', e => {
+        if (!triggered && e.clientY < 0) {
+            triggered = true;
+            // Only show if user has scrolled at least 30% of page
+            const scrolled = window.scrollY / (document.body.scrollHeight - window.innerHeight);
+            if (scrolled > 0.25) openModal();
+        }
+    });
+
+    closeBtn?.addEventListener('click', closeModal);
+    backdrop?.addEventListener('click', closeModal);
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+    });
+
+    form?.addEventListener('submit', e => {
+        e.preventDefault();
+        const email = document.getElementById('exitEmail')?.value;
+        if (email) {
+            const btn = form.querySelector('button[type="submit"]');
+            if (btn) {
+                btn.textContent = 'Report Sent! Check Your Inbox.';
+                btn.disabled = true;
+            }
+            setTimeout(closeModal, 2000);
+        }
+    });
+}
+
+/* =====================================================
+   SERVICE CARDS
+   ===================================================== */
 function initServices() {
     const services = [
         {
-            icon: 'shield-alt',
-            title: 'Cybersecurity',
-            description: 'End-to-end protection with real-time threat detection'
+            icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,
+            title: 'AI Threat Detection',
+            description: 'Before attackers finish their reconnaissance, our AI has already flagged the anomaly and quarantined the session. Stop incidents before they escalate.'
         },
         {
-            icon: 'brain',
-            title: 'AI Solutions',
-            description: 'Custom machine learning models for your business needs'
+            icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`,
+            title: 'Compliance Automation',
+            description: 'GDPR, HIPAA, NIST, SOC2, and ISO 27001 — managed automatically. Procurement-ready audit trails generated in real time. Up to 95% less manual effort.'
         },
         {
-            icon: 'exclamation-triangle',
+            icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></svg>`,
             title: 'Risk Management',
-            description: 'Comprehensive risk assessment and mitigation strategies'
+            description: 'Quantify your actual exposure in dollar terms. Our risk model translates vulnerabilities into financial impact so you can prioritise what matters most to the board.'
         },
         {
-            icon: 'project-diagram',
-            title: 'Systems Architecture',
-            description: 'Scalable infrastructure design and implementation'
+            icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>`,
+            title: 'Incident Response',
+            description: 'Automated playbooks that contain threats in under 2 minutes. When every second costs money, having pre-approved response actions closes the window attackers need.'
         },
         {
-            icon: 'mobile-alt',
-            title: 'App Development',
-            description: 'Cross-platform mobile applications for iOS and Android'
+            icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>`,
+            title: 'SIEM Integration',
+            description: '150+ pre-built connectors for your existing SIEM, SOAR, EDR, and cloud providers. No rip-and-replace. No 6-month implementation projects.'
         },
         {
-            icon: 'code',
-            title: 'Web Development',
-            description: 'Modern, responsive web applications and sites'
+            icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
+            title: 'Security Operations',
+            description: "Augment your SOC team with AI that never sleeps. Triage alerts, investigate anomalies, and escalate only what requires human judgment — so your analysts focus on what matters."
         }
     ];
 
     const grid = document.querySelector('.services-grid');
     if (!grid) return;
 
-    grid.innerHTML = services.map(service => `
+    grid.innerHTML = services.map(s => `
         <div class="service-card">
-            <div class="service-icon">
-                <i class="fas fa-${service.icon}"></i>
-            </div>
-            <h3>${service.title}</h3>
-            <p>${service.description}</p>
+            <div class="service-icon" aria-hidden="true">${s.icon}</div>
+            <h3>${s.title}</h3>
+            <p>${s.description}</p>
         </div>
     `).join('');
 }
 
-// Case Studies
+/* =====================================================
+   CASE STUDIES
+   ===================================================== */
 function initCaseStudies() {
     const studies = [
-        { 
-            title: "Banking Security Upgrade", 
-            industry: "finance", 
-            description: "Implemented zero-trust architecture reducing breaches by 98%",
-            roi: "240% ROI"
+        {
+            title: 'Banking Lateral Movement Stopped',
+            industry: 'finance',
+            description: 'A zero-trust architecture implementation identified and blocked a nation-state lateral movement campaign across 12 internal systems — undetected by the legacy SIEM for 8 hours.',
+            roi: 'Breach avoided: ~$4.2M estimated cost',
+            metric: '$4.2M saved'
         },
-        { 
-            title: "Healthcare Data Protection", 
-            industry: "healthcare", 
-            description: "HIPAA-compliant encryption system for patient records",
-            roi: "180% ROI"
+        {
+            title: 'Healthcare HIPAA Transformation',
+            industry: 'healthcare',
+            description: 'HIPAA compliance automation reduced manual audit preparation from 4 weeks to 3 days. SOC 2 Type II certification achieved in 60 days instead of 18 months.',
+            roi: '87% reduction in compliance overhead',
+            metric: '87% less overhead'
+        },
+        {
+            title: 'Retail Ransomware Contained in 94 Seconds',
+            industry: 'retail',
+            description: 'Ransomware deployed during peak trading season across 200+ store POS systems. Automated playbooks isolated infected endpoints and restored operations before any data was exfiltrated.',
+            roi: 'Estimated $12M+ in prevented losses',
+            metric: '$12M+ prevented'
+        },
+        {
+            title: 'Financial Services Compliance Audit',
+            industry: 'finance',
+            description: 'Automated generation of audit-ready compliance documentation for a $50B AUM asset manager. Reduced regulatory reporting from 6 FTE-months per year to 3 weeks of automated reports.',
+            roi: '240% ROI in year one',
+            metric: '240% ROI'
+        },
+        {
+            title: 'Healthcare Network SOC Transformation',
+            industry: 'healthcare',
+            description: 'Reduced false positive alert volume by 94%, allowing a 3-person SOC team to operate at the capacity of a team of 12 without additional headcount.',
+            roi: '94% false positive reduction',
+            metric: '94% fewer alerts'
+        },
+        {
+            title: 'E-Commerce Fraud Detection',
+            industry: 'retail',
+            description: 'AI-powered anomaly detection identified a coordinated account takeover campaign targeting 18,000 high-value customer accounts before any transactions were processed fraudulently.',
+            roi: 'Prevented $2.8M in fraud losses',
+            metric: '$2.8M saved'
         }
     ];
 
     const grid = document.querySelector('.case-study-grid');
     if (!grid) return;
 
-    grid.innerHTML = studies.map(study => `
-        <div class="case-study" data-industry="${study.industry}">
-            <h3>${study.title}</h3>
-            <p>${study.description}</p>
-            <p><strong>${study.roi}</strong></p>
-        </div>
-    `).join('');
+    const renderStudies = (filter) => {
+        const filtered = filter === 'all' ? studies : studies.filter(s => s.industry === filter);
+        grid.innerHTML = filtered.map(s => `
+            <div class="case-study" data-industry="${s.industry}">
+                <div class="case-study-tag">${s.industry.charAt(0).toUpperCase() + s.industry.slice(1)}</div>
+                <h3>${s.title}</h3>
+                <p>${s.description}</p>
+                <p><strong>${s.metric}</strong></p>
+            </div>
+        `).join('');
+        initCardGlowEffects();
+    };
+
+    renderStudies('all');
+
+    document.querySelectorAll('.filters button').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.filters button').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderStudies(btn.dataset.filter);
+        });
+    });
 }
 
-// Radar Chart
+/* =====================================================
+   APPS SHOWCASE
+   ===================================================== */
+function initAppsShowcase() {
+    const apps = [
+        {
+            icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>`,
+            title: 'SecureVault Mobile',
+            description: 'Military-grade encrypted document storage and secure communication for mobile workforces. FIPS 140-2 compliant.',
+            badges: ['Mobile', 'iOS', 'Android', 'FIPS 140-2']
+        },
+        {
+            icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>`,
+            title: 'Network Sentinel',
+            description: 'Real-time network traffic analysis and anomaly detection with sub-second alerting. Visualise your attack surface in a live dashboard.',
+            badges: ['Enterprise', 'Real-time', 'Dashboard']
+        },
+        {
+            icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M4.93 4.93a10 10 0 0 0 0 14.14"/><path d="M8.46 8.46a5 5 0 0 0 0 7.07"/></svg>`,
+            title: 'Threat Intelligence Hub',
+            description: 'Aggregate, correlate, and act on threat intelligence from 200+ global feeds. Contextualise IOCs against your environment automatically.',
+            badges: ['Intelligence', 'IOC', 'Automation']
+        },
+        {
+            icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>`,
+            title: 'DataFlow Secure',
+            description: 'Enterprise data pipeline monitoring with built-in DLP rules. Detect data exfiltration attempts before sensitive records leave your perimeter.',
+            badges: ['DLP', 'Cloud', 'Data Security']
+        }
+    ];
+
+    const grid = document.querySelector('.apps-grid');
+    if (!grid) return;
+
+    grid.innerHTML = apps.map(app => `
+        <div class="app-card">
+            <div class="app-icon" aria-hidden="true">${app.icon}</div>
+            <h3>${app.title}</h3>
+            <p>${app.description}</p>
+            <div class="app-badges" aria-label="Tags: ${app.badges.join(', ')}">
+                ${app.badges.map(b => `<span class="app-badge">${b}</span>`).join('')}
+            </div>
+        </div>
+    `).join('');
+
+    initCardGlowEffects();
+}
+
+/* =====================================================
+   CONTACT FORM
+   ===================================================== */
+function initContactForm() {
+    const form = document.getElementById('contactForm');
+    const emailInput = document.getElementById('contactEmail');
+    const replyTo = document.getElementById('replyTo');
+    if (!form) return;
+
+    emailInput?.addEventListener('input', e => {
+        if (replyTo) replyTo.value = e.target.value;
+    });
+
+    form.addEventListener('submit', async e => {
+        e.preventDefault();
+        const btn = document.getElementById('submitBtn');
+        const originalHTML = btn.innerHTML;
+
+        btn.disabled = true;
+        btn.innerHTML = `
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" class="spin"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>
+            Sending...
+        `;
+
+        try {
+            const response = await fetch(form.action, {
+                method: 'POST',
+                body: new FormData(form),
+                headers: { 'Accept': 'application/json' }
+            });
+
+            if (response.ok) {
+                btn.innerHTML = `
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                    Demo Booked! Check Your Email
+                `;
+                btn.style.background = 'var(--success)';
+                form.reset();
+                setTimeout(() => {
+                    btn.innerHTML = originalHTML;
+                    btn.style.background = '';
+                    btn.disabled = false;
+                }, 5000);
+            } else {
+                throw new Error('Submission failed');
+            }
+        } catch (err) {
+            btn.innerHTML = `
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></svg>
+                Error — Try Again
+            `;
+            btn.style.background = 'var(--danger)';
+            setTimeout(() => {
+                btn.innerHTML = originalHTML;
+                btn.style.background = '';
+                btn.disabled = false;
+            }, 3000);
+        }
+    });
+}
+
+/* =====================================================
+   THREAT TICKER
+   ===================================================== */
+function initThreatTicker() {
+    const threats = [
+        'New Zero-Day Exploit Detected in the Wild — CVE-2025-2847',
+        'Global Ransomware Campaigns Up 43% YTD — AI-powered variants rising',
+        'AI-Generated Phishing Emails Bypassing Legacy SEG Filters',
+        'Critical Vulnerability in Apache httpd — Patch Available Now',
+        'Nation-State Actors Targeting Critical Infrastructure — CISA Advisory',
+        'Supply Chain Attack Campaign Identified Across Financial Sector'
+    ];
+
+    const ticker = document.querySelector('#ticker-text');
+    if (!ticker) return;
+
+    let idx = 0;
+
+    const update = () => {
+        ticker.style.opacity = '0';
+        setTimeout(() => {
+            ticker.textContent = threats[idx];
+            ticker.style.opacity = '1';
+            idx = (idx + 1) % threats.length;
+        }, 400);
+    };
+
+    ticker.style.transition = 'opacity 0.4s ease';
+    update();
+    setInterval(update, 8000);
+}
+
+/* =====================================================
+   ROI CALCULATOR (Working)
+   ===================================================== */
+function initROICalculator() {
+    const sizeSelect = document.getElementById('company-size');
+    const industrySelect = document.getElementById('industry-select');
+    const rangeInput = document.getElementById('employee-count');
+    const rangeDisplay = document.getElementById('employee-display');
+    const calcBtn = document.getElementById('calculate-risk');
+    const placeholder = document.getElementById('roiPlaceholder');
+    const results = document.getElementById('roiResults');
+
+    if (!calcBtn) return;
+
+    // IBM Cost of a Data Breach 2024 — base costs by company size
+    const BASE_BREACH_COST = {
+        small: 3_200_000,
+        medium: 5_800_000,
+        large: 8_500_000,
+        enterprise: 14_000_000
+    };
+
+    // Industry multipliers (relative to average)
+    const INDUSTRY_MULT = {
+        healthcare:    1.58,  // $10.9M average
+        financial:     1.28,
+        technology:    1.10,
+        retail:        0.92,
+        manufacturing: 0.95,
+        government:    0.85
+    };
+
+    // Compliance hours saved per analyst per month by industry
+    const COMPLIANCE_HOURS = {
+        healthcare:    95,
+        financial:     85,
+        technology:    60,
+        retail:        55,
+        manufacturing: 50,
+        government:    70
+    };
+
+    if (rangeInput && rangeDisplay) {
+        rangeInput.addEventListener('input', () => {
+            const v = parseInt(rangeInput.value);
+            rangeDisplay.textContent = `${v} analyst${v !== 1 ? 's' : ''}`;
+            rangeInput.setAttribute('aria-valuenow', v);
+        });
+    }
+
+    calcBtn.addEventListener('click', () => {
+        const size = sizeSelect?.value || 'medium';
+        const industry = industrySelect?.value || 'technology';
+        const analysts = parseInt(rangeInput?.value || '5');
+
+        const baseCost = BASE_BREACH_COST[size] || BASE_BREACH_COST.medium;
+        const mult = INDUSTRY_MULT[industry] || 1;
+        const avgBreachCost = baseCost * mult;
+
+        // Conservative 65% breach cost reduction with Kreativa
+        const breachReduction = avgBreachCost * 0.65;
+
+        // Compliance hours saved (all analysts × hours per analyst)
+        const hoursPerMonth = (COMPLIANCE_HOURS[industry] || 65) * analysts;
+        const hourlyRate = 85; // $85/hr average security analyst cost
+        const annualComplianceSavings = hoursPerMonth * 12 * hourlyRate;
+
+        // Estimated platform cost (rough Starter/Pro range)
+        const annualInvestment = size === 'enterprise' ? 180_000
+            : size === 'large' ? 96_000
+            : size === 'medium' ? 48_000
+            : 18_000;
+
+        const totalBenefit = breachReduction + annualComplianceSavings;
+        const roi = Math.round(((totalBenefit - annualInvestment) / annualInvestment) * 100);
+
+        // Animate results in
+        if (placeholder) placeholder.style.display = 'none';
+        if (results) results.style.display = 'block';
+
+        const breachEl = document.getElementById('breachReduction');
+        const compEl = document.getElementById('complianceHours');
+        const roiEl = document.getElementById('roi-score');
+
+        if (breachEl) {
+            animateValue(breachEl, 0, breachReduction, 1200, v => `$${(v / 1_000_000).toFixed(1)}M`);
+        }
+        if (compEl) {
+            animateValue(compEl, 0, hoursPerMonth, 1000, v => `${Math.round(v)} hrs`);
+        }
+        if (roiEl) {
+            animateValue(roiEl, 0, roi, 1500, v => `${Math.round(v)}%`);
+        }
+
+        // Scroll result into view on mobile
+        if (window.innerWidth <= 768) {
+            document.getElementById('riskResult')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+    });
+}
+
+function animateValue(el, from, to, duration, formatter) {
+    const start = performance.now();
+    const update = (now) => {
+        const progress = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3); // ease-out cubic
+        el.textContent = formatter(from + (to - from) * eased);
+        if (progress < 1) requestAnimationFrame(update);
+    };
+    requestAnimationFrame(update);
+}
+
+/* =====================================================
+   RADAR CHART
+   ===================================================== */
 function initRadarChart() {
     const ctx = document.getElementById('radarChart');
-    if (!ctx) return null;
+    if (!ctx || !window.Chart) return;
 
-    return new Chart(ctx, {
+    const chart = new Chart(ctx, {
         type: 'radar',
         data: {
             labels: ['Network', 'Applications', 'Data', 'Endpoints', 'Cloud'],
             datasets: [{
                 label: 'Threat Level',
                 data: [30, 45, 25, 50, 35],
-                backgroundColor: 'rgba(0, 255, 0, 0.1)',
-                borderColor: '#00FF00',
-                pointBackgroundColor: '#00FF00',
+                backgroundColor: 'rgba(59,130,246,0.1)',
+                borderColor: '#3B82F6',
+                pointBackgroundColor: '#3B82F6',
                 pointBorderColor: '#fff',
                 pointHoverRadius: 5,
                 borderWidth: 2
@@ -123,295 +605,185 @@ function initRadarChart() {
             maintainAspectRatio: false,
             scales: {
                 r: {
-                    angleLines: {
-                        color: 'rgba(204, 214, 246, 0.1)'
-                    },
-                    grid: {
-                        color: 'rgba(204, 214, 246, 0.1)'
-                    },
+                    angleLines: { color: 'rgba(148,163,184,0.12)' },
+                    grid: { color: 'rgba(148,163,184,0.12)' },
                     pointLabels: {
-                        color: '#CCD6F6',
-                        font: {
-                            family: 'Inter'
-                        }
+                        color: '#94A3B8',
+                        font: { family: 'Inter', size: 12 }
                     },
-                    ticks: {
-                        display: false,
-                        beginAtZero: true
-                    }
+                    ticks: { display: false, beginAtZero: true }
                 }
             },
-            plugins: {
-                legend: {
-                    display: false
-                }
-            }
+            plugins: { legend: { display: false } }
         }
     });
+
+    setupScanButton(chart);
+    return chart;
 }
 
-// Run Threat Scan
 function setupScanButton(chart) {
-    const scanBtn = document.getElementById('scanBtn');
-    if (!scanBtn || !chart) return;
+    const btn = document.getElementById('scanBtn');
+    if (!btn || !chart) return;
 
-    scanBtn.addEventListener('click', () => {
-        scanBtn.disabled = true;
-        scanBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Scanning...';
-        
-        const tl = gsap.timeline({
-            onComplete: () => {
-                scanBtn.disabled = false;
-                scanBtn.innerHTML = 'Scan Completed <i class="fas fa-check"></i>';
-                
-                setTimeout(() => {
-                    scanBtn.innerHTML = 'Run Security Scan';
-                }, 2000);
-            }
-        });
-        
-        tl.to({}, {
-            duration: 1.5,
-            onUpdate: () => {
-                const progress = tl.progress();
-                if (progress > 0.5) {
-                    const newData = chart.data.datasets[0].data.map((val, i) => {
-                        const fluctuation = Math.sin(progress * Math.PI * 4 + i) * 20;
-                        return Math.min(100, Math.max(0, val + fluctuation));
-                    });
-                    chart.data.datasets[0].data = newData;
-                    chart.update();
-                }
-            },
-            onComplete: () => {
-                const finalData = chart.data.datasets[0].data.map(() => 
-                    Math.floor(Math.random() * 60) + 10
-                );
-                chart.data.datasets[0].data = finalData;
-                chart.update();
-            }
-        });
-    });
-}
-
-// Enhanced Chat Widget
-function initChat() {
-    const chatWidget = document.getElementById('chatWidget');
-    const chatToggle = document.getElementById('chatToggle');
-    const closeChat = document.getElementById('closeChat');
-    const sendMessage = document.getElementById('sendMessage');
-    const userMessage = document.getElementById('userMessage');
-    const chatMessages = document.getElementById('chatMessages');
-    
-    if (!chatWidget || !chatToggle || !closeChat || !sendMessage || !userMessage || !chatMessages) return;
-
-    // Toggle chat visibility
-    const toggleChat = () => {
-        chatWidget.style.display = chatWidget.style.display === 'block' ? 'none' : 'block';
-    };
-
-    // Add welcome message
-    const addWelcomeMessage = () => {
-        const welcomeMsg = `
-            <div class="message bot-message">
-                <p>Hello! I'm Kreativa Assistant. How can I help you today?</p>
-                <p>You can ask about:</p>
-                <ul>
-                    <li>Our services</li>
-                    <li>Pricing information</li>
-                    <li>Technical support</li>
-                </ul>
-            </div>
+    btn.addEventListener('click', () => {
+        if (btn.disabled) return;
+        btn.disabled = true;
+        btn.innerHTML = `
+            <svg class="spin" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>
+            Scanning...
         `;
-        chatMessages.innerHTML = welcomeMsg;
-    };
 
-    // Add message to chat
-    const addMessage = (message, isUser = false) => {
-        const messageClass = isUser ? 'user-message' : 'bot-message';
-        const messageElement = `
-            <div class="message ${messageClass}">
-                <p>${message}</p>
-            </div>
-        `;
-        chatMessages.insertAdjacentHTML('beforeend', messageElement);
-        chatMessages.scrollTop = chatMessages.scrollHeight;
-    };
+        setTimeout(() => {
+            const newData = [
+                Math.floor(Math.random() * 60) + 20,
+                Math.floor(Math.random() * 60) + 20,
+                Math.floor(Math.random() * 60) + 20,
+                Math.floor(Math.random() * 60) + 20,
+                Math.floor(Math.random() * 60) + 20
+            ];
+            chart.data.datasets[0].data = newData;
+            chart.update();
 
-    // Handle sending messages
-    const handleSendMessage = () => {
-        const message = userMessage.value.trim();
-        if (message) {
-            addMessage(message, true);
-            userMessage.value = '';
-            
-            // Simulate bot response after a short delay
+            btn.disabled = false;
+            btn.innerHTML = `
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                Scan Complete
+            `;
+
             setTimeout(() => {
-                const responses = [
-                    "Thanks for your message! Our team will get back to you soon.",
-                    "I've noted your question. Would you like me to connect you with a specialist?",
-                    "That's a great question! Let me find the right information for you.",
-                    "We'd be happy to help with that. Can you provide more details?"
-                ];
-                const randomResponse = responses[Math.floor(Math.random() * responses.length)];
-                addMessage(randomResponse);
-            }, 1000);
-        }
-    };
-// Add to initChat()
-const smartReplies = {
-    "pricing": "Our enterprise packages start at $15K/month with volume discounts. Would you like a custom quote?",
-    "case studies": "We've helped 37 Fortune 500 companies. Here's our healthcare case study: [link]",
-    // Add more intent responses
-};
-
-// Add NLP-like keyword detection
-function detectIntent(message) {
-    const keywords = {
-        'price': 'pricing',
-        'cost': 'pricing',
-        'example': 'case studies'
-    };
-    return keywords[message.toLowerCase()] || 'default';
-}
-    // Event listeners
-    chatToggle.addEventListener('click', toggleChat);
-    closeChat.addEventListener('click', toggleChat);
-    
-    sendMessage.addEventListener('click', handleSendMessage);
-    
-    userMessage.addEventListener('keypress', (e) => {
-        if (e.key === 'Enter') {
-            handleSendMessage();
-        }
+                btn.innerHTML = `
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    Run Security Scan
+                `;
+            }, 2500);
+        }, 2000);
     });
-
-    // Initialize with welcome message
-    addWelcomeMessage();
 }
 
-// Contact Form
-// Contact Form with Formspree
-function initContactForm() {
-    const form = document.getElementById('contactForm');
-    if (!form) return;
+/* =====================================================
+   COUNTER ANIMATION (IntersectionObserver — only when visible)
+   ===================================================== */
+function initCounterObserver() {
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const el = entry.target;
+                const target = parseInt(el.getAttribute('data-target') || el.getAttribute('data-count'));
+                if (!target || el.dataset.animated) return;
+                el.dataset.animated = '1';
+                animateValue(el, 0, target, 2000, v => Math.floor(v).toLocaleString());
+                observer.unobserve(el);
+            }
+        });
+    }, { threshold: 0.3 });
 
-    // Set reply-to dynamically
-    document.getElementById('contactEmail').addEventListener('input', (e) => {
-        document.getElementById('replyTo').value = e.target.value;
+    document.querySelectorAll('[data-target], [data-count]').forEach(el => {
+        observer.observe(el);
     });
+}
 
-    form.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        
-        const submitBtn = form.querySelector('button[type="submit"]');
-        const originalText = submitBtn.textContent;
-        
-        try {
-            // UI feedback
-            submitBtn.disabled = true;
-            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+/* =====================================================
+   THREAT MAP (D3)
+   ===================================================== */
+function initThreatMap() {
+    const container = document.getElementById('threatMap');
+    if (!container || !window.d3 || !window.topojson) return;
 
-            // Send form data
-            const response = await fetch(form.action, {
-                method: 'POST',
-                body: new FormData(form),
-                headers: {
-                    'Accept': 'application/json'
+    const width = container.clientWidth || 800;
+    const height = Math.min(480, window.innerWidth < 600 ? 300 : 480);
+
+    const svg = d3.select('#threatMap')
+        .append('svg')
+        .attr('width', '100%')
+        .attr('height', height)
+        .attr('viewBox', `0 0 ${width} ${height}`)
+        .attr('preserveAspectRatio', 'xMidYMid meet');
+
+    const projection = d3.geoMercator()
+        .scale(width / 6.5)
+        .translate([width / 2, height / 1.6]);
+
+    const path = d3.geoPath().projection(projection);
+
+    const threatPoints = [
+        { loc: [-74.006, 40.7128], severity: 'critical', label: 'New York' },
+        { loc: [-118.244, 34.052], severity: 'warning', label: 'Los Angeles' },
+        { loc: [139.692, 35.690], severity: 'critical', label: 'Tokyo' },
+        { loc: [-0.128, 51.507], severity: 'warning', label: 'London' },
+        { loc: [37.617, 55.756], severity: 'neutral', label: 'Moscow' },
+        { loc: [2.349, 48.864], severity: 'neutral', label: 'Paris' },
+        { loc: [121.473, 31.230], severity: 'critical', label: 'Shanghai' },
+        { loc: [77.209, 28.614], severity: 'warning', label: 'New Delhi' }
+    ];
+
+    const colorMap = { critical: '#EF4444', warning: '#EAB308', neutral: '#22C55E' };
+
+    d3.json('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json')
+        .then(world => {
+            const countries = topojson.feature(world, world.objects.countries);
+
+            svg.selectAll('.country')
+                .data(countries.features)
+                .enter()
+                .append('path')
+                .attr('class', 'country')
+                .attr('d', path)
+                .style('fill', 'rgba(30,41,59,0.8)')
+                .style('stroke', 'rgba(148,163,184,0.15)');
+
+            threatPoints.forEach(t => {
+                const coords = projection(t.loc);
+                if (!coords) return;
+                const [x, y] = coords;
+
+                // Pulse ring (critical/warning only)
+                if (t.severity !== 'neutral') {
+                    svg.append('circle')
+                        .attr('cx', x).attr('cy', y).attr('r', 8)
+                        .style('fill', 'none')
+                        .style('stroke', colorMap[t.severity])
+                        .style('opacity', 0.5)
+                        .call(sel => {
+                            if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+                                const animate = () => sel
+                                    .attr('r', 4)
+                                    .style('opacity', 0.6)
+                                    .transition().duration(2000)
+                                    .attr('r', 18)
+                                    .style('opacity', 0)
+                                    .on('end', animate);
+                                animate();
+                            }
+                        });
                 }
+
+                svg.append('circle')
+                    .attr('cx', x).attr('cy', y).attr('r', 5)
+                    .style('fill', colorMap[t.severity])
+                    .style('opacity', 0.9)
+                    .append('title').text(`${t.label} — ${t.severity}`);
             });
 
-            if (response.ok) {
-                // Success UI
-                submitBtn.innerHTML = '<i class="fas fa-check"></i> Message Sent!';
-                form.reset();
-                
-                // Reset button after 3 seconds
-                setTimeout(() => {
-                    submitBtn.textContent = originalText;
-                    submitBtn.disabled = false;
-                }, 3000);
-            } else {
-                throw new Error('Form submission failed');
-            }
-        } catch (error) {
-            // Error UI
-            submitBtn.innerHTML = '<i class="fas fa-exclamation-triangle"></i> Error';
-            setTimeout(() => {
-                submitBtn.textContent = 'Try Again';
-                submitBtn.disabled = false;
-            }, 2000);
-            console.error('Form error:', error);
-        }
-    });
-}
-// Particle Background
-function initParticles() {
-    const canvas = document.getElementById('threeCanvas');
-    if (!canvas || !window.THREE) return;
-    
-    const renderer = new THREE.WebGLRenderer({ 
-        canvas, 
-        antialias: true,
-        alpha: true
-    });
-    
-    renderer.setSize(window.innerWidth, window.innerHeight);
-    
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
-    camera.position.z = 5;
-
-    const particlesGeometry = new THREE.BufferGeometry();
-    const particleCount = 2000;
-    
-    const posArray = new Float32Array(particleCount * 3);
-    for(let i = 0; i < particleCount * 3; i++) {
-        posArray[i] = (Math.random() - 0.5) * 10;
-    }
-    
-    particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
-    
-    const particlesMaterial = new THREE.PointsMaterial({
-        size: 0.02,
-        color: new THREE.Color(0x00FF00),
-        transparent: true,
-        opacity: 0.8,
-        blending: THREE.AdditiveBlending
-    });
-    
-    const particlesMesh = new THREE.Points(particlesGeometry, particlesMaterial);
-    scene.add(particlesMesh);
-
-    function animate() {
-        requestAnimationFrame(animate);
-        particlesMesh.rotation.x += 0.0005;
-        particlesMesh.rotation.y += 0.001;
-        renderer.render(scene, camera);
-    }
-    
-    animate();
-    
-    window.addEventListener('resize', () => {
-        camera.aspect = window.innerWidth / window.innerHeight;
-        camera.updateProjectionMatrix();
-        renderer.setSize(window.innerWidth, window.innerHeight);
-    });
-}
-
-// Dynamic Glow Position Tracking
-function initCardGlowEffects() {
-    const cards = document.querySelectorAll('.service-card, .case-study, .chart-container, .contact-container, #contactForm, .app-card');
-    
-    cards.forEach(card => {
-        card.addEventListener('mousemove', (e) => {
-            const rect = card.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
-            card.style.setProperty('--mouse-x', `${x}px`);
-            card.style.setProperty('--mouse-y', `${y}px`);
+            // Animate the stat counters once map loads
+            initCounterObserver();
+        })
+        .catch(() => {
+            container.innerHTML = '<p style="text-align:center;color:var(--text-muted);padding:3rem 0;">Map unavailable — threat data feed active.</p>';
         });
-        
+}
+
+/* =====================================================
+   CARD GLOW EFFECTS (Mouse-follow radial gradient)
+   ===================================================== */
+function initCardGlowEffects() {
+    const cards = document.querySelectorAll('.service-card, .case-study, .chart-container, .app-card');
+    cards.forEach(card => {
+        card.addEventListener('mousemove', e => {
+            const rect = card.getBoundingClientRect();
+            card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+            card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+        });
         card.addEventListener('mouseleave', () => {
             card.style.removeProperty('--mouse-x');
             card.style.removeProperty('--mouse-y');
@@ -419,560 +791,79 @@ function initCardGlowEffects() {
     });
 }
 
+/* =====================================================
+   THREE.JS PARTICLE BACKGROUND
+   ===================================================== */
+function initParticles() {
+    const canvas = document.getElementById('threeCanvas');
+    if (!canvas || !window.THREE) return;
 
-// Initialize Apps Showcase
-function initAppsShowcase() {
-    const apps = [
-        {
-            icon: 'mobile-screen',
-            title: 'SecureVault',
-            description: 'Military-grade encrypted storage for sensitive documents',
-            badges: ['Security', 'iOS', 'Android']
-        },
-        {
-            icon: 'chart-network',
-            title: 'Network Sentinel',
-            description: 'Real-time network monitoring and threat detection',
-            badges: ['Enterprise', 'Dashboard', 'AI']
-        },
-        {
-            icon: 'robot',
-            title: 'AI Companion',
-            description: 'Personal productivity assistant with natural language processing',
-            badges: ['AI', 'Productivity', 'Cross-platform']
-        },
-        {
-            icon: 'database',
-            title: 'DataFlow',
-            description: 'Enterprise data integration and visualization platform',
-            badges: ['Big Data', 'Analytics', 'Cloud']
-        }
-    ];
-
-    const grid = document.querySelector('.apps-grid');
-    if (!grid) return;
-
-    grid.innerHTML = apps.map(app => `
-        <div class="app-card">
-            <div class="app-icon">
-                <i class="fas fa-${app.icon}"></i>
-            </div>
-            <h3>${app.title}</h3>
-            <p>${app.description}</p>
-            <div class="app-badges">
-                ${app.badges.map(badge => `<span class="app-badge">${badge}</span>`).join('')}
-            </div>
-        </div>
-    `).join('');
-}
-
-// Update the initialization to include the apps showcase
-document.addEventListener('DOMContentLoaded', () => {
-    // ... existing initialization code ...
-    initAppsShowcase();
-    initCardGlowEffects(); // This will now include app cards too
-});
-
-
-
-// Add to Threat Analyzer section
-/* function initThreatTicker() {
-    const threats = [
-        "New Zero-Day Exploit Detected in Wild",
-        "Global Ransomware Attacks +37% This Month",
-        "AI-Powered Phishing Campaigns Rising"
-    ];
-    
-    const ticker = document.createElement('div');
-    ticker.className = 'threat-ticker';
-    document.querySelector('.hero').appendChild(ticker);
-    
-    // Rotate threats every 8 seconds
-    setInterval(() => {
-        const randomThreat = threats[Math.floor(Math.random() * threats.length)];
-        ticker.innerHTML = `<span class="alert-badge">LIVE THREAT</span> ${randomThreat}`;
-        ticker.classList.add('pulse');
-        setTimeout(() => ticker.classList.remove('pulse'), 1000);
-    }, 8000);
-} */
-
-// ======================
-// Threat Analyzer (Real API)
-// ======================
-/* async function initRadarChart() {
-    const ctx = document.getElementById('radarChart');
-    if (!ctx) return null;
-
-    try {
-        const response = await fetch(CONFIG.API_ENDPOINTS.THREAT_DATA);
-        if (!response.ok) throw new Error('API error');
-        const data = await response.json();
-
-        return new Chart(ctx, {
-            type: 'radar',
-            data: {
-                labels: data.categories,
-                datasets: [{
-                    label: 'Threat Level',
-                    data: data.values,
-                    backgroundColor: 'rgba(0, 255, 0, 0.1)',
-                    borderColor: '#00FF00',
-                    pointBackgroundColor: '#00FF00',
-                    borderWidth: 2
-                }]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                scales: {
-                    r: {
-                        angleLines: { color: 'rgba(204, 214, 246, 0.1)' },
-                        grid: { color: 'rgba(204, 214, 246, 0.1)' },
-                        pointLabels: { color: '#CCD6F6' },
-                        ticks: { display: false }
-                    }
-                },
-                plugins: { legend: { display: false } }
-            }
-        });
-    } catch (error) {
-        console.error("Threat API failed:", error);
-        return createMockRadarChart(ctx); // Fallback
-    }
-} */
-
-
-// New calculator component
-function initROICalculator() {
-    // Sample calculation logic
-    document.getElementById('calculate-roi').addEventListener('click', () => {
-        const potentialLoss = document.getElementById('potential-loss').value;
-        const investment = document.getElementById('solution-cost').value;
-        const roi = (potentialLoss * 0.7 - investment) / investment * 100;
-        document.getElementById('roi-result').innerHTML = `
-            <h4>Estimated ROI: <span class="highlight">${Math.round(roi)}%</span></h4>
-            <p>Potential breach cost reduction: $${(potentialLoss * 0.7).toLocaleString()}</p>
-        `;
-    });
-}
-
-// Threat Map 
-function initThreatMap() {
-    if (!window.d3) {
-        console.warn("D3.js not loaded - skipping threat map");
+    // Respect prefers-reduced-motion
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        canvas.style.display = 'none';
         return;
     }
 
-    // Map dimensions
-    const width = document.getElementById('threatMap').clientWidth;
-    const height = 500;
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
-    // Create SVG container
-    const svg = d3.select("#threatMap")
-        .append("svg")
-        .attr("width", width)
-        .attr("height", height);
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+    camera.position.z = 5;
 
-    // Projection and path
-    const projection = d3.geoMercator()
-        .scale(130)
-        .translate([width / 2, height / 1.5]);
-
-    const path = d3.geoPath().projection(projection);
-
-    // Load world map data
-    d3.json("https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json").then(world => {
-        const countries = topojson.feature(world, world.objects.countries);
-
-        // Draw countries
-        svg.selectAll(".country")
-            .data(countries.features)
-            .enter()
-            .append("path")
-            .attr("class", "country")
-            .attr("d", path)
-            .style("fill", "rgba(136, 146, 176, 0.1)")
-            .style("stroke", "rgba(136, 146, 176, 0.3)");
-
-        // Generate fake threat data
-        const threatData = [
-            { loc: [ -74.006, 40.7128 ], severity: "critical" },  // NYC
-            { loc: [ -118.2437, 34.0522 ], severity: "warning" }, // LA
-            { loc: [ 139.6917, 35.6895 ], severity: "critical" }, // Tokyo
-            { loc: [ -0.1276, 51.5072 ], severity: "warning" },  // London
-            { loc: [ 37.6173, 55.7558 ], severity: "neutral" }    // Moscow
-        ];
-
-        // Plot threats
-        threatData.forEach((threat) => {
-            const [x, y] = projection(threat.loc);
-            
-            svg.append("circle")
-                .attr("cx", x)
-                .attr("cy", y)
-                .attr("r", 8)
-                .style("fill", getSeverityColor(threat.severity))
-                .style("opacity", 0.7)
-                .call(pulse, threat.severity);
-        });
-
-        // Simulate real-time updates
-        /* setInterval(() => {
-            const newThreat = {
-                loc: [Math.random() * 360 - 180, Math.random() * 180 - 90],
-                severity: ["critical", "warning", "neutral"][Math.floor(Math.random() * 3)]
-            };
-            
-            const [x, y] = projection(newThreat.loc);
-            
-            svg.append("circle")
-                .attr("cx", x)
-                .attr("cy", y)
-                .attr("r", 0)
-                .style("fill", getSeverityColor(newThreat.severity))
-                .transition()
-                .duration(1000)
-                .attr("r", 8)
-                .call(pulse, newThreat.severity);
-        }, 3000); */
-// ======================
-// Threat Map (Live Data)
-// ======================
-async function initThreatMap() {
-    try {
-        const response = await fetch('https://api.kreativatech.com/threat-map');
-        const threats = await response.json();
-        renderThreatMap(threats);
-        updateThreatStats(threats.stats);
-    } catch (error) {
-        console.error("Using mock threat data", error);
-        renderThreatMap(CONFIG.FALLBACK_DATA.threats);
+    const count = 1500;
+    const positions = new Float32Array(count * 3);
+    for (let i = 0; i < count * 3; i++) {
+        positions[i] = (Math.random() - 0.5) * 10;
     }
-}
+
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+
+    const material = new THREE.PointsMaterial({
+        size: 0.018,
+        color: new THREE.Color(0x3B82F6),
+        transparent: true,
+        opacity: 0.6,
+        blending: THREE.AdditiveBlending
     });
 
-    // Pulse animation function
-    function pulse(selection, severity) {
-        if (severity === "neutral") return;
-        
-        selection.transition()
-            .duration(2000)
-            .attr("r", 12)
-            .style("opacity", 0)
-            .transition()
-            .duration(1000)
-            .attr("r", 8)
-            .style("opacity", 0.7)
-            .on("end", function() {
-                if (severity === "critical") {
-                    d3.select(this).call(pulse, severity);
-                }
-            });
-    }
+    const mesh = new THREE.Points(geometry, material);
+    scene.add(mesh);
 
-    // Helper function for severity colors
-    function getSeverityColor(severity) {
-        return {
-            critical: "#ff4d4d",
-            warning: "#ffcc00",
-            neutral: "#00ff00"
-        }[severity];
-    }
-
-    // Animate stats counters
-    animateStats();
-}
-
-function animateStats() {
-    document.querySelectorAll('[data-count]').forEach(el => {
-        const target = +el.getAttribute('data-count');
-        const duration = 2000;
-        const start = 0;
-        const increment = target / (duration / 16);
-        
-        let current = start;
-        const timer = setInterval(() => {
-            current += increment;
-            if (current >= target) {
-                clearInterval(timer);
-                current = target;
-            }
-            el.textContent = Math.floor(current).toLocaleString();
-        }, 16);
-    });
-}
-
-
-// New Threat Ticker Functionality
-function initThreatTicker() {
-    const threats = [
-        "New Zero-Day Exploit Detected in Wild",
-        "Global Ransomware Attacks +37% This Month",
-        "AI-Powered Phishing Campaigns Rising",
-        "Critical Vulnerability in Apache Log4j (CVE-2024-1234)"
-    ];
-    
-    const ticker = document.querySelector('.threat-ticker #ticker-text');
-    if (!ticker) return;
-    
-    let currentIndex = 0;
-    
-    const updateTicker = () => {
-        // Animate out
-        gsap.to(ticker, {
-            opacity: 0,
-            duration: 0.5,
-            onComplete: () => {
-                ticker.textContent = threats[currentIndex];
-                // Animate in
-                gsap.to(ticker, {
-                    opacity: 1,
-                    duration: 0.5
-                });
-                
-                // Pulse animation for critical alerts
-                if (currentIndex === 0 || currentIndex === 3) {
-                    gsap.to('.threat-ticker', {
-                        backgroundColor: 'rgba(255, 0, 0, 0.3)',
-                        duration: 0.5,
-                        yoyo: true,
-                        repeat: 1
-                    });
-                }
-                
-                currentIndex = (currentIndex + 1) % threats.length;
-            }
-        });
+    let animId;
+    const animate = () => {
+        animId = requestAnimationFrame(animate);
+        mesh.rotation.x += 0.0003;
+        mesh.rotation.y += 0.0008;
+        renderer.render(scene, camera);
     };
-    
-    // Initial update
-    updateTicker();
-    
-    // Update every 8 seconds
-    setInterval(updateTicker, 8000);
-}
+    animate();
 
-
-/* async function fetchAlienVaultThreats() {
-    // Now fetch from your own proxy
-    const url = "/api/otx";
-    try {
-        const res = await fetch(url, { headers: { "Accept": "application/json" } });
-        if (!res.ok) throw new Error("AlienVault OTX API error");
-        const data = await res.json();
-        // Get top pulse names
-        return (data.results || []).slice(0, 5).map(p => p.name);
-    } catch (e) {
-        console.warn("AlienVault OTX fetch failed:", e);
-        return [];
-    }
-}
-
-async function fetchCISAThreats() {
-    // Now fetch from your own proxy
-    const url = "/api/cisa";
-    try {
-        const res = await fetch(url, { headers: { "Accept": "application/json" } });
-        if (!res.ok) throw new Error("CISA API error");
-        const data = await res.json();
-        // Get top advisories titles
-        return (data.items || []).slice(0, 5).map(item => item.title);
-    } catch (e) {
-        console.warn("CISA fetch failed:", e);
-        return [];
-    }
-} */
-
-/* async function initThreatTicker() {
-    const ticker = document.querySelector('.threat-ticker #ticker-text');
-    if (!ticker) return;
-
-    // Show loading state
-    ticker.textContent = "Loading live threat intelligence...";
-
-    // Fetch from both APIs via your proxy
-    let threats = [];
-    const [otx, cisa] = await Promise.all([
-        fetchAlienVaultThreats(),
-        fetchCISAThreats()
-    ]);
-    threats = [...otx, ...cisa].filter(Boolean);
-
-    if (threats.length === 0) {
-        threats = ["No live threats available. Check your connection or try again later."];
-    }
-
-    let currentIndex = 0;
-
-    const updateTicker = () => {
-        // Animate out
-        gsap.to(ticker, {
-            opacity: 0,
-            duration: 0.5,
-            onComplete: () => {
-                ticker.textContent = threats[currentIndex];
-                // Animate in
-                gsap.to(ticker, {
-                    opacity: 1,
-                    duration: 0.5
-                });
-
-                // Pulse animation for critical alerts (if keywords found)
-                if (/zero.?day|critical|exploit|ransomware|urgent|cve|vulnerab/i.test(threats[currentIndex])) {
-                    gsap.to('.threat-ticker', {
-                        backgroundColor: 'rgba(255, 0, 0, 0.3)',
-                        duration: 0.5,
-                        yoyo: true,
-                        repeat: 1
-                    });
-                }
-                currentIndex = (currentIndex + 1) % threats.length;
-            }
-        });
+    const onResize = () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
     };
+    window.addEventListener('resize', onResize, { passive: true });
 
-    // Initial update
-    updateTicker();
-
-    // Update every 8 seconds
-    setInterval(updateTicker, 8000);
-} */
-
-
-// New Risk Calculator
-function initRiskCalculator() {
-    const employeeCount = document.getElementById('employee-count');
-    const employeeDisplay = document.getElementById('employee-display');
-    const systemsCount = document.getElementById('critical-systems');
-    const systemsDisplay = document.getElementById('systems-display');
-    const calculateBtn = document.getElementById('calculate-risk');
-    const riskLevel = document.getElementById('risk-level');
-    const riskScore = document.getElementById('risk-score');
-    const riskDescription = document.getElementById('risk-description');
-    
-    if (!employeeCount || !calculateBtn) return;
-    
-    // Update slider displays
-    employeeCount.addEventListener('input', () => {
-        employeeDisplay.textContent = employeeCount.value;
-    });
-    
-    systemsCount.addEventListener('input', () => {
-        systemsDisplay.textContent = systemsCount.value;
-    });
-    
-    // Calculate risk
-    calculateBtn.addEventListener('click', () => {
-        const employees = parseInt(employeeCount.value);
-        const systems = parseInt(systemsCount.value);
-        
-        // Simple risk algorithm (replace with your actual calculation)
-        const risk = Math.min(100, 
-            (employees * 0.02) + 
-            (systems * 1.5) + 
-            (Math.random() * 10)
-        );
-        
-        // Animate the result
-        gsap.to(riskLevel, {
-            width: `${risk}%`,
-            duration: 1.5,
-            ease: "power3.out"
-        });
-        
-        // Animate counter
-        let current = 0;
-        const duration = 2000;
-        const increment = risk / (duration / 16);
-        
-        const timer = setInterval(() => {
-            current += increment;
-            if (current >= risk) {
-                clearInterval(timer);
-                current = risk;
-            }
-            riskScore.textContent = `${Math.floor(current)}%`;
-        }, 16);
-        
-        // Set description based on risk level
-        let description = "";
-        if (risk < 30) {
-            description = "Low risk profile. Basic security measures recommended.";
-        } else if (risk < 60) {
-            description = "Moderate risk. Consider enhanced security controls.";
+    // Clean up if section leaves view
+    const heroObserver = new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting) {
+            cancelAnimationFrame(animId);
         } else {
-            description = "High risk exposure. Immediate assessment recommended.";
+            animate();
         }
-        
-        riskDescription.textContent = description;
-    });
+    }, { threshold: 0 });
+    heroObserver.observe(canvas.closest('.hero') || canvas);
 }
 
-// Initialize new components in DOMContentLoaded
-document.addEventListener('DOMContentLoaded', () => {
-    // Existing initializations...
-    
-    // New components
-    initThreatTicker();
-    initRiskCalculator();
-    
-    // Animate dashboard counters
-    animateDashboardCounters();
-});
-
-// Animate dashboard counters
-function animateDashboardCounters() {
-    document.querySelectorAll('.live-counter').forEach(el => {
-        const target = parseInt(el.getAttribute('data-target'));
-        const duration = 2000;
-        const start = 0;
-        const increment = target / (duration / 16);
-        
-        let current = start;
-        const timer = setInterval(() => {
-            current += increment;
-            if (current >= target) {
-                clearInterval(timer);
-                current = target;
-            }
-            el.textContent = Math.floor(current).toLocaleString();
-        }, 16);
-    });
-}
-
-// Enhanced Chat with Security Questions
-function initChat() {
-    // Existing chat code...
-    
-    // Add security-specific responses
-    const securityResponses = {
-        "compliance": "Our platform automates 85-95% of compliance requirements for standards like GDPR, HIPAA, and NIST CSF. Would you like me to send you our compliance checklist?",
-        "pricing": "We offer tiered pricing based on your organization's size and needs. Enterprise packages start at $15K/month. I can connect you with our sales team for a custom quote.",
-        "case study": "We recently helped a Fortune 500 healthcare provider reduce security incidents by 92%. Here's the full case study: [link]"
-    };
-    
-    // Modify handleSendMessage to detect security keywords
-    const handleSendMessage = () => {
-        const message = userMessage.value.trim().toLowerCase();
-        if (message) {
-            addMessage(message, true);
-            userMessage.value = '';
-            
-            // Check for keywords
-            let response = "I'll help with that. Our security experts can provide more details.";
-            for (const [keyword, reply] of Object.entries(securityResponses)) {
-                if (message.includes(keyword)) {
-                    response = reply;
-                    break;
-                }
-            }
-            
-            setTimeout(() => {
-                addMessage(response);
-            }, 1000);
-        }
-    };
-    
-    // Update event listeners...
-}
-
+/* CSS spin utility (injected) */
+const style = document.createElement('style');
+style.textContent = `
+  .spin { animation: spin 1s linear infinite; transform-origin: center; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .spin { animation: none; } }
+`;
+document.head.appendChild(style);

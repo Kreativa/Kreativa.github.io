@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Kreativa Tech — AI Cybersecurity Team</title>
+    <meta name="description" content="Meet the team behind Kreativa Tech. We're security engineers and AI researchers on a mission to make enterprise-grade threat detection accessible to every organisation.">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/logos/favicon/favicon-32x32.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .page-hero {
+            padding: calc(var(--nav-height) + 5rem) 5% 5rem;
+            background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-deep) 100%);
+            border-bottom: 1px solid var(--border);
+        }
+        .page-hero .hero-eyebrow { display: inline-flex; align-items: center; gap: 0.6rem; background: rgba(6,182,212,0.1); border: 1px solid rgba(6,182,212,0.3); color: var(--accent-cyan); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.4rem 1rem; border-radius: 999px; margin-bottom: 1.75rem; }
+        .page-hero h1 { font-size: clamp(2.25rem, 4vw, 3.5rem); margin-bottom: 1.25rem; max-width: 20ch; }
+        .page-hero p { max-width: 55ch; font-size: 1.05rem; line-height: 1.75; }
+        .page-hero-inner { max-width: var(--max-w); margin: 0 auto; }
+
+        .mission-section { background: var(--bg-deep); }
+        .mission-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+        .mission-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 2.5rem; }
+        .mission-stat { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; }
+        .mission-stat-value { font-size: 2rem; font-family: 'IBM Plex Sans', sans-serif; font-weight: 700; color: var(--accent-blue); line-height: 1; margin-bottom: 0.4rem; }
+        .mission-stat-label { font-size: 0.8rem; color: var(--text-muted); }
+        .mission-visual { background: var(--bg-card); border: 1px solid var(--border-accent); border-radius: var(--radius-lg); padding: 2.5rem; }
+        .mission-visual p { font-size: 1.15rem; line-height: 1.8; color: var(--text-secondary); font-style: italic; margin-bottom: 1.5rem; }
+        .mission-visual cite { font-size: 0.875rem; color: var(--text-muted); font-style: normal; }
+
+        .values-section { background: var(--bg-primary); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+        .values-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; }
+        .value-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.75rem; }
+        .value-icon { width: 48px; height: 48px; background: rgba(59,130,246,0.1); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: var(--accent-blue); margin-bottom: 1rem; }
+        .value-card h3 { margin-bottom: 0.6rem; font-size: 1.1rem; }
+        .value-card p { font-size: 0.875rem; color: var(--text-muted); margin: 0; }
+
+        .team-section { background: var(--bg-deep); }
+        .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; }
+        .team-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 2rem; text-align: center; transition: var(--transition); }
+        .team-card:hover { border-color: var(--border-accent); transform: translateY(-3px); }
+        .team-avatar { width: 80px; height: 80px; border-radius: 50%; margin: 0 auto 1rem; display: block; object-fit: cover; }
+        .team-name { font-size: 1rem; font-weight: 700; color: var(--text-primary); margin-bottom: 0.25rem; }
+        .team-role { font-size: 0.8rem; color: var(--accent-blue); font-weight: 600; margin-bottom: 0.75rem; }
+        .team-bio { font-size: 0.82rem; color: var(--text-muted); line-height: 1.6; margin: 0; }
+
+        .timeline-section { background: var(--bg-primary); border-top: 1px solid var(--border); }
+        .timeline { max-width: 680px; margin: 0 auto; position: relative; }
+        .timeline::before { content: ''; position: absolute; left: 20px; top: 0; bottom: 0; width: 2px; background: var(--border); }
+        .timeline-item { display: flex; gap: 2rem; margin-bottom: 2.5rem; position: relative; }
+        .timeline-dot { width: 42px; height: 42px; background: var(--bg-card); border: 2px solid var(--accent-blue); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 0.7rem; font-weight: 700; color: var(--accent-blue); font-family: 'IBM Plex Sans', monospace; z-index: 1; }
+        .timeline-content h4 { color: var(--text-primary); margin-bottom: 0.35rem; }
+        .timeline-content p { font-size: 0.875rem; color: var(--text-muted); margin: 0; }
+
+        @media (max-width: 768px) {
+            .mission-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+            .mission-stats { grid-template-columns: 1fr 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="nav-container">
+        <a href="/" class="nav-logo" aria-label="Kreativa Tech home">
+            <img src="assets/logos/Logo - White.png" alt="Kreativa Tech" height="36" width="auto">
+        </a>
+        <div class="nav-links">
+            <a href="index.html#solutions" class="nav-link">Solutions</a>
+            <a href="index.html#compliance" class="nav-link">Compliance</a>
+            <a href="pricing.html" class="nav-link">Pricing</a>
+            <a href="about.html" class="nav-link" style="color:var(--text-primary)">About</a>
+        </div>
+        <div class="nav-cta">
+            <a href="index.html#contact" class="nav-login">Client Portal</a>
+            <a href="index.html#contact" class="nav-demo-btn">Book Demo</a>
+        </div>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false">
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+        </button>
+    </div>
+</nav>
+
+<div id="mobileMenu" class="mobile-menu" aria-hidden="true">
+    <div class="mobile-menu-content">
+        <button id="mobileMenuClose" class="mobile-close-btn" aria-label="Close menu">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+        <nav>
+            <a href="index.html#solutions" class="mobile-nav-link">Solutions</a>
+            <a href="pricing.html" class="mobile-nav-link">Pricing</a>
+            <a href="about.html" class="mobile-nav-link">About</a>
+            <a href="index.html#contact" class="mobile-nav-link">Contact</a>
+        </nav>
+        <div class="mobile-menu-cta">
+            <a href="index.html#contact" class="mobile-demo-btn">Book Demo</a>
+        </div>
+    </div>
+</div>
+<div id="mobileOverlay" class="mobile-overlay" aria-hidden="true"></div>
+
+<!-- Page Hero -->
+<header class="page-hero">
+    <div class="page-hero-inner">
+        <div class="hero-eyebrow">Our Story</div>
+        <h1>We Built the Security Platform We Wished Existed</h1>
+        <p>Founded by former CISO practitioners and AI researchers, Kreativa started with a simple conviction: enterprise-grade threat detection should be accessible, fast to deploy, and actually work.</p>
+    </div>
+</header>
+
+<!-- Mission -->
+<section class="mission-section">
+    <div class="section-inner">
+        <div class="mission-grid">
+            <div>
+                <div class="section-badge">OUR MISSION</div>
+                <h2 class="section-title">Making Breach Prevention the Default</h2>
+                <p style="margin-bottom:1.25rem;">The average enterprise security team spends 60% of their time on alert triage and compliance paperwork — leaving little capacity for proactive threat hunting or strategic security improvements.</p>
+                <p>We built Kreativa to invert that ratio. Our AI handles the signal noise so your team can focus on the decisions that matter. Not reaction. Prevention.</p>
+                <div class="mission-stats">
+                    <div class="mission-stat">
+                        <div class="mission-stat-value">200+</div>
+                        <div class="mission-stat-label">Enterprise customers worldwide</div>
+                    </div>
+                    <div class="mission-stat">
+                        <div class="mission-stat-value">40</div>
+                        <div class="mission-stat-label">Countries with active deployments</div>
+                    </div>
+                    <div class="mission-stat">
+                        <div class="mission-stat-value">1.7M+</div>
+                        <div class="mission-stat-label">Threats blocked monthly</div>
+                    </div>
+                    <div class="mission-stat">
+                        <div class="mission-stat-value">2020</div>
+                        <div class="mission-stat-label">Founded</div>
+                    </div>
+                </div>
+            </div>
+            <div class="mission-visual">
+                <p>"The security industry has conditioned buyers to accept 47-minute mean detection times as normal. They're not. We knew AI could change this — and it has."</p>
+                <cite>— Rafael Mora, Co-Founder &amp; CEO</cite>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Values -->
+<section class="values-section">
+    <div class="section-inner">
+        <div class="section-badge">OUR VALUES</div>
+        <h2 class="section-title">How We Work</h2>
+        <div class="values-grid">
+            <div class="value-card">
+                <div class="value-icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                </div>
+                <h3>Security-First by Design</h3>
+                <p>We apply the same zero-trust principles we sell to our customers to every system we operate. SOC 2 Type II, ISO 27001, and annual third-party penetration testing.</p>
+            </div>
+            <div class="value-card">
+                <div class="value-icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                </div>
+                <h3>Radical Transparency</h3>
+                <p>We publish our accuracy metrics with methodology, report every platform incident publicly, and show customers exactly what our AI is detecting and why.</p>
+            </div>
+            <div class="value-card">
+                <div class="value-icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                </div>
+                <h3>Speed Obsession</h3>
+                <p>Every millisecond of detection delay is an attacker advantage. We measure everything in seconds and minutes, not hours and days. Speed is our core product commitment.</p>
+            </div>
+            <div class="value-card">
+                <div class="value-icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </div>
+                <h3>Customer Outcomes, Not Features</h3>
+                <p>We measure our success by your breach reduction rate, compliance overhead eliminated, and analyst hours freed — not by features shipped or ARR milestones.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Team -->
+<section class="team-section" id="team">
+    <div class="section-inner">
+        <div class="section-badge">THE TEAM</div>
+        <h2 class="section-title">People You're Trusting With Your Security</h2>
+        <p class="section-subtitle">Former practitioners. PhD researchers. Ex-NSA. Ex-Google. Fiercely focused on one thing: making your environment harder to breach.</p>
+        <div class="team-grid">
+            <div class="team-card">
+                <img src="https://ui-avatars.com/api/?name=Rafael+Mora&background=3B82F6&color=fff&size=80&bold=true" alt="Photo of Rafael Mora" class="team-avatar" width="80" height="80" loading="lazy">
+                <div class="team-name">Rafael Mora</div>
+                <div class="team-role">Co-Founder &amp; CEO</div>
+                <p class="team-bio">Former CISO at a $4B fintech. Built enterprise security programs from 0 to SOC 2 / ISO 27001. 18 years in threat intelligence.</p>
+            </div>
+            <div class="team-card">
+                <img src="https://ui-avatars.com/api/?name=Dr+Aisha+Patel&background=06B6D4&color=fff&size=80&bold=true" alt="Photo of Dr. Aisha Patel" class="team-avatar" width="80" height="80" loading="lazy">
+                <div class="team-name">Dr. Aisha Patel</div>
+                <div class="team-role">Co-Founder &amp; CTO</div>
+                <p class="team-bio">PhD in ML from Stanford. Led AI security research at Google DeepMind. 40+ published papers on adversarial threat modelling.</p>
+            </div>
+            <div class="team-card">
+                <img src="https://ui-avatars.com/api/?name=James+Thornton&background=F97316&color=fff&size=80&bold=true" alt="Photo of James Thornton" class="team-avatar" width="80" height="80" loading="lazy">
+                <div class="team-name">James Thornton</div>
+                <div class="team-role">VP of Engineering</div>
+                <p class="team-bio">Ex-NSA Tailored Access Operations. 15 years building high-availability security infrastructure. Architect of Kreativa's core detection engine.</p>
+            </div>
+            <div class="team-card">
+                <img src="https://ui-avatars.com/api/?name=Sofia+Chen&background=22C55E&color=fff&size=80&bold=true" alt="Photo of Sofia Chen" class="team-avatar" width="80" height="80" loading="lazy">
+                <div class="team-name">Sofia Chen</div>
+                <div class="team-role">Chief Revenue Officer</div>
+                <p class="team-bio">Previously VP Sales at Palo Alto Networks. Scaled enterprise security sales teams from $0 to $200M ARR across three companies.</p>
+            </div>
+            <div class="team-card">
+                <img src="https://ui-avatars.com/api/?name=Daniel+Osei&background=8B5CF6&color=fff&size=80&bold=true" alt="Photo of Daniel Osei" class="team-avatar" width="80" height="80" loading="lazy">
+                <div class="team-name">Daniel Osei</div>
+                <div class="team-role">Head of Compliance &amp; Legal</div>
+                <p class="team-bio">Former regulatory counsel at the UK ICO. Deep expertise in GDPR, HIPAA, NIS2 directive, and global data protection law.</p>
+            </div>
+            <div class="team-card">
+                <img src="https://ui-avatars.com/api/?name=Yuki+Tanaka&background=EAB308&color=fff&size=80&bold=true" alt="Photo of Yuki Tanaka" class="team-avatar" width="80" height="80" loading="lazy">
+                <div class="team-name">Yuki Tanaka</div>
+                <div class="team-role">Principal AI Researcher</div>
+                <p class="team-bio">MSc from MIT. Specialises in federated learning for privacy-preserving threat detection. Lead author of Kreativa's threat classification model.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Timeline -->
+<section class="timeline-section">
+    <div class="section-inner">
+        <div class="section-badge">MILESTONES</div>
+        <h2 class="section-title">Our Journey</h2>
+        <div class="timeline" role="list">
+            <div class="timeline-item" role="listitem">
+                <div class="timeline-dot">2020</div>
+                <div class="timeline-content">
+                    <h4>Founded in San José</h4>
+                    <p>Rafael and Aisha left their roles to build the AI threat detection platform they wished had existed during their practitioner years.</p>
+                </div>
+            </div>
+            <div class="timeline-item" role="listitem">
+                <div class="timeline-dot">2021</div>
+                <div class="timeline-content">
+                    <h4>Seed Funding &amp; First Customers</h4>
+                    <p>Raised $4.5M seed round. Signed first 12 enterprise customers, including two Fortune 500 financial institutions.</p>
+                </div>
+            </div>
+            <div class="timeline-item" role="listitem">
+                <div class="timeline-dot">2022</div>
+                <div class="timeline-content">
+                    <h4>SOC 2 Type II &amp; ISO 27001 Certification</h4>
+                    <p>Achieved both certifications simultaneously — an industry first for a company at our stage. Set the compliance bar we now help customers meet.</p>
+                </div>
+            </div>
+            <div class="timeline-item" role="listitem">
+                <div class="timeline-dot">2023</div>
+                <div class="timeline-content">
+                    <h4>Series A — $28M</h4>
+                    <p>Raised Series A to expand to Europe and APAC. Reached 100 enterprise customers across 25 countries. Launched compliance automation module.</p>
+                </div>
+            </div>
+            <div class="timeline-item" role="listitem">
+                <div class="timeline-dot">2024</div>
+                <div class="timeline-content">
+                    <h4>Microsoft Security Partner of the Year</h4>
+                    <p>Recognised as Microsoft Security Partner of the Year for AI integration excellence. Expanded to 200+ enterprise customers across 40 countries.</p>
+                </div>
+            </div>
+            <div class="timeline-item" role="listitem">
+                <div class="timeline-dot">2025</div>
+                <div class="timeline-content">
+                    <h4>1.7M+ Threats Blocked Monthly</h4>
+                    <p>Platform now blocking 1.7M+ threats per month with 98.7% detection accuracy. Actively protecting critical infrastructure across healthcare, finance, and government.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section style="background:var(--bg-deep);text-align:center;padding:5rem 5%;">
+    <div class="section-badge">JOIN US</div>
+    <h2 style="margin-bottom:1rem;">Work With People Who Care About Getting It Right</h2>
+    <p style="max-width:48ch;margin:0 auto 2.5rem;font-size:1rem;">We're hiring security engineers, AI researchers, and enterprise sales professionals. See open roles or reach out directly.</p>
+    <div class="cta-container" style="justify-content:center;">
+        <a href="index.html#contact" class="primary-btn">View Open Roles</a>
+        <a href="index.html#contact" class="secondary-btn">Book a Demo</a>
+    </div>
+</section>
+
+<footer class="site-footer">
+    <div class="footer-inner">
+        <div class="footer-brand">
+            <img src="assets/logos/Logo - White.png" alt="Kreativa Tech" height="32" loading="lazy">
+            <p>AI-powered cybersecurity for enterprise teams. SOC2 Type II certified.</p>
+        </div>
+        <div class="footer-links-grid">
+            <div class="footer-col">
+                <h4>Platform</h4>
+                <a href="index.html#solutions">Threat Detection</a>
+                <a href="index.html#compliance">Compliance</a>
+                <a href="pricing.html">Pricing</a>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <a href="about.html">About</a>
+                <a href="index.html#contact">Contact</a>
+            </div>
+            <div class="footer-col">
+                <h4>Legal</h4>
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="terms.html">Terms of Service</a>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2025 Kreativa Tech. All rights reserved.</p>
+    </div>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const btn = document.getElementById('mobileMenuBtn');
+    const menu = document.getElementById('mobileMenu');
+    const overlay = document.getElementById('mobileOverlay');
+    const close = document.getElementById('mobileMenuClose');
+    const open = () => { menu.classList.add('open'); menu.setAttribute('aria-hidden','false'); btn.setAttribute('aria-expanded','true'); overlay.classList.add('visible'); document.body.style.overflow='hidden'; };
+    const closeMenu = () => { menu.classList.remove('open'); menu.setAttribute('aria-hidden','true'); btn.setAttribute('aria-expanded','false'); overlay.classList.remove('visible'); document.body.style.overflow=''; };
+    btn?.addEventListener('click', open);
+    close?.addEventListener('click', closeMenu);
+    overlay?.addEventListener('click', closeMenu);
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+});
+</script>
+</body>
+</html>

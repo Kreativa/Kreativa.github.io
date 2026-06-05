@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing — Kreativa Tech | AI Cybersecurity for Enterprise</title>
+    <meta name="description" content="Transparent enterprise pricing for AI-powered threat detection and compliance automation. Starter, Professional, and Enterprise tiers. Book a demo to get a custom quote.">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/logos/favicon/favicon-32x32.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .page-hero {
+            padding: calc(var(--nav-height) + 4rem) 5% 4rem;
+            text-align: center;
+            background: linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-deep) 100%);
+            border-bottom: 1px solid var(--border);
+        }
+        .page-hero h1 { font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 1rem; }
+        .page-hero p { max-width: 52ch; margin: 0 auto; font-size: 1.05rem; }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .pricing-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 2.5rem 2rem;
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition);
+            position: relative;
+        }
+        .pricing-card:hover { border-color: var(--border-accent); transform: translateY(-3px); box-shadow: var(--shadow-blue); }
+        .pricing-card.featured {
+            border-color: var(--accent-blue);
+            box-shadow: var(--shadow-blue);
+        }
+
+        .featured-badge {
+            position: absolute;
+            top: -13px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--accent-blue);
+            color: #fff;
+            font-size: 0.7rem;
+            font-weight: 800;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            padding: 0.3rem 1rem;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .plan-name {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--accent-blue);
+            margin-bottom: 0.75rem;
+        }
+        .plan-price {
+            font-size: 2.75rem;
+            font-family: 'IBM Plex Sans', sans-serif;
+            font-weight: 700;
+            color: var(--text-primary);
+            line-height: 1;
+            margin-bottom: 0.35rem;
+        }
+        .plan-price span { font-size: 1rem; font-weight: 400; color: var(--text-muted); }
+        .plan-desc { font-size: 0.875rem; color: var(--text-muted); margin-bottom: 2rem; line-height: 1.6; }
+
+        .plan-features {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            flex: 1;
+            margin-bottom: 2rem;
+        }
+        .plan-features li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+        .plan-features li svg { color: var(--success); flex-shrink: 0; margin-top: 1px; }
+        .plan-features li.unavailable { color: var(--text-muted); }
+        .plan-features li.unavailable svg { color: var(--border); }
+
+        .plan-cta { margin-top: auto; }
+
+        .faq-section { background: var(--bg-primary); border-top: 1px solid var(--border); }
+        .faq-list { display: flex; flex-direction: column; gap: 1rem; max-width: 760px; margin: 0 auto; }
+        .faq-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+        }
+        .faq-question {
+            width: 100%;
+            text-align: left;
+            background: transparent;
+            border: none;
+            padding: 1.25rem 1.5rem;
+            color: var(--text-primary);
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            min-height: 56px;
+            font-family: 'IBM Plex Sans', sans-serif;
+        }
+        .faq-question:hover { color: var(--accent-blue); }
+        .faq-question:focus-visible { outline: 2px solid var(--accent-blue); outline-offset: -2px; }
+        .faq-icon { flex-shrink: 0; transition: transform 0.3s ease; color: var(--text-muted); }
+        .faq-item.open .faq-icon { transform: rotate(45deg); }
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s ease;
+        }
+        .faq-item.open .faq-answer { max-height: 300px; }
+        .faq-answer p {
+            padding: 0 1.5rem 1.25rem;
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            line-height: 1.7;
+            margin: 0;
+            border-top: 1px solid var(--border);
+            padding-top: 1rem;
+        }
+
+        .pricing-cta-section {
+            background: var(--bg-deep);
+            text-align: center;
+            padding: 5rem 5%;
+        }
+        .pricing-cta-section h2 { margin-bottom: 1rem; }
+        .pricing-cta-section p { max-width: 52ch; margin: 0 auto 2rem; }
+        .pricing-cta-section .cta-container { justify-content: center; }
+    </style>
+</head>
+<body>
+
+<nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="nav-container">
+        <a href="/" class="nav-logo" aria-label="Kreativa Tech home">
+            <img src="assets/logos/Logo - White.png" alt="Kreativa Tech" height="36" width="auto">
+        </a>
+        <div class="nav-links">
+            <a href="index.html#solutions" class="nav-link">Solutions</a>
+            <a href="index.html#compliance" class="nav-link">Compliance</a>
+            <a href="pricing.html" class="nav-link" style="color:var(--text-primary)">Pricing</a>
+            <a href="about.html" class="nav-link">About</a>
+        </div>
+        <div class="nav-cta">
+            <a href="index.html#contact" class="nav-login">Client Portal</a>
+            <a href="index.html#contact" class="nav-demo-btn">Book Demo</a>
+        </div>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false">
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+        </button>
+    </div>
+</nav>
+
+<div id="mobileMenu" class="mobile-menu" aria-hidden="true">
+    <div class="mobile-menu-content">
+        <button id="mobileMenuClose" class="mobile-close-btn" aria-label="Close menu">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+        <nav>
+            <a href="index.html#solutions" class="mobile-nav-link">Solutions</a>
+            <a href="index.html#compliance" class="mobile-nav-link">Compliance</a>
+            <a href="pricing.html" class="mobile-nav-link">Pricing</a>
+            <a href="about.html" class="mobile-nav-link">About</a>
+            <a href="index.html#contact" class="mobile-nav-link">Contact</a>
+        </nav>
+        <div class="mobile-menu-cta">
+            <a href="index.html#contact" class="mobile-demo-btn">Book Demo</a>
+        </div>
+    </div>
+</div>
+<div id="mobileOverlay" class="mobile-overlay" aria-hidden="true"></div>
+
+<!-- Page Hero -->
+<header class="page-hero">
+    <div class="section-badge">PRICING</div>
+    <h1>Security That Pays For Itself</h1>
+    <p>Transparent pricing with no hidden fees. Every plan includes onboarding, support, and compliance automation. Average enterprise customer sees 4x ROI in year one.</p>
+</header>
+
+<!-- Pricing Plans -->
+<section style="background:var(--bg-deep);">
+    <div class="section-inner">
+        <p style="text-align:center;margin-bottom:3rem;color:var(--text-muted);font-size:0.875rem;">All plans include a 14-day free trial. No credit card required.</p>
+        <div class="pricing-grid">
+
+            <!-- Starter -->
+            <div class="pricing-card">
+                <div class="plan-name">Starter</div>
+                <div class="plan-price">$1,250<span> / month</span></div>
+                <p class="plan-desc">For growing security teams at companies with 50–200 employees. Core threat detection and compliance monitoring.</p>
+                <ul class="plan-features">
+                    <li>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                        AI threat detection — up to 5 endpoints
+                    </li>
+                    <li>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                        GDPR &amp; HIPAA compliance monitoring
+                    </li>
+                    <li>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                        30 pre-built SIEM/SOAR connectors
+                    </li>
+                    <li>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                        Email &amp; Slack alerting
+                    </li>
+                    <li>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                        90-day log retention
+                    </li>
+                    <li>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                        Email support (48h SLA)
+                    </li>
+                    <li class="unavailable">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+                        Automated incident playbooks
+                    </li>
+                    <li class="unavailable">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+                        Dedicated CSM
+                    </li>
+                </ul>
+                <div class="plan-cta">
+                    <a href="index.html#contact" class="secondary-btn" style="width:100%;justify-content:center;text-decoration:none;">Start Free Trial</a>
+                </div>
+            </div>
+
+            <!-- Professional (Featured) -->
+            <div class="pricing-card featured">
+                <div class="featured-badge">Most Popular</div>
+                <div class="plan-name">Professional</div>
+                <div class="plan-price">$4,200<span> / month</span></div>
+                <p class="plan-desc">For 200–1,000-employee companies. Full AI threat detection, automated response, and all major compliance frameworks.</p>
+                <ul class="plan-features">
+                    <li>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                        Unlimited endpoint monitoring
+                    </li>
+                    <li>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                        GDPR, HIPAA, NIST, SOC 2, ISO 27001
+                    </li>
+                    <li>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                        150+ SIEM, SOAR &amp; cloud connectors
+                    </li>
+                    <li>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                        Automated incident response playbooks
+                    </li>
+                    <li>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                        1-year log retention &amp; audit trails
+                    </li>
+                    <li>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                        Priority support (4h SLA)
+                    </li>
+                    <li>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                        Quarterly security reviews
+                    </li>
+                    <li class="unavailable">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+                        Custom SLA &amp; dedicated CSM
+                    </li>
+                </ul>
+                <div class="plan-cta">
+                    <a href="index.html#contact" class="primary-btn" style="width:100%;justify-content:center;text-decoration:none;">Start Free Trial</a>
+                </div>
+            </div>
+
+            <!-- Enterprise -->
+            <div class="pricing-card">
+                <div class="plan-name">Enterprise</div>
+                <div class="plan-price">Custom</div>
+                <p class="plan-desc">For 1,000+ employee organisations with complex multi-cloud, on-premise, and hybrid environments. Full white-glove service.</p>
+                <ul class="plan-features">
+                    <li>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                        Everything in Professional
+                    </li>
+                    <li>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                        Custom AI model fine-tuning
+                    </li>
+                    <li>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                        Dedicated Customer Success Manager
+                    </li>
+                    <li>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                        Custom SLA (up to 99.99% uptime)
+                    </li>
+                    <li>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                        On-premise or private cloud deployment
+                    </li>
+                    <li>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                        24/7 phone support &amp; 1h incident SLA
+                    </li>
+                    <li>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                        Monthly executive security briefings
+                    </li>
+                    <li>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                        Custom compliance framework mapping
+                    </li>
+                </ul>
+                <div class="plan-cta">
+                    <a href="index.html#contact" class="primary-btn" style="width:100%;justify-content:center;text-decoration:none;">Contact Sales</a>
+                </div>
+            </div>
+        </div>
+        <p style="text-align:center;margin-top:2.5rem;font-size:0.8rem;color:var(--text-muted);">Prices shown in USD. Annual billing available at 15% discount. Volume discounts available for 5,000+ endpoints.</p>
+    </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section">
+    <div class="section-inner">
+        <div class="section-badge">FAQ</div>
+        <h2 class="section-title">Common Questions</h2>
+        <div class="faq-list">
+            <div class="faq-item">
+                <button class="faq-question" aria-expanded="false">
+                    Is there a free trial available?
+                    <svg class="faq-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14m-7-7h14"/></svg>
+                </button>
+                <div class="faq-answer" role="region">
+                    <p>Yes — all Starter and Professional plans include a 14-day free trial with full access to all features. No credit card required. Enterprise trials are available by arrangement with our sales team and typically include a 30-day proof-of-concept.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question" aria-expanded="false">
+                    How quickly can we deploy?
+                    <svg class="faq-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14m-7-7h14"/></svg>
+                </button>
+                <div class="faq-answer" role="region">
+                    <p>Most customers are fully deployed in under 15 minutes using our pre-built connectors. Enterprise deployments with custom integrations typically complete within 2–5 business days with dedicated onboarding support.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question" aria-expanded="false">
+                    Do you offer compliance documentation for procurement?
+                    <svg class="faq-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14m-7-7h14"/></svg>
+                </button>
+                <div class="faq-answer" role="region">
+                    <p>Yes. We provide our SOC 2 Type II report, ISO 27001 certificate, DPA (Data Processing Agreement) for GDPR, and security questionnaire responses (SIG, CAIQ) on request. Enterprise customers get access to our Trust Centre with all compliance documentation.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question" aria-expanded="false">
+                    Can we keep our existing SIEM?
+                    <svg class="faq-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14m-7-7h14"/></svg>
+                </button>
+                <div class="faq-answer" role="region">
+                    <p>Absolutely. Kreativa is designed to augment your existing stack, not replace it. We integrate with Splunk, Microsoft Sentinel, IBM QRadar, CrowdStrike, SentinelOne, Palo Alto Cortex, and 140+ other security tools via pre-built connectors or our open API.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question" aria-expanded="false">
+                    Where is our data stored?
+                    <svg class="faq-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14m-7-7h14"/></svg>
+                </button>
+                <div class="faq-answer" role="region">
+                    <p>By default, data is processed in our SOC 2-certified cloud infrastructure. EU customers have data residency options in Ireland and Frankfurt. Enterprise customers can deploy Kreativa in their own cloud environment (AWS, Azure, GCP) or on-premises for full data sovereignty.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="pricing-cta-section">
+    <div class="section-badge">READY TO START?</div>
+    <h2>Book a 30-Minute Demo</h2>
+    <p>See the platform live with your own environment details. No obligation, no sales pressure — just a straight answer to whether we're the right fit.</p>
+    <div class="cta-container">
+        <a href="index.html#contact" class="primary-btn">Book Your Demo</a>
+        <a href="index.html#compliance" class="secondary-btn">See Compliance Coverage</a>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="site-footer">
+    <div class="footer-inner">
+        <div class="footer-brand">
+            <img src="assets/logos/Logo - White.png" alt="Kreativa Tech" height="32" loading="lazy">
+            <p>AI-powered cybersecurity for enterprise teams. SOC2 Type II certified.</p>
+        </div>
+        <div class="footer-links-grid">
+            <div class="footer-col">
+                <h4>Platform</h4>
+                <a href="index.html#solutions">Threat Detection</a>
+                <a href="index.html#compliance">Compliance</a>
+                <a href="pricing.html">Pricing</a>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <a href="about.html">About</a>
+                <a href="index.html#contact">Contact</a>
+            </div>
+            <div class="footer-col">
+                <h4>Legal</h4>
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="terms.html">Terms of Service</a>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2025 Kreativa Tech. All rights reserved.</p>
+        <p>SOC2 Type II &bull; ISO 27001 &bull; Microsoft Partner</p>
+    </div>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    // Mobile nav
+    const btn = document.getElementById('mobileMenuBtn');
+    const menu = document.getElementById('mobileMenu');
+    const overlay = document.getElementById('mobileOverlay');
+    const close = document.getElementById('mobileMenuClose');
+    const open = () => { menu.classList.add('open'); menu.setAttribute('aria-hidden','false'); btn.setAttribute('aria-expanded','true'); overlay.classList.add('visible'); document.body.style.overflow='hidden'; };
+    const closeMenu = () => { menu.classList.remove('open'); menu.setAttribute('aria-hidden','true'); btn.setAttribute('aria-expanded','false'); overlay.classList.remove('visible'); document.body.style.overflow=''; };
+    btn?.addEventListener('click', open);
+    close?.addEventListener('click', closeMenu);
+    overlay?.addEventListener('click', closeMenu);
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+
+    // FAQ accordion
+    document.querySelectorAll('.faq-question').forEach(q => {
+        q.addEventListener('click', () => {
+            const item = q.closest('.faq-item');
+            const isOpen = item.classList.contains('open');
+            document.querySelectorAll('.faq-item').forEach(i => { i.classList.remove('open'); i.querySelector('.faq-question').setAttribute('aria-expanded','false'); });
+            if (!isOpen) { item.classList.add('open'); q.setAttribute('aria-expanded','true'); }
+        });
+    });
+});
+</script>
+</body>
+</html>
