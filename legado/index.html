@@ -10,11 +10,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
---bg:light-dark(#fbfaf7,#061a15);--panel:light-dark(#fff,#0b2620);--ink:light-dark(#0e1f1a,#ece7da);--soft:light-dark(#55625d,#a9b3ab);
---line:light-dark(#e2ddd0,#1d3a32);--em:#0c3b2e;--em2:#072a20;--gold:#c9a961;--goldink:light-dark(#8a6a24,#d9bd7c);--on:#f3efe4;--onsoft:#b9c4bc;
+:root{color-scheme:dark;
+--bg:#0a0b0b;--panel:#121514;--ink:#f1ece2;--soft:#a9b0ab;--alt:#151918;--black:#050606;
+--line:#272c2a;--em:#0c3b2e;--em2:#062118;--gold:#c9a961;--goldink:#d6b673;--on:#f3efe4;--onsoft:#b9c4bc;
 --gA:#1f6b4f;--gB:#5b7f3a;--gC:#a77b1d;--gD:#9b2f22}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:90px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Manrope,system-ui,sans-serif;overflow-x:clip}
@@ -41,7 +41,7 @@ input,select,textarea{font:inherit;font-size:16px;min-height:46px;padding:10px 1
 label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
 /* header */
 .top{background:var(--em2);color:var(--onsoft);font-size:13px;padding:7px max(5vw,16px);text-align:center;border-bottom:1px solid rgba(201,169,97,.25)}
-header{position:sticky;top:0;z-index:5;background:var(--em);color:var(--on);padding-inline:max(5vw,16px);border-bottom:1px solid rgba(201,169,97,.35)}
+header{position:sticky;top:0;z-index:5;background:rgba(5,6,6,.96);backdrop-filter:blur(8px);color:var(--on);padding-inline:max(5vw,16px);border-bottom:1px solid rgba(201,169,97,.35)}
 header .wrap{display:flex;align-items:center;gap:28px;min-height:76px;flex-wrap:wrap}
 .logo{text-decoration:none;display:flex;align-items:center;gap:12px}
 .logo svg{flex:none}
@@ -52,7 +52,7 @@ nav a{text-decoration:none;padding:8px 14px;font-weight:500;font-size:15px;borde
 nav a.on,nav a:hover{color:var(--gold);border-color:var(--gold)}
 header .btn{min-height:42px;padding:8px 18px}
 /* hero */
-.hero{background:radial-gradient(120% 90% at 85% 10%,#14503f 0%,var(--em) 55%,var(--em2) 100%);color:var(--on)}
+.hero{background:radial-gradient(90% 120% at 88% 0%,#17604a 0%,#0c3b2e 30%,#07160f 62%,var(--black) 100%);color:var(--on);border-bottom:1px solid rgba(201,169,97,.25)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
 .hero p.lead{font-size:18px;color:var(--onsoft)}
 .search{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;gap:0;background:#fff;border:1px solid var(--gold);margin:30px 0 18px}
@@ -251,6 +251,62 @@ details.fbox>summary{display:none}
 @media(max-width:1100px){.recs{grid-template-columns:repeat(3,minmax(0,1fr))}.recs>div:nth-child(4){border-left:0}.recs>div:nth-child(n+4){border-top:1px solid rgba(201,169,97,.3)}}
 @media(max-width:900px){.feat4,.cols4{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.feat4>div:nth-child(3){border-left:0}.feat4>div:nth-child(n+3){border-top:1px solid var(--line)}}
 @media(max-width:600px){.feat4,.cols4,.recs{grid-template-columns:minmax(0,1fr)}.feat4>div,.recs>div{border-left:0!important;border-top:1px solid var(--line)}.feat4>div:first-child,.recs>div:first-child{border-top:0}.qz fieldset{grid-template-columns:minmax(0,1fr)}}
+.tiers5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:1px solid var(--line);background:var(--panel)}
+.tiers4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);background:var(--panel)}
+.tiers5>div,.tiers4>div{padding:24px 20px;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.tiers5>div:first-child,.tiers4>div:first-child{border-left:0}
+.tiers5 .hl,.tiers4 .hl{background:var(--em);color:var(--on)}
+.tiers5 .hl .muted,.tiers4 .hl .muted{color:var(--onsoft)}
+.tc-n{font-family:"Cormorant Garamond",serif;font-size:26px;font-weight:600;line-height:1.1}
+.tc-p{font-family:"Cormorant Garamond",serif;font-size:30px;font-weight:700;color:var(--goldink);line-height:1.1}
+.hl .tc-p{color:var(--gold)}
+.tc-p small{font-family:Manrope,sans-serif;font-size:13px;font-weight:500;color:var(--soft)}
+.hl .tc-p small{color:var(--onsoft)}
+.tc-f{list-style:none;padding:0;margin:8px 0 12px;font-size:14px;display:grid;gap:6px}
+.tc-f li{padding-left:16px;position:relative}
+.tc-f li:before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;background:var(--gold);border-radius:50%}
+.tc-s{margin-top:auto;font-size:12.5px;font-weight:600;color:var(--goldink);border-top:1px solid var(--line);padding-top:10px}
+.hl .tc-s{color:var(--gold);border-color:rgba(201,169,97,.3)}
+.tiers5 button,.tiers4 button{margin-top:10px}
+.stages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border:1px solid rgba(201,169,97,.35)}
+.stages>div{padding:28px 26px}
+.stages>div+div{border-left:1px solid rgba(201,169,97,.35)}
+.stages .n{font-family:"Cormorant Garamond",serif;font-size:56px;line-height:1;color:var(--gold)}
+.stages dl{display:grid;grid-template-columns:110px minmax(0,1fr);gap:6px 14px;font-size:14px;margin:14px 0 0}
+.stages dt{color:var(--gold);font-weight:600}.stages dd{margin:0;color:var(--onsoft)}
+.resp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--gold);border-bottom:1px solid var(--line)}
+.resp>div{padding:22px 20px 22px 0}
+.resp>div+div{padding-left:20px;border-left:1px solid var(--line)}
+.resp b{display:block;font-family:"Cormorant Garamond",serif;font-size:21px;font-weight:600;line-height:1.2;margin-bottom:6px}
+.tool{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.out{background:var(--em);color:var(--on);padding:26px 28px}
+.out .muted{color:var(--onsoft)}
+.out .big{font-family:"Cormorant Garamond",serif;font-size:40px;font-weight:700;color:var(--gold);line-height:1.1;display:block}
+.out .row2{display:flex;justify-content:space-between;gap:12px;border-top:1px solid rgba(201,169,97,.25);padding:9px 0;font-size:15px}
+.loitext{white-space:pre-wrap;font-family:Georgia,serif;font-size:15px;line-height:1.6;background:var(--panel);color:var(--ink);border:1px solid var(--line);padding:22px;max-height:520px;overflow:auto;margin:0}
+.ddcat{border-top:1px solid var(--line);padding:14px 0}
+.ddcat h3{font-size:22px;margin:0 0 8px}
+.ddcat label{display:flex;gap:10px;align-items:flex-start;font-size:15px;padding:5px 0;cursor:pointer}
+.ddcat input{width:17px;height:17px;min-height:0;margin-top:4px;accent-color:var(--em);flex:none}
+.ddcat label:has(input:checked) span{color:var(--soft);text-decoration:line-through}
+.twop{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.twop>a{display:block;text-decoration:none;border:1px solid var(--line);background:var(--panel);padding:30px 28px}
+.twop>a:hover{border-color:var(--gold)}
+.twop h3{font-size:30px}
+.fee4{width:100%;border-collapse:collapse;font-size:15px}
+.fee4 td,.fee4 th{border-top:1px solid rgba(201,169,97,.3);padding:10px 8px;text-align:left}
+.fee4 th{color:var(--gold);font-weight:600;font-size:13px}
+@media(max-width:1100px){.tiers5{grid-template-columns:repeat(3,minmax(0,1fr))}.tiers5>div:nth-child(4){border-left:0}.tiers5>div:nth-child(n+4){border-top:1px solid var(--line)}}
+@media(max-width:900px){.tiers4,.resp{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.tiers4>div:nth-child(3){border-left:0}.tiers4>div:nth-child(n+3){border-top:1px solid var(--line)}.resp>div:nth-child(3){border-left:0;padding-left:0}.tool,.stages,.twop{grid-template-columns:minmax(0,1fr)}.stages>div+div{border-left:0;border-top:1px solid rgba(201,169,97,.35)}}
+@media(max-width:600px){.tiers5,.tiers4,.resp{grid-template-columns:minmax(0,1fr)}.tiers5>div,.tiers4>div{border-left:0!important;border-top:1px solid var(--line)}.tiers5>div:first-child,.tiers4>div:first-child{border-top:0}.resp>div{border-left:0!important;padding-left:0!important;border-top:1px solid var(--line)}.stages dl{grid-template-columns:minmax(0,1fr)}}
+@media print{header,footer,.top,.noprint,nav{display:none!important}.view{display:none!important}.view.on{display:block!important}.band{padding:12px 0}}
+footer.em2{background:var(--black);border-top:1px solid rgba(201,169,97,.45)}
+.strip{background:var(--black);border-bottom:1px solid rgba(201,169,97,.25)}
+.band.em{background:linear-gradient(160deg,#0e4434 0%,var(--em) 45%,#082a20 100%)}
+.box,.card,.feat4,.tiers5,.tiers4,.twop>a{box-shadow:0 1px 0 rgba(201,169,97,.08),0 18px 40px -28px rgba(0,0,0,.9)}
+.card:hover,.twop>a:hover{border-color:var(--gold)}
+input,select,textarea{background:#0d0f0f;color:var(--ink);border-color:#323836}
+.ptable thead th{background:var(--em)}
 </style>
 </head>
 <body>
@@ -266,9 +322,9 @@ details.fbox>summary{display:none}
     <a href="#legado" data-v="legado" data-i="nav_leg"></a>
     <a href="#buy" data-v="buy" data-reset="1" data-i="nav_buy"></a>
     <a href="#sell" data-v="sell" data-i="nav_sell"></a>
-    <a href="#risk" data-v="risk" data-i="nav_risk"></a>
+    <a href="#risk" data-v="risk" data-i="nav_risk2"></a>
+    <a href="#herramientas" data-v="herramientas" data-i="nav_tools"></a>
     <a href="#aliados" data-v="aliados" data-i="nav_ali"></a>
-    <a href="#how" data-v="how" data-i="nav_how"></a>
   </nav>
   <a class="btn cta" href="#legado/check" data-i="cta"></a>
 </div></header>
@@ -333,7 +389,21 @@ details.fbox>summary{display:none}
     <div><b data-i="s4b"></b><span data-i="s4"></span></div>
   </div>
 
+  <div class="band" style="padding-bottom:0"><div class="wrap">
+    <span class="kicker" data-i="resp_k"></span>
+    <h2 style="max-width:24ch" data-i="resp_h"></h2>
+    <div class="resp" id="respHome"></div>
+    <p class="small muted" style="margin-top:12px" data-i="resp_note"></p>
+  </div></div>
+
   <div class="band"><div class="wrap">
+    <div class="twop">
+      <a href="#sell"><span class="kicker" data-i="tp_sk"></span><h3 data-i="tp_sh"></h3><p class="muted small" data-i="tp_sp"></p><span class="btn" data-i="tp_sb"></span></a>
+      <a href="#herramientas"><span class="kicker" data-i="tp_bk"></span><h3 data-i="tp_bh"></h3><p class="muted small" data-i="tp_bp"></p><span class="btn ghost" data-i="tp_bb"></span></a>
+    </div>
+  </div></div>
+
+  <div class="band" style="padding-top:0"><div class="wrap">
     <span class="kicker" data-i="hl_k"></span>
     <h2 style="max-width:22ch" data-i="hl_h"></h2>
     <p class="muted" data-i="hl_p"></p>
@@ -400,15 +470,48 @@ details.fbox>summary{display:none}
       <div class="grid" id="list"></div>
     </div>
   </div>
-</div></div></section>
+</div></div>
+<div class="band" id="membership" style="background:var(--alt)"><div class="wrap">
+  <span class="kicker" data-i="mb_k"></span>
+  <h2 style="max-width:24ch" data-i="mb_h"></h2>
+  <p class="muted" data-i="mb_p"></p>
+  <div class="tiers4 memTiers" style="margin-top:22px"></div>
+  <p class="small muted" style="margin-top:14px" data-i="mb_note"></p>
+</div></div>
+</section>
 
 <!-- LISTING -->
 <section class="view" id="v-listing"><div class="band"><div class="wrap" id="detail"></div></div></section>
 
 <!-- SELL -->
-<section class="view" id="v-sell"><div class="band"><div class="wrap" style="max-width:880px">
+<section class="view" id="v-sell">
+<div class="band hero"><div class="wrap" style="grid-template-columns:minmax(0,1fr)"><div>
   <span class="kicker" data-i="nav_sell"></span>
-  <h1 data-i="sell_h"></h1>
+  <h1 style="max-width:18ch" data-i="sell_h"></h1>
+  <p class="lead" style="max-width:62ch" data-i="sell_lead"></p>
+  <div class="stages" style="margin-top:28px">
+    <div><span class="n">1</span><h3 data-i="sg1h"></h3><p class="muted small" data-i="sg1p"></p><dl id="sg1"></dl></div>
+    <div><span class="n">2</span><h3 data-i="sg2h"></h3><p class="muted small" data-i="sg2p"></p><dl id="sg2"></dl></div>
+  </div>
+  <p class="small" style="margin:16px 0 0;color:var(--onsoft)" data-i="sg_note"></p>
+</div></div></div>
+<div class="band" id="plans"><div class="wrap">
+  <span class="kicker" data-i="spl_k"></span>
+  <h2 style="max-width:24ch" data-i="spl_h"></h2>
+  <p class="muted" data-i="spl_p"></p>
+  <div class="tiers5" id="sellTiers" style="margin-top:22px"></div>
+  <p class="small muted" style="margin-top:14px" data-i="spl_note"></p>
+</div></div>
+<div class="band" id="addons" style="background:var(--alt)"><div class="wrap">
+  <span class="kicker" data-i="ad_k"></span>
+  <h2 style="max-width:24ch" data-i="ad_h"></h2>
+  <p class="muted" data-i="ad_p"></p>
+  <div class="cols4" id="adCols" style="margin-top:22px;grid-template-columns:repeat(3,minmax(0,1fr))"></div>
+  <p class="small muted" style="margin-top:16px" data-i="ad_note"></p>
+</div></div>
+<div class="band" id="form"><div class="wrap" style="max-width:880px">
+  <span class="kicker" data-i="sf_k"></span>
+  <h2 data-i="sf_h"></h2>
   <p class="muted" data-i="sell_p"></p>
   <p class="small"><a href="#how/faq" style="color:var(--goldink)" data-i="sell_faq"></a></p>
   <div class="stepper" id="stepper" style="margin-top:20px"><span data-i="st1"></span><span data-i="st2"></span><span data-i="st3"></span><span data-i="st4"></span></div>
@@ -420,6 +523,7 @@ details.fbox>summary{display:none}
       <div><label for="s_year" data-i="s_year"></label><input id="s_year" inputmode="numeric" placeholder="2012"></div>
       <div><label for="s_emp" data-i="s_emp"></label><input id="s_emp" inputmode="numeric" placeholder="14"></div>
       <div class="full"><label for="s_desc" data-i="s_desc"></label><textarea id="s_desc" rows="4" data-ip="s_desc_ph"></textarea></div>
+      <div class="full"><label for="s_form" data-i="s_form"></label><select id="s_form"></select><p class="help" data-i="s_form_h"></p></div>
       <label class="check full"><input type="checkbox" id="s_60"> <span data-i="s_60"></span></label>
       <div class="full"><label for="s_story" data-i="s_story"></label><textarea id="s_story" rows="3" data-ip="s_story_ph"></textarea><p class="help" data-i="s_story_h"></p></div>
       <label class="check full"><input type="checkbox" id="s_conf" checked> <span data-i="s_conf"></span></label>
@@ -446,7 +550,8 @@ details.fbox>summary{display:none}
     <p class="err" id="sellErr" hidden></p>
     <div class="bar" style="margin:26px 0 0"><button type="button" class="ghost" id="back" data-i="back"></button><button type="submit" id="next"></button></div>
   </form>
-</div></div></section>
+</div></div>
+</section>
 
 <!-- RISK -->
 <section class="view" id="v-risk">
@@ -478,7 +583,7 @@ details.fbox>summary{display:none}
     <div class="recs" id="recs" style="margin-top:24px"></div>
     <p class="small muted" style="margin-top:18px" data-i="pr_note"></p>
   </div></div>
-  <div class="band" id="prices" style="background:light-dark(#f4f1e8,#081f19)"><div class="wrap">
+  <div class="band" id="prices" style="background:var(--alt)"><div class="wrap">
     <span class="kicker" data-i="r_pk"></span>
     <h2 data-i="r_ph"></h2>
     <p class="muted" data-i="r_pp"></p>
@@ -512,7 +617,7 @@ details.fbox>summary{display:none}
     <div><span class="kicker" data-i="ab_k"></span><h2 data-i="ab_h"></h2></div>
     <div data-i="ab_body"></div>
   </div></div>
-  <div class="band" id="faq" style="background:light-dark(#f4f1e8,#081f19)"><div class="wrap" style="max-width:880px">
+  <div class="band" id="faq" style="background:var(--alt)"><div class="wrap" style="max-width:880px">
     <span class="kicker" data-i="faq_k"></span>
     <h2 data-i="faq_h"></h2>
     <div class="faq" id="faqList"></div>
@@ -528,6 +633,12 @@ details.fbox>summary{display:none}
       <div><h3 data-i="firm_h"></h3><p class="muted" data-i="firm"></p></div>
       <div><h3 data-i="ind_h"></h3><p class="muted" data-i="ind"></p></div>
     </div>
+  </div></div>
+  <div class="band" id="respaldo" style="padding-top:0"><div class="wrap">
+    <span class="kicker" data-i="resp_k"></span>
+    <h2 style="max-width:24ch" data-i="resp_h"></h2>
+    <div class="resp" id="respAbout"></div>
+    <p class="small muted" style="margin-top:12px" data-i="resp_note"></p>
   </div></div>
   <div class="band em" id="privacy"><div class="wrap split">
     <div><span class="kicker" data-i="pv_k"></span><h2 data-i="pv_h"></h2></div>
@@ -570,7 +681,7 @@ details.fbox>summary{display:none}
     <p class="small muted" style="margin-top:18px" data-i="lg_jp"></p>
   </div></div>
 
-  <div class="band" id="check" style="background:light-dark(#f4f1e8,#081f19)"><div class="wrap split">
+  <div class="band" id="check" style="background:var(--alt)"><div class="wrap split">
     <div>
       <span class="kicker" data-i="ck_k"></span>
       <h2 data-i="ck_h"></h2>
@@ -621,6 +732,82 @@ details.fbox>summary{display:none}
   </div></div></div>
 </section>
 
+<!-- TOOLKIT -->
+<section class="view" id="v-herramientas">
+  <div class="band hero"><div class="wrap" style="grid-template-columns:minmax(0,1fr)"><div style="max-width:860px">
+    <span class="kicker" data-i="nav_tools"></span>
+    <h1 data-i="tk_h"></h1>
+    <p class="lead" data-i="tk_lead"></p>
+    <div class="cta2"><a class="btn" href="#herramientas/calc" data-i="tk_c1"></a><a class="btn ghost" style="color:var(--on)" href="#herramientas/loi" data-i="tk_c2"></a><a class="btn ghost" style="color:var(--on)" href="#herramientas/dd" data-i="tk_c3"></a></div>
+  </div></div></div>
+
+  <div class="band" id="calc"><div class="wrap">
+    <span class="kicker" data-i="vc_k"></span>
+    <h2 data-i="vc_h"></h2>
+    <p class="muted" data-i="vc_p"></p>
+    <div class="tool" style="margin-top:20px">
+      <form class="box" id="calcForm" novalidate style="margin:0"><div class="fields">
+        <div><label for="vc_cf" data-i="vc_cf"></label><input id="vc_cf" inputmode="numeric" value="165000"><p class="help" data-i="vc_cf_h"></p></div>
+        <div><label for="vc_rev" data-i="vc_rev"></label><input id="vc_rev" inputmode="numeric" value="980000"></div>
+        <div><label for="vc_own" data-i="vc_own"></label><select id="vc_own"></select></div>
+        <div><label for="vc_con" data-i="vc_con"></label><select id="vc_con"></select></div>
+        <div><label for="vc_bk" data-i="vc_bk"></label><select id="vc_bk"></select></div>
+        <div><label for="vc_rv" data-i="vc_rv"></label><select id="vc_rv"></select></div>
+        <div class="full" style="border-top:1px solid var(--line);padding-top:14px"><b data-i="vc_fin"></b></div>
+        <div><label for="vc_dp" data-i="vc_dp"></label><input id="vc_dp" inputmode="numeric" value="30"></div>
+        <div><label for="vc_rate" data-i="vc_rate"></label><input id="vc_rate" inputmode="decimal" value="11"></div>
+        <div><label for="vc_yrs" data-i="vc_yrs"></label><input id="vc_yrs" inputmode="numeric" value="7"></div>
+        <div><label for="vc_price" data-i="vc_price"></label><input id="vc_price" inputmode="numeric" data-ip="vc_price_ph"></div>
+      </div></form>
+      <div class="out" id="calcOut" aria-live="polite"></div>
+    </div>
+  </div></div>
+
+  <div class="band" id="loi" style="background:var(--alt)"><div class="wrap">
+    <span class="kicker" data-i="loi_k"></span>
+    <h2 data-i="loi_h"></h2>
+    <p class="muted" data-i="loi_p"></p>
+    <div class="tool" style="margin-top:20px">
+      <form class="box" id="loiForm" novalidate style="margin:0"><div class="fields">
+        <div><label for="l_buyer" data-i="l_buyer"></label><input id="l_buyer" data-ip="l_buyer_ph"></div>
+        <div><label for="l_target" data-i="l_target"></label><input id="l_target" data-ip="l_target_ph"></div>
+        <div><label for="l_price" data-i="l_price"></label><input id="l_price" inputmode="numeric" value="420000"></div>
+        <div><label for="l_struct" data-i="l_struct"></label><select id="l_struct"></select></div>
+        <div><label for="l_excl" data-i="l_excl"></label><input id="l_excl" inputmode="numeric" value="60"></div>
+        <div><label for="l_dd" data-i="l_dd"></label><input id="l_dd" inputmode="numeric" value="45"></div>
+        <div><label for="l_tr" data-i="l_tr"></label><input id="l_tr" inputmode="numeric" value="12"></div>
+        <div><label for="l_law" data-i="l_law"></label><select id="l_law"></select></div>
+        <div class="full"><span class="small" style="font-weight:600" data-i="l_cond"></span><div id="l_conds" style="display:grid;gap:6px;margin-top:8px"></div></div>
+      </div></form>
+      <div>
+        <pre class="loitext" id="loiOut"></pre>
+        <div class="chips noprint" style="gap:10px;margin-top:14px"><button type="button" id="loiCopy" data-i="l_copy"></button><button type="button" class="ghost" id="loiDl" data-i="l_dl"></button></div>
+        <p class="small muted" style="margin-top:12px" data-i="loi_note"></p>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="band" id="dd"><div class="wrap" style="max-width:940px">
+    <span class="kicker" data-i="dd_k"></span>
+    <h2 data-i="dd_h"></h2>
+    <p class="muted" data-i="dd_p"></p>
+    <div class="box" style="margin-top:18px">
+      <div class="bar" style="margin:0 0 6px"><b id="ddCount"></b><span class="noprint" style="display:flex;gap:10px"><button type="button" class="ghost" id="ddPrint" data-i="dd_print"></button><button type="button" class="ghost" id="ddReset" data-i="dd_reset"></button></span></div>
+      <div class="meter"><i id="ddBar" style="width:0"></i></div>
+      <div id="ddList"></div>
+    </div>
+    <p class="small muted" data-i="dd_note"></p>
+  </div></div>
+
+  <div class="band em" id="tkmem"><div class="wrap">
+    <span class="kicker" data-i="mb_k"></span>
+    <h2 style="max-width:24ch" data-i="mb_h"></h2>
+    <p class="muted" data-i="mb_p"></p>
+    <div class="tiers4 memTiers" style="margin-top:22px;color:var(--ink)"></div>
+    <p class="small muted" style="margin-top:14px" data-i="mb_note"></p>
+  </div></div>
+</section>
+
 <!-- ASESORES ALIADOS -->
 <section class="view" id="v-aliados">
   <div class="band hero"><div class="wrap" style="grid-template-columns:minmax(0,1fr)">
@@ -653,13 +840,28 @@ details.fbox>summary{display:none}
       <p class="muted" data-i="al_dp"></p>
     </div>
   </div></div>
-  <div class="band" id="join" style="background:light-dark(#f4f1e8,#081f19)"><div class="wrap" style="max-width:720px">
+  <div class="band em" id="network"><div class="wrap">
+    <span class="kicker" data-i="nw_k"></span>
+    <h2 style="max-width:24ch" data-i="nw_h"></h2>
+    <p class="muted" data-i="nw_p"></p>
+    <div class="split" style="margin-top:18px">
+      <div class="steps" id="nwSteps"></div>
+      <div>
+        <h3 data-i="ff_h"></h3>
+        <p class="muted small" data-i="ff_p"></p>
+        <table class="fee4" id="ffTable"></table>
+        <p class="small muted" style="margin-top:12px" data-i="ff_note"></p>
+      </div>
+    </div>
+  </div></div>
+  <div class="band" id="join" style="background:var(--alt)"><div class="wrap" style="max-width:720px">
     <span class="kicker" data-i="al_jk"></span>
     <h2 data-i="al_jh"></h2>
     <p class="muted" data-i="al_jp"></p>
     <form class="box" id="aliForm" novalidate><div style="display:grid;gap:14px">
       <div><label for="al_name" data-i="f_name"></label><input id="al_name"></div>
       <div><label for="al_mail" data-i="f_mail"></label><input id="al_mail" type="email"></div>
+      <div><label for="al_prof" data-i="al_prof"></label><select id="al_prof"></select></div>
       <div><label for="al_col" data-i="al_col"></label><select id="al_col"></select></div>
       <div><label for="al_num" data-i="al_num"></label><input id="al_num" inputmode="numeric"></div>
       <div><label for="al_int" data-i="al_int"></label><select id="al_int"></select></div>
@@ -678,9 +880,9 @@ details.fbox>summary{display:none}
 
 <footer class="band em2"><div class="wrap cols">
   <div><a class="logo" href="#home" style="color:var(--on)"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2l15 6v11c0 9.5-6.4 16.4-15 19-8.6-2.6-15-9.5-15-19V8z" fill="none" stroke="#c9a961" stroke-width="1.5"/><path d="M15 12v16M15 20l9-8M17.5 18l7 10" stroke="#c9a961" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span><b>Kreativa</b></span></a><p class="small" style="margin-top:12px;color:var(--onsoft)" data-i="ft_tag"></p></div>
-  <div><b data-i="ft_m"></b><a href="#legado" data-i="nav_leg"></a><a href="#buy" data-reset="1" data-i="ft_buy"></a><a href="#sell" data-i="ft_sell"></a><a href="#legado/bank" data-i="bk_k"></a><a href="#how" data-i="nav_how"></a><a href="#how/faq" data-i="faq_k"></a></div>
+  <div><b data-i="ft_m"></b><a href="#legado" data-i="nav_leg"></a><a href="#buy" data-reset="1" data-i="ft_buy"></a><a href="#sell" data-i="ft_sell"></a><a href="#legado/bank" data-i="bk_k"></a><a href="#herramientas" data-i="nav_tools"></a><a href="#buy/membership" data-i="mb_k"></a><a href="#how" data-i="nav_how"></a><a href="#how/faq" data-i="faq_k"></a></div>
   <div><b data-i="nav_risk"></b><a href="#risk/prices" data-i="ft_prices"></a><a href="#risk" data-i="r_sample"></a><a href="#risk/records" data-i="pr_k"></a><a href="#how/abroad" data-i="ab_k"></a></div>
-  <div><b>Kreativa</b><a href="#about" data-i="ft_firm"></a><a href="#aliados" data-i="nav_ali"></a><a href="#about/contact" data-i="ct_k"></a><a href="#about/privacy" data-i="pv_k"></a></div>
+  <div><b>Kreativa</b><a href="#about" data-i="ft_firm"></a><a href="#aliados" data-i="nav_ali"></a><a href="#about/respaldo" data-i="resp_k"></a><a href="#about/contact" data-i="ct_k"></a><a href="#about/privacy" data-i="pv_k"></a></div>
 </div>
 <div class="legal" data-i="legal"></div>
 </footer>
@@ -1105,6 +1307,260 @@ legal:'Sitio de demostración: los anuncios, las historias de los dueños y las 
 T.en.FAQ=[['I am over 60 and have no successor. Where do I start?','Take the free readiness check, then talk to your accountant. If your company is ready, a Legado listing costs half the usual publication fee and tells your story without your name. A seller assessment shows successors what stands behind it.'],['Can I stay on after the sale?','Yes. Many successors prefer it. A handover of 6 to 24 months can be a consulting contract, an earn-out or a minority stake you keep for a period, drafted by your own lawyer.'],...T.en.FAQ];
 T.es.FAQ=[['Tengo más de 60 años y no tengo sucesor. ¿Por dónde empiezo?','Haga el diagnóstico gratuito y converse con su contador. Si su empresa está lista, un anuncio Legado cuesta la mitad de la publicación habitual y cuenta su historia sin su nombre. Una evaluación de vendedor muestra a los sucesores qué la respalda.'],['¿Puedo quedarme después de la venta?','Sí. Muchos sucesores lo prefieren. Una transición de 6 a 24 meses puede ser un contrato de consultoría, un pago diferido (earn-out) o una participación minoritaria que conserva por un tiempo, redactados por su propio abogado.'],...T.es.FAQ];
 
+// ---- v5 (2026-12-20): two-stage seller journey, tiers, buyer toolkit, Respaldo, professional network
+Object.assign(T.en,{
+nav_tools:'Buyer toolkit',nav_risk2:'Assessment',nav_ali:'Professionals',
+resp_k:'Respaldo',resp_h:'Who stands behind the work.',
+RESP:[['ISO/IEC 27001 Senior Lead Auditor','Assessments are led by a PECB-certified ISO/IEC 27001 Senior Lead Auditor. A personal credential of our lead assessor.'],['Licensed public accountants','A licensed CPA signs the financial section of every assessment, with their name and licence number on the report.'],['Licensed lawyers','Share transfers and Registro Nacional filings are handled by an independent law firm and notary.'],['A published method','Our assessment method follows ISO 31000 risk management principles: scope, evidence, findings and a data date.']],
+resp_note:'Kreativa and its reports are not ISO certified or accredited. The credentials above belong to the professionals who do the work.',
+tp_sk:'Selling',tp_sh:'Start privately.',tp_sp:'Find out what your company is worth and what to fix, under NDA and with a codename. Nothing is published until you decide to sell.',tp_sb:'See how it works',
+tp_bk:'Buying',tp_bh:'Use our free toolkit.',tp_bp:'A valuation calculator, a letter-of-intent template and a Costa Rica due-diligence checklist, in Spanish and English. No sign-up needed.',tp_bb:'Open the toolkit',
+sell_h:'First know your company. Then decide.',
+sell_lead:'Most owners want to know what their business is worth before they decide anything. So we work in two stages, and nothing becomes public until you say so.',
+sg1h:'Private exploration',sg1p:'A closed-door seller assessment: indicative value range, readiness, and a list of fixes before any sale.',
+sg2h:'Go to market',sg2p:'Only if you decide to sell: a Legado listing with an anonymous teaser and an NDA gate. You can start with a quiet launch to verified buyers only.',
+SG1:[['Who sees it','You, Kreativa and the assigned professionals, all under NDA. Your company gets a codename.'],['Listed?','No. Nothing is published.'],['You pay','The seller assessment: $1,450 (under $500K), $1,750 ($500K to $1M), $5,900 ($1M to $10M).']],
+SG2:[['Who sees it','Verified buyers who sign your NDA, and only after you approve them.'],['Listed?','Yes, anonymously. Optional quiet launch to the successor bank first.'],['You pay','Publication, free if your stage 1 assessment is less than six months old.']],
+sg_note:'You consent to share your report with buyers at stage 2, not stage 1. An owner who only explores never has their data shown to anyone.',
+spl_k:'Seller plans',spl_h:'Choose how much Kreativa does for you.',spl_p:'Prices for businesses up to $1M / $1M to $10M, in USD before 13% IVA. No success fee.',
+SPL:[['Explore','$0','',['Succession readiness check','Indicative value range','A list of fixes','Nothing is listed'],'Available now','check'],
+['Publish','$390 / $790','6 months',['Anonymous Legado teaser','NDA gate for buyers','"Not reviewed" badge','Half price for owners 60+'],'When listings open','pub'],
+['Reviewed','$1,450 / $5,900','$1,750 from $500K',['Stage 1 private assessment','Publication free if you sell','"Kreativa-reviewed" badge, priority placement','15% rebate each time your report is resold'],'Assessment available now','sell'],
+['Reviewed Plus','from $1,890 / $7,190','',['Everything in Reviewed','Photo package (up to $1M) or photo and video','Quiet launch to Investor members first','About 5% less than buying the parts'],'When listings open','plus'],
+['Private client','from $18,000','by invitation',['Everything above','Full inventory count','A named contact','Invitation-only exposure to selected buyers'],'Above $10M','pc']],
+spl_note:'At launch we serve companies (sociedades anónimas and S.R.L.). Sole proprietors will follow later.',
+spl_btn:{check:'Take the free check',pub:'Start a listing',sell:'Order an assessment',plus:'Start a listing',pc:'Request a conversation'},
+ad_k:'Add-ons',ad_h:'Show your company at its best.',ad_p:'Delivered by vetted partner professionals under a Kreativa brief and quality check. USD before IVA.',
+AD:[['Photo package','$550','A half-day shoot and 25 edited photos of premises, equipment and product. 20% off with a Legado listing up to $1M.'],['Photo and video','$1,690','The photo package, a 60 to 90 second film and drone shots. Suggested for companies above $1M.'],['Inventory count','from $950','A 3-person crew counts stock and equipment, reconciled to the books and signed by a CPA. Up to about 2,000 items, one site.']],
+ad_note:'Included in the private client service. No photo shows anything that identifies your company until you approve a buyer.',
+sf_k:'Start',sf_h:'Describe your company.',
+sell_p:'Your details stay private. Choose a stage 1 assessment, a listing, or both. Owners aged 60 and over pay half the publication fee with a Legado listing ($195 / $395). No success fee.',
+s_form:'Legal form',s_form_o:['Sociedad anónima (S.A.)','Sociedad de responsabilidad limitada (S.R.L.)','Sole proprietor (persona física)'],s_form_h:'At launch we serve companies only.',e_form:'At launch we serve companies (S.A. and S.R.L.) only. Please contact us and we will let you know when we open to sole proprietors.',
+opt_sell:(p)=>`Reviewed: private assessment first · ${p} + IVA`,
+opt_sell_d:'Stage 1: legal, financial, tax and operations reviewed under NDA, with a codename; financial section signed by a CPA. If you then decide to sell, publication is free and the listing carries the Kreativa-reviewed badge.',
+opt_plus:(p)=>`Reviewed Plus · ${p} + IVA`,opt_plus_d:'Reviewed, plus the photo package (or photo and video above $1M) and a quiet launch to Investor members before going public.',
+svc_plus:'Reviewed Plus',
+stage_note:'Stage 1 is private: nothing is published until you decide to sell. The card below shows how your listing would look at stage 2.',
+s_ref:'Referred by a professional? (optional)',s_ref_ph:'Name and profession',s_ref_h:'Owners referred by a professional get $100 off an assessment up to $1M, or $300 above $1M.',
+ref_note:'Includes the referral discount.',ref_disc:'Referral discount',
+lfee_p:'A Legado listing costs $195 (businesses up to $1M) or $395 ($1M to $10M) for six months, plus IVA. Owners referred by a professional get $100 to $300 off the assessment.',
+sell0:'$1,450 under $500K · $1,750 to $1M',incl:'Included',
+svc_sell_d:'Stage 1 private assessment; seller is the client. Includes the public-record sweep, and free publication with the Kreativa-reviewed badge if you sell.',
+svc_photo:'Photo package',svc_photo_d:'Half-day shoot, 25 edited photos. 20% off with a Legado listing.',
+svc_video:'Photo and video',svc_video_d:'Photo package, a 60 to 90 second film and drone shots.',
+svc_inv:'Inventory count',svc_inv_d:'3-person crew, reconciled to the books, CPA-signed. Larger sites quoted.',
+svc_fin:'Financing readiness pack',svc_fin_d:'Bank-ready summary: debt-service coverage, collateral and cash needed at close, for the partner advisors who arrange loans. Included in Premium. Kreativa takes no cut of any loan.',
+svc_buy_d:'Buyer is the client. Includes the public-record sweep. If a report on the company already exists, a later buyer pays this price for access, a bring-down update and their own reliance letter.',
+svc_rel:'Access to the existing report',svc_rel_d:'The full buyer-side price buys the existing report, a bring-down update and your own reliance letter.',
+reliance:(p)=>`A report on this company exists. Under our one-report, many-buyers rule, you pay the buyer-side price (${p} + IVA) for access, a bring-down update and your own reliance letter.`,
+r_ph:'Every service, priced by deal size',
+mb_k:'Buyer membership',mb_h:'Levels of access, from free to investor.',mb_p:'USD before IVA. Annual plans get two months free. Every paid level requires an ID and proof-of-funds check.',
+MB:[['Free','$0','',['Spanish buyer toolkit','Anonymous Legado teasers','Monthly digest'],'Available now','free'],
+['Basic','$29','/month · $290/year',['Verified successor badge (ID and proof of funds)','14-day early access to new listings','NDA requests on up to 3 listings a month','One-page redacted report summaries','Saved-search alerts'],'When listings open','basic'],
+['Premium','$79','/month · $790/year',['Everything in Basic','Unlimited NDA requests and full Legado profiles','Financing-readiness pack and introduction to partner advisors','Quarterly Costa Rica market note','10% off buyer-side assessments, priority matching'],'When listings open','premium'],
+['Investor','$250','/month · $2,500/year',['For family offices, funds and investor pools','A written "buy box" matched to new listings','30-day first look at quiet launches','A named contact, 15% off assessments'],'Pilot with partner advisors','investor']],
+mb_note:'The Investor level introduces whole-company sales only, by owners who opted in. No minority stakes or fundraising are offered.',
+mb_join:'Join',mb_wait:'Join the waiting list',mb_open:'Open the toolkit',
+mem_h:t=>`${t} membership`,mem_p:'Leave your details. Paid levels start when listings open; we will verify your identity and proof of funds first. Nothing is charged in this demonstration.',
+mem_done_h:'You are on the list (demonstration)',mem_done_p:'In the live site you would receive a confirmation email. Nothing was saved or charged.',
+tk_h:'The buyer toolkit, free.',tk_lead:'Three tools to judge a Costa Rican company before you spend on advisors. In Spanish and English, no sign-up, and nothing you type leaves your browser.',
+tk_c1:'Valuation calculator',tk_c2:'Letter of intent',tk_c3:'Due-diligence checklist',
+vc_k:'Tool 1',vc_h:'Valuation and financing calculator',vc_p:'An indicative range from cash flow and four risk factors, and what a bank loan would look like. A starting point for conversation, not a valuation.',
+vc_cf:'Annual cash flow (EBITDA or SDE), USD',vc_cf_h:'The profit the business produces for its owner before interest, taxes and depreciation.',vc_rev:'Annual revenue, USD (optional)',
+vc_own:'Dependence on the owner',vc_own_o:['Low: a team runs it','Medium','High: the owner is the business'],
+vc_con:'Largest customer\'s share of revenue',vc_con_o:['Under 15%','15% to 30%','Over 30%'],
+vc_bk:'Books and filings',vc_bk_o:['CPA-prepared, Hacienda and CCSS up to date','Partly in order','Informal'],
+vc_rv:'Independent review',vc_rv_o:['Kreativa-reviewed','Not reviewed'],
+vc_fin:'Financing',vc_dp:'Down payment, %',vc_rate:'Bank interest rate, % a year',vc_yrs:'Loan term, years',vc_price:'Price to test, USD (optional)',vc_price_ph:'Mid-point of the range',
+vc_range:'Indicative range',vc_mult:(a,b)=>`${a}x to ${b}x cash flow`,vc_rs:'Revenue multiple',vc_down:'Cash needed at close',vc_loan:'Bank loan',vc_ds:'Annual loan payments',vc_dscr:'Debt-service coverage',
+vc_ok:'Coverage of 1.25x or more is what lenders commonly look for. This deal leaves room.',vc_tight:'Coverage under 1.25x is tight for most lenders. Consider a larger down payment, seller financing or a lower price.',
+vc_disc:'Indicative only, based on simple multiples. Not a valuation, appraisal or offer. Exchange rate ₡505 per dollar.',
+vc_cta:'Confirm it with an assessment',
+loi_k:'Tool 2',loi_h:'Letter of intent template',loi_p:'Fill in the terms and the letter writes itself. Copy it or download it, then have your lawyer review it before you send it.',
+l_buyer:'Buyer',l_buyer_ph:'Your name or company',l_target:'Company or codename',l_target_ph:'e.g. Project Heredia',l_price:'Offered price, USD',
+l_struct:'Payment structure',l_struct_o:['All cash at closing','80% at closing, 20% seller financing over 3 years','85% at closing, 15% earn-out over 2 years'],
+l_excl:'Exclusivity, days',l_dd:'Due diligence, days',l_tr:'Owner transition, months',l_law:'Disputes',l_law_o:['Arbitration at the Centro de Arbitraje de la Cámara de Comercio de Costa Rica','Costa Rican courts'],
+l_cond:'Conditions',L_CONDS:['A satisfactory due diligence, including a Kreativa assessment','Bank financing approved on acceptable terms','Key employees agree to remain','Transfer of the main lease or permits'],
+l_copy:'Copy',l_buyer_def:'[Buyer]',l_target_def:'[Company]',l_copied:'Copied',l_dl:'Download .txt',
+loi_note:'A template, not legal advice. Letters of intent are normally non-binding except for confidentiality and exclusivity.',
+LOI:(d)=>`LETTER OF INTENT (NON-BINDING)
+
+Date: ${d.date}
+To: The shareholders of ${d.target}
+From: ${d.buyer}
+
+1. Purpose. ${d.buyer} ("the Buyer") is interested in acquiring 100% of the shares of ${d.target} ("the Company") on the terms below.
+
+2. Price. USD ${d.price}, ${d.struct}, adjusted for net debt and normal working capital at closing.
+
+3. Due diligence. The Buyer will complete legal, financial, tax and operational due diligence within ${d.dd} days of the Company granting access to documents.
+
+4. Conditions. Closing is subject to:
+${d.conds}
+
+5. Transition. The current owner will remain for up to ${d.tr} months after closing to support the handover of customers, suppliers and staff, under a separate agreement.
+
+6. Exclusivity. For ${d.excl} days from signature, the shareholders will not negotiate the sale of the Company with any other party.
+
+7. Confidentiality. Both parties will keep this letter and all information exchanged confidential.
+
+8. Binding effect. Only sections 6, 7 and 9 are binding. Everything else is a statement of intent and creates no obligation to complete the transaction.
+
+9. Law and disputes. Costa Rican law applies. Disputes: ${d.law}.
+
+____________________          ____________________
+The Buyer                     The shareholders`,
+dd_k:'Tool 3',dd_h:'Costa Rica due-diligence checklist',dd_p:'What to ask for before you buy a Costa Rican company. Tick items as you receive them; your progress stays in this browser.',
+dd_print:'Print',dd_reset:'Clear',dd_count:(a,b)=>`${a} of ${b} items received`,
+dd_note:'Kreativa assessments cover every item on this list, plus the public-record sweep.',
+DD:[['Company and shareholders',['Certificación de personería jurídica (Registro Nacional), less than 30 days old','Articles of incorporation and amendments','Shareholder register and share certificates','Beneficial-owner filing (RTBF) with the Banco Central','Minutes of shareholder and board meetings, last 3 years']],
+['Financial',['Financial statements for 3 years, prepared or audited by a CPA','Monthly management accounts for the current year','Bank statements, loans and guarantees','Accounts receivable and payable aging','Inventory and fixed-asset listing']],
+['Tax',['D-101 income tax returns, 3 years','Monthly IVA returns (D-104)','Hacienda certificate of being up to date (al día)','Electronic invoicing in order','Open audits or tax disputes']],
+['Labour and CCSS',['CCSS certificate of being up to date (al día)','Payroll reported to CCSS and INS','INS workers\' insurance policy (riesgos del trabajo)','Employment contracts and accrued benefits (aguinaldo, vacations, severance)','Labour claims or Ministry of Labour inspections']],
+['Operations and contracts',['Main customer and supplier contracts, with change-of-control clauses','Lease of premises and its transfer terms','Municipal licence (patente) and Ministry of Health permits','Insurance policies','Key people and dependence on the owner']],
+['Public records',['Liens and annotations at the Registro Nacional','La Gaceta notices (dissolutions, meetings)','Boletín Judicial edicts, auctions and collection suits','Court case search (Poder Judicial)','Property and vehicle titles']]],
+nw_k:'Kreativa professional network',nw_h:'Grow your practice with us.',
+nw_p:'Open to any qualified professional who wants more work: CPAs and accountants, economists, lawyers, photographers, videographers and inventory crews. Free to join.',
+NW:[['Apply','CV or portfolio, two references, your cédula, and proof you can issue Hacienda electronic invoices. Colegio number for regulated professions.'],['Vetting','Active colegio membership, criminal-record certificate (hoja de delincuencia) for anyone who sees a business or its records, and a signed NDA.'],['Levels','Associate, then Certified after 3 jobs rated 4.5/5, then Senior after 10. Your first two jobs are reviewed by a Kreativa senior.'],['Fixed fees','Each job has a fixed fee published before you accept it, paid by SINPE within 15 days of approval. Jobs rotate fairly by specialty, region and level.']],
+ff_h:'Finder\'s fee',ff_p:'Anyone registered who brings a client gets a flat fee, paid only once that client signs and pays. The client is told about the fee.',
+FF:[['Client buys','Fee'],['Publication, or a $750 focused review','$50'],['Essential assessment ($1,450 / $1,750)','$100'],['Comprehensive assessment ($5,900 / $6,900)','$300'],['Private client (from $18,000)','$500']],
+ff_note:'Lawyers receive no fee (Código de Deberes, Art. 29); instead, the client they refer gets the same amount off the assessment. For CPAs we apply the client discount until the colegio confirms its rules.',
+al_h:'You see succession first.',
+al_eh:'Lawyers: no fees. The benefit goes to your client.',
+al_eb:'<p class="muted">The lawyers\' code of ethics (Código de Deberes, Art. 29) bars lawyers from getting work through third parties. So we pay lawyers no fee and give no discount on legal work. Instead, an owner a lawyer refers gets $100 to $500 off Kreativa\'s assessment. Other registered professionals can receive the flat finder\'s fee.</p><p class="small muted" style="margin:0">We confirm each colegio\'s rules before launch.</p>',
+al_jh:'Join the network',al_jp:'We will contact you about vetting, the next course date and the client toolkit.',
+al_prof:'Profession',al_prof_o:['Public accountant (CPA)','Private accountant','Economist','Lawyer or notary','Photographer','Videographer','Inventory crew','Other'],al_col:'Colegio (if any)',
+S1:[['Private exploration','Under NDA and a codename, we assess your company and give you a value range and a list of fixes.'],['Kreativa review','Our analysts examine legal, financial, tax and operations; a licensed CPA signs the financial section.'],['Decide to sell','Only then a Legado listing goes live, optionally as a quiet launch to verified buyers first.'],['You choose the buyer','You approve who sees your name and negotiate with your own advisors. A partner law firm can handle the transfer.']],
+S2:[['Start with the free toolkit','Valuation calculator, letter-of-intent template and due-diligence checklist.'],['Become a verified successor','ID and proof of funds unlock NDA requests and full profiles.'],['Sign the NDA','Unlock the detailed findings; the seller decides when to reveal their identity.'],['Commission your own view','A $750 focused review, or a full buyer-side assessment before you commit.']]
+});
+Object.assign(T.es,{
+nav_tools:'Herramientas',nav_risk2:'Evaluación',nav_ali:'Profesionales',
+resp_k:'Respaldo',resp_h:'Quién respalda el trabajo.',
+RESP:[['Auditor líder sénior ISO/IEC 27001','Las evaluaciones las dirige un auditor líder sénior ISO/IEC 27001 certificado por PECB. Es una credencial personal de nuestro evaluador principal.'],['Contadores públicos autorizados','Un CPA autorizado firma la sección financiera de cada evaluación, con su nombre y número de carné en el informe.'],['Abogados colegiados','Los traspasos de acciones y las inscripciones en el Registro Nacional los realiza un bufete y notaría independientes.'],['Un método publicado','Nuestro método de evaluación sigue los principios de gestión de riesgos de ISO 31000: alcance, evidencia, hallazgos y fecha de los datos.']],
+resp_note:'Kreativa y sus informes no están certificados ni acreditados bajo ISO. Las credenciales indicadas pertenecen a los profesionales que hacen el trabajo.',
+tp_sk:'Para vender',tp_sh:'Empiece en privado.',tp_sp:'Conozca cuánto vale su empresa y qué debe corregir, bajo confidencialidad y con un nombre clave. Nada se publica hasta que usted decida vender.',tp_sb:'Ver cómo funciona',
+tp_bk:'Para comprar',tp_bh:'Use nuestras herramientas gratuitas.',tp_bp:'Una calculadora de valor, una plantilla de carta de intención y una lista de debida diligencia para Costa Rica. Sin registrarse.',tp_bb:'Abrir las herramientas',
+sell_h:'Primero conozca su empresa. Después decida.',
+sell_lead:'La mayoría de los dueños quiere saber cuánto vale su empresa antes de decidir nada. Por eso trabajamos en dos etapas, y nada se hace público hasta que usted lo diga.',
+sg1h:'Exploración privada',sg1p:'Una evaluación de vendedor a puerta cerrada: rango de valor indicativo, preparación y una lista de correcciones antes de cualquier venta.',
+sg2h:'Salir al mercado',sg2p:'Solo si decide vender: un anuncio Legado con resumen anónimo y acceso bajo confidencialidad. Puede empezar con un lanzamiento discreto solo para compradores verificados.',
+SG1:[['Quién lo ve','Usted, Kreativa y los profesionales asignados, todos bajo confidencialidad. Su empresa recibe un nombre clave.'],['¿Se publica?','No. Nada se publica.'],['Usted paga','La evaluación de vendedor: $1.450 (menos de $500K), $1.750 (de $500K a $1M), $5.900 (de $1M a $10M).']],
+SG2:[['Quién lo ve','Compradores verificados que firman su acuerdo de confidencialidad, y solo después de que usted los apruebe.'],['¿Se publica?','Sí, de forma anónima. Opción de lanzamiento discreto primero al banco de sucesores.'],['Usted paga','La publicación, gratuita si su evaluación de la etapa 1 tiene menos de seis meses.']],
+sg_note:'Usted autoriza compartir su informe con compradores en la etapa 2, no en la 1. Un dueño que solo explora nunca ve sus datos mostrados a nadie.',
+spl_k:'Planes para vendedores',spl_h:'Elija cuánto hace Kreativa por usted.',spl_p:'Precios para empresas de hasta $1M / de $1M a $10M, en USD antes del 13% de IVA. Sin comisión de éxito.',
+SPL:[['Explorar','$0','',['Diagnóstico de sucesión','Rango de valor indicativo','Lista de correcciones','Nada se publica'],'Disponible ahora','check'],
+['Publicar','$390 / $790','6 meses',['Resumen Legado anónimo','Acceso bajo confidencialidad','Distintivo "Sin revisar"','Mitad de precio para dueños de 60+'],'Al abrir los anuncios','pub'],
+['Revisada','$1.450 / $5.900','$1.750 desde $500K',['Evaluación privada de etapa 1','Publicación gratuita si vende','Distintivo "Revisada por Kreativa" y ubicación preferente','15% de reembolso cada vez que se revende su informe'],'Evaluación disponible ahora','sell'],
+['Revisada Plus','desde $1.890 / $7.190','',['Todo lo de Revisada','Paquete de fotos (hasta $1M) o fotos y video','Lanzamiento discreto primero a miembros Inversionista','Cerca de 5% menos que por separado'],'Al abrir los anuncios','plus'],
+['Cliente privado','desde $18.000','por invitación',['Todo lo anterior','Conteo completo de inventario','Un contacto asignado','Presentación solo a compradores seleccionados'],'Más de $10M','pc']],
+spl_note:'En el lanzamiento atendemos sociedades (S.A. y S.R.L.). Las personas físicas vendrán después.',
+spl_btn:{check:'Hacer el diagnóstico',pub:'Crear un anuncio',sell:'Pedir una evaluación',plus:'Crear un anuncio',pc:'Solicitar una conversación'},
+ad_k:'Servicios adicionales',ad_h:'Muestre su empresa en su mejor versión.',ad_p:'Los realizan profesionales aliados verificados, con instrucciones y control de calidad de Kreativa. USD antes de IVA.',
+AD:[['Paquete de fotos','$550','Medio día de sesión y 25 fotos editadas de instalaciones, equipo y producto. 20% menos con un anuncio Legado de hasta $1M.'],['Fotos y video','$1.690','El paquete de fotos, un video de 60 a 90 segundos y tomas con dron. Sugerido para empresas de más de $1M.'],['Conteo de inventario','desde $950','Un equipo de 3 personas cuenta existencias y equipo, lo concilia con la contabilidad y lo firma un CPA. Hasta unos 2.000 artículos, un sitio.']],
+ad_note:'Incluidos en el servicio de cliente privado. Ninguna foto muestra algo que identifique su empresa hasta que usted apruebe a un comprador.',
+sf_k:'Empezar',sf_h:'Describa su empresa.',
+sell_p:'Sus datos son privados. Elija una evaluación de etapa 1, un anuncio o ambos. Los dueños de 60 años o más pagan la mitad de la publicación con un anuncio Legado ($195 / $395). Sin comisión de éxito.',
+s_form:'Forma jurídica',s_form_o:['Sociedad anónima (S.A.)','Sociedad de responsabilidad limitada (S.R.L.)','Persona física'],s_form_h:'En el lanzamiento atendemos solo sociedades.',e_form:'En el lanzamiento atendemos solo sociedades (S.A. y S.R.L.). Contáctenos y le avisaremos cuando abramos a personas físicas.',
+opt_sell:(p)=>`Revisada: primero una evaluación privada · ${p} + IVA`,
+opt_sell_d:'Etapa 1: revisión legal, financiera, tributaria y operativa bajo confidencialidad y con nombre clave; sección financiera firmada por un CPA. Si luego decide vender, la publicación es gratuita y el anuncio lleva el distintivo Revisada por Kreativa.',
+opt_plus:(p)=>`Revisada Plus · ${p} + IVA`,opt_plus_d:'Revisada, más el paquete de fotos (o fotos y video arriba de $1M) y un lanzamiento discreto a miembros Inversionista antes de hacerlo público.',
+svc_plus:'Revisada Plus',
+stage_note:'La etapa 1 es privada: nada se publica hasta que usted decida vender. La tarjeta de abajo muestra cómo se vería su anuncio en la etapa 2.',
+s_ref:'¿Le refirió un profesional? (opcional)',s_ref_ph:'Nombre y profesión',s_ref_h:'Los dueños referidos por un profesional tienen $100 de descuento en una evaluación de hasta $1M, o $300 arriba de $1M.',
+ref_note:'Incluye el descuento por referencia.',ref_disc:'Descuento por referencia',
+lfee_p:'Un anuncio Legado cuesta $195 (empresas de hasta $1M) o $395 (de $1M a $10M) por seis meses, más IVA. Los dueños referidos por un profesional tienen de $100 a $300 de descuento en la evaluación.',
+sell0:'$1.450 bajo $500K · $1.750 hasta $1M',incl:'Incluido',
+svc_sell_d:'Evaluación privada de etapa 1; el vendedor es el cliente. Incluye la revisión de registros públicos y, si vende, publicación gratuita con el distintivo Revisada por Kreativa.',
+svc_photo:'Paquete de fotos',svc_photo_d:'Medio día de sesión, 25 fotos editadas. 20% menos con un anuncio Legado.',
+svc_video:'Fotos y video',svc_video_d:'Paquete de fotos, video de 60 a 90 segundos y tomas con dron.',
+svc_inv:'Conteo de inventario',svc_inv_d:'Equipo de 3 personas, conciliado con la contabilidad, firmado por CPA. Sitios grandes se cotizan.',
+svc_fin:'Paquete de preparación para financiamiento',svc_fin_d:'Resumen listo para el banco: cobertura del servicio de la deuda, garantías y efectivo necesario al cierre, para los asesores aliados que gestionan préstamos. Incluido en Premium. Kreativa no cobra comisión sobre ningún préstamo.',
+svc_buy_d:'El comprador es el cliente. Incluye la revisión de registros públicos. Si ya existe un informe de la empresa, un comprador posterior paga este precio por el acceso, una actualización y su propia carta de reliance.',
+svc_rel:'Acceso al informe existente',svc_rel_d:'El precio completo de evaluación para compradores da acceso al informe existente, una actualización y su propia carta de reliance.',
+reliance:(p)=>`Existe un informe de esta empresa. Bajo nuestra regla de un informe para varios compradores, usted paga el precio de evaluación para compradores (${p} + IVA) por el acceso, una actualización y su propia carta de reliance.`,
+r_ph:'Cada servicio, con precio según el tamaño de la operación',
+mb_k:'Membresía para compradores',mb_h:'Niveles de acceso, de gratuito a inversionista.',mb_p:'USD antes de IVA. Los planes anuales tienen dos meses gratis. Todo nivel pagado requiere verificar identidad y prueba de fondos.',
+MB:[['Gratuito','$0','',['Herramientas para compradores en español','Resúmenes Legado anónimos','Boletín mensual'],'Disponible ahora','free'],
+['Básico','$29','/mes · $290/año',['Distintivo de sucesor verificado (identidad y fondos)','14 días de acceso anticipado a nuevos anuncios','Solicitudes de confidencialidad en hasta 3 anuncios al mes','Resúmenes de informe de una página','Alertas de búsquedas guardadas'],'Al abrir los anuncios','basic'],
+['Premium','$79','/mes · $790/año',['Todo lo de Básico','Solicitudes ilimitadas y perfiles Legado completos','Paquete de financiamiento y presentación a asesores aliados','Nota trimestral del mercado costarricense','10% menos en evaluaciones para compradores, prioridad'],'Al abrir los anuncios','premium'],
+['Inversionista','$250','/mes · $2.500/año',['Para family offices, fondos y grupos de inversionistas','Un perfil de compra escrito, comparado con cada anuncio nuevo','30 días de primera vista en lanzamientos discretos','Un contacto asignado, 15% menos en evaluaciones'],'Piloto con asesores aliados','investor']],
+mb_note:'El nivel Inversionista solo presenta ventas de empresas completas, de dueños que lo autorizaron. No se ofrecen participaciones minoritarias ni captación de inversión.',
+mb_join:'Unirme',mb_wait:'Unirme a la lista de espera',mb_open:'Abrir las herramientas',
+mem_h:t=>`Membresía ${t}`,mem_p:'Deje sus datos. Los niveles pagados empiezan al abrir los anuncios; primero verificaremos su identidad y prueba de fondos. Esta demostración no cobra nada.',
+mem_done_h:'Está en la lista (demostración)',mem_done_p:'En el sitio real recibiría un correo de confirmación. Nada se guardó ni se cobró.',
+tk_h:'Herramientas para compradores, gratis.',tk_lead:'Tres herramientas para evaluar una empresa costarricense antes de gastar en asesores. En español e inglés, sin registrarse, y nada de lo que escriba sale de su navegador.',
+tk_c1:'Calculadora de valor',tk_c2:'Carta de intención',tk_c3:'Lista de debida diligencia',
+vc_k:'Herramienta 1',vc_h:'Calculadora de valor y financiamiento',vc_p:'Un rango indicativo a partir del flujo de caja y cuatro factores de riesgo, y cómo se vería un préstamo bancario. Un punto de partida para conversar, no una valoración.',
+vc_cf:'Flujo de caja anual (EBITDA o SDE), USD',vc_cf_h:'La utilidad que la empresa genera para su dueño antes de intereses, impuestos y depreciación.',vc_rev:'Ventas anuales, USD (opcional)',
+vc_own:'Dependencia del dueño',vc_own_o:['Baja: un equipo la dirige','Media','Alta: el dueño es la empresa'],
+vc_con:'Peso del mayor cliente en las ventas',vc_con_o:['Menos de 15%','De 15% a 30%','Más de 30%'],
+vc_bk:'Contabilidad y declaraciones',vc_bk_o:['Preparadas por CPA, Hacienda y CCSS al día','Parcialmente en orden','Informales'],
+vc_rv:'Revisión independiente',vc_rv_o:['Revisada por Kreativa','Sin revisar'],
+vc_fin:'Financiamiento',vc_dp:'Prima, %',vc_rate:'Tasa de interés bancaria, % anual',vc_yrs:'Plazo del préstamo, años',vc_price:'Precio a probar, USD (opcional)',vc_price_ph:'Punto medio del rango',
+vc_range:'Rango indicativo',vc_mult:(a,b)=>`${a}x a ${b}x el flujo de caja`,vc_rs:'Múltiplo de ventas',vc_down:'Efectivo necesario al cierre',vc_loan:'Préstamo bancario',vc_ds:'Cuotas anuales del préstamo',vc_dscr:'Cobertura del servicio de la deuda',
+vc_ok:'Una cobertura de 1,25x o más es lo que suelen buscar los bancos. Esta operación deja margen.',vc_tight:'Una cobertura menor a 1,25x es ajustada para la mayoría de los bancos. Considere una prima mayor, financiamiento del vendedor o un precio menor.',
+vc_disc:'Solo indicativo, basado en múltiplos simples. No es una valoración, peritaje ni oferta. Tipo de cambio ₡505 por dólar.',
+vc_cta:'Confirmarlo con una evaluación',
+loi_k:'Herramienta 2',loi_h:'Plantilla de carta de intención',loi_p:'Complete los términos y la carta se redacta sola. Cópiela o descárguela, y pida a su abogado que la revise antes de enviarla.',
+l_buyer:'Comprador',l_buyer_ph:'Su nombre o empresa',l_target:'Empresa o nombre clave',l_target_ph:'p. ej. Proyecto Heredia',l_price:'Precio ofrecido, USD',
+l_struct:'Forma de pago',l_struct_o:['Todo en efectivo al cierre','80% al cierre y 20% financiado por el vendedor a 3 años','85% al cierre y 15% como pago diferido (earn-out) a 2 años'],
+l_excl:'Exclusividad, días',l_dd:'Debida diligencia, días',l_tr:'Transición del dueño, meses',l_law:'Controversias',l_law_o:['Arbitraje en el Centro de Arbitraje de la Cámara de Comercio de Costa Rica','Tribunales de Costa Rica'],
+l_cond:'Condiciones',L_CONDS:['Una debida diligencia satisfactoria, incluida una evaluación de Kreativa','Aprobación de financiamiento bancario en condiciones aceptables','Que los colaboradores clave acepten permanecer','Traspaso del alquiler principal o de los permisos'],
+l_copy:'Copiar',l_buyer_def:'[Comprador]',l_target_def:'[Empresa]',l_copied:'Copiada',l_dl:'Descargar .txt',
+loi_note:'Una plantilla, no asesoría legal. Las cartas de intención normalmente no son vinculantes, salvo la confidencialidad y la exclusividad.',
+LOI:(d)=>`CARTA DE INTENCIÓN (NO VINCULANTE)
+
+Fecha: ${d.date}
+A: Los accionistas de ${d.target}
+De: ${d.buyer}
+
+1. Objeto. ${d.buyer} ("el Comprador") tiene interés en adquirir el 100% de las acciones de ${d.target} ("la Empresa") en los términos siguientes.
+
+2. Precio. USD ${d.price}, ${d.struct}, ajustado por deuda neta y capital de trabajo normal al cierre.
+
+3. Debida diligencia. El Comprador completará una debida diligencia legal, financiera, tributaria y operativa en un plazo de ${d.dd} días desde que la Empresa dé acceso a los documentos.
+
+4. Condiciones. El cierre está sujeto a:
+${d.conds}
+
+5. Transición. El dueño actual permanecerá hasta ${d.tr} meses después del cierre para apoyar el traspaso de clientes, proveedores y colaboradores, según un acuerdo separado.
+
+6. Exclusividad. Durante ${d.excl} días desde la firma, los accionistas no negociarán la venta de la Empresa con ninguna otra parte.
+
+7. Confidencialidad. Ambas partes mantendrán confidencial esta carta y toda la información intercambiada.
+
+8. Efecto vinculante. Solo las cláusulas 6, 7 y 9 son vinculantes. Lo demás es una declaración de intención y no obliga a completar la transacción.
+
+9. Ley y controversias. Se aplica la ley costarricense. Controversias: ${d.law}.
+
+____________________          ____________________
+El Comprador                  Los accionistas`,
+dd_k:'Herramienta 3',dd_h:'Lista de debida diligencia para Costa Rica',dd_p:'Qué pedir antes de comprar una empresa costarricense. Marque cada punto al recibirlo; su avance queda en este navegador.',
+dd_print:'Imprimir',dd_reset:'Limpiar',dd_count:(a,b)=>`${a} de ${b} puntos recibidos`,
+dd_note:'Las evaluaciones de Kreativa cubren cada punto de esta lista, además de la revisión de registros públicos.',
+DD:[['Sociedad y accionistas',['Certificación de personería jurídica del Registro Nacional, con menos de 30 días','Pacto constitutivo y sus reformas','Libro de registro de accionistas y títulos de acciones','Declaración de beneficiarios finales (RTBF) ante el Banco Central','Actas de asamblea y de junta directiva de los últimos 3 años']],
+['Financiero',['Estados financieros de 3 años, preparados o auditados por un CPA','Estados mensuales del año en curso','Estados bancarios, préstamos y garantías','Antigüedad de cuentas por cobrar y por pagar','Inventario y lista de activos fijos']],
+['Tributario',['Declaraciones de renta D-101 de 3 años','Declaraciones mensuales de IVA (D-104)','Certificación de estar al día con Hacienda','Facturación electrónica en orden','Fiscalizaciones o disputas tributarias abiertas']],
+['Laboral y CCSS',['Certificación de estar al día con la CCSS','Planillas reportadas a la CCSS y al INS','Póliza de riesgos del trabajo del INS','Contratos laborales y derechos acumulados (aguinaldo, vacaciones, cesantía)','Demandas laborales o inspecciones del Ministerio de Trabajo']],
+['Operaciones y contratos',['Contratos principales con clientes y proveedores, con cláusulas de cambio de control','Alquiler del local y condiciones de traspaso','Patente municipal y permisos del Ministerio de Salud','Pólizas de seguros','Personas clave y dependencia del dueño']],
+['Registros públicos',['Gravámenes y anotaciones en el Registro Nacional','Avisos en La Gaceta (disoluciones, convocatorias)','Edictos, remates y cobros en el Boletín Judicial','Consulta de expedientes en el Poder Judicial','Títulos de propiedades y vehículos']]],
+nw_k:'Red profesional Kreativa',nw_h:'Haga crecer su práctica con nosotros.',
+nw_p:'Abierta a todo profesional calificado que quiera más trabajo: contadores públicos y privados, economistas, abogados, fotógrafos, videógrafos y equipos de inventario. Unirse es gratis.',
+NW:[['Postúlese','Currículum o portafolio, dos referencias, su cédula y prueba de que puede emitir factura electrónica. Número de colegiado en profesiones reguladas.'],['Verificación','Colegiatura activa, hoja de delincuencia para quien visite una empresa o vea sus registros, y un acuerdo de confidencialidad firmado.'],['Niveles','Asociado, luego Certificado tras 3 trabajos calificados con 4,5/5, y Sénior tras 10. Sus dos primeros trabajos los revisa un sénior de Kreativa.'],['Honorarios fijos','Cada trabajo tiene un honorario fijo publicado antes de aceptarlo, pagado por SINPE dentro de 15 días tras la aprobación. Los trabajos rotan de forma justa por especialidad, región y nivel.']],
+ff_h:'Honorario por cliente referido',ff_p:'Todo miembro registrado que traiga un cliente recibe un monto fijo, pagado solo cuando ese cliente firma y paga. El cliente conoce el honorario.',
+FF:[['El cliente compra','Honorario'],['Publicación, o una revisión enfocada de $750','$50'],['Evaluación Esencial ($1.450 / $1.750)','$100'],['Evaluación Integral ($5.900 / $6.900)','$300'],['Cliente privado (desde $18.000)','$500']],
+ff_note:'Los abogados no reciben honorario (Código de Deberes, art. 29); en su lugar, el cliente que refieren recibe ese mismo monto de descuento en la evaluación. Para los CPA aplicamos el descuento al cliente hasta que el colegio confirme sus reglas.',
+al_h:'Usted ve la sucesión primero.',
+al_eh:'Abogados: sin honorarios. El beneficio es para su cliente.',
+al_eb:'<p class="muted">El Código de Deberes de los abogados (art. 29) les prohíbe obtener asuntos por medio de terceros. Por eso no pagamos honorarios a abogados ni damos descuentos en trabajo legal. En su lugar, el dueño que un abogado refiera recibe de $100 a $500 de descuento en la evaluación de Kreativa. Los demás profesionales registrados pueden recibir el honorario fijo por cliente referido.</p><p class="small muted" style="margin:0">Confirmamos las reglas de cada colegio antes del lanzamiento.</p>',
+al_jh:'Únase a la red',al_jp:'Le contactaremos sobre la verificación, la fecha del próximo curso y las herramientas para clientes.',
+al_prof:'Profesión',al_prof_o:['Contador público autorizado (CPA)','Contador privado','Economista','Abogado o notario','Fotógrafo','Videógrafo','Equipo de inventario','Otra'],al_col:'Colegio (si aplica)',
+S1:[['Exploración privada','Bajo confidencialidad y con un nombre clave, evaluamos su empresa y le damos un rango de valor y una lista de correcciones.'],['Revisión de Kreativa','Nuestros analistas examinan lo legal, financiero, tributario y operativo; un CPA autorizado firma la sección financiera.'],['Decida vender','Solo entonces se publica un anuncio Legado, si quiere primero como lanzamiento discreto a compradores verificados.'],['Usted elige al comprador','Usted aprueba quién ve su nombre y negocia con sus propios asesores. Un bufete aliado puede encargarse del traspaso.']],
+S2:[['Empiece con las herramientas gratuitas','Calculadora de valor, carta de intención y lista de debida diligencia.'],['Sea un sucesor verificado','Identidad y prueba de fondos habilitan solicitudes y perfiles completos.'],['Firme el acuerdo de confidencialidad','Acceda a los hallazgos detallados; el vendedor decide cuándo revelar su identidad.'],['Encargue su propia evaluación','Una revisión enfocada de $750, o una evaluación completa para compradores antes de comprometerse.']]
+});
+T.en.FAQ=[['Will anyone know I am exploring a sale?','No. Stage 1 is a private assessment under NDA with a codename. Nothing is listed, and your report is never shown to buyers unless you later decide to sell and consent.'],['Do you work with sole proprietors?','At launch we serve companies (S.A. and S.R.L.) only. Sole proprietors will follow.'],...T.en.FAQ];
+T.es.FAQ=[['¿Alguien sabrá que estoy explorando una venta?','No. La etapa 1 es una evaluación privada, bajo confidencialidad y con nombre clave. Nada se publica, y su informe nunca se muestra a compradores salvo que luego decida vender y lo autorice.'],['¿Trabajan con personas físicas?','En el lanzamiento atendemos solo sociedades (S.A. y S.R.L.). Las personas físicas vendrán después.'],...T.es.FAQ];
+
 let lang=/^es/i.test(navigator.language||'')?'es':'en';try{lang=localStorage.getItem('kv-lang')||lang}catch(e){}
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1145,12 +1601,12 @@ const L=[
 ];
 const gArr=x=>x.g.split('');
 const matN=x=>x.flags?x.flags.filter(f=>f[0]==='hi').length:0;
-const SVC={leg:[195,395,null],chk:[0,0,0],pub:[390,790,null],sell:[1450,5900,18000],focus:[750,750,null],buy:[1750,6900,20000],legal:[2500,6000,null]};
+const SVC={fin:[350,350,null],photo:[550,550,null],video:[1690,1690,null],inv:[950,950,null],leg:[195,395,null],chk:[0,0,0],pub:[390,790,null],sell:[1450,5900,18000],focus:[750,750,null],buy:[1750,6900,20000],legal:[2500,6000,null]};
 const isFrom=(s,ti)=>s==='legal'||(ti===2&&(s==='sell'||s==='buy'));
-const priceLbl=(s,ti)=>{const v=SVC[s][ti];if(v===0)return t('free');if(s==='leg'&&v==null)return t('inv');
+const priceLbl=(s,ti)=>{const v=SVC[s][ti];if(v===0)return t('free');if(['photo','video','inv'].includes(s)&&ti===2)return t('incl');if(s==='fin'&&ti===2)return t('quoted');if(s==='sell'&&ti===0)return t('sell0');if(s==='inv')return t('from')+' '+usd(v);if(s==='leg'&&v==null)return t('inv');
   if(v==null)return s==='pub'?t('inv'):s==='legal'?t('quoted'):t('notoff');
   return isFrom(s,ti)?`${t('from')} ${usd(v)}${ti===2?', '+t('scoped'):''}`:usd(v)};
-const relPrice=ti=>SVC.buy[ti]*0.4;
+const relPrice=ti=>SVC.buy[ti];
 let ndaSigned={};
 
 const badge=x=>(x.lg?`<span class="badge b-leg">${t('b_leg')}</span>`:'')+(x.st==='ver'?`<span class="badge b-ver">${t('b_ver')}</span>`:x.st==='prog'?`<span class="badge b-prog">${t('b_prog')}</span>`:`<span class="badge b-none">${t('b_none')}</span>`);
@@ -1219,7 +1675,7 @@ const drawHome=()=>{
 const drawRisk=()=>{
   $('#sampleScore').innerHTML=scoreRows(['A','B','A','B']);
   $('#gradeLegend').innerHTML=['A','B','C','D'].map(g=>`<div class="row" style="grid-template-columns:38px minmax(0,1fr);margin-bottom:10px"><span class="grade g${g}">${g}</span><span class="small">${t('gr_'+g)}</span></div>`).join('')+`<p class="small muted">${t('gr_note')}</p>`;
-  const rows=[['chk','seller'],['leg','seller'],['pub','seller'],['sell','seller'],['focus','buyer'],['buy','buyer'],['legal','both']];
+  const rows=[['chk','seller'],['leg','seller'],['pub','seller'],['sell','seller'],['photo','seller'],['video','seller'],['inv','seller'],['focus','buyer'],['buy','buyer'],['fin','buyer'],['legal','both']];
   $('#ptable').innerHTML=`<thead><tr><th>${t('th_svc')}</th>${TIERS.map(x=>`<th>${esc(tx(x.n))}<br><span style="font-weight:400;color:var(--gold)">${esc(tx(x.r))}</span></th>`).join('')}</tr></thead><tbody>${rows.map(([s])=>`<tr><td><b>${t('svc_'+s)}</b><small>${t('svc_'+s+'_d')}</small></td>${[0,1,2].map(i=>`<td class="p">${esc(priceLbl(s,i))}</td>`).join('')}</tr>`).join('')}</tbody>`;
   $('#orderBtns').innerHTML=[['sell',''],['focus','ghost'],['buy','ghost'],['legal','ghost']].map(([s,c])=>`<button type="button" class="${c}" data-order="${s}">${t(s==='legal'?'request':'order')}: ${t('svc_'+s)}</button>`).join('');
 };
@@ -1239,7 +1695,7 @@ const drawDetail=id=>{
   const rep=x.st==='ver'?`<div class="dossier"><span class="kicker" style="margin-bottom:4px">${t('dos_k')}</span><h3 style="margin:0;font-size:28px">${t('dos_h')}</h3><p class="prov">${esc(t('prov_full')({asof:tx(x.asof),rv:tx(x.rv)}))}</p><div class="score" style="margin-top:20px">${scoreRows(gArr(x))}</div><h3 style="margin-top:28px;font-size:22px">${t('kf')}</h3>${x.flags.map(([s,f])=>`<div class="flag ${s}"><b>${s==='hi'?t('material'):t('noted')}</b>${esc(tx(f))}</div>`).join('')}${lockOrDone}</div>`
    :`<div class="box"><span class="kicker">${x.st==='prog'?t('b_prog'):t('b_none')}</span><h3>${x.st==='prog'?t('prog_h'):t('none_h')}</h3><p class="muted">${x.st==='prog'?t('prog_p'):t('none_p')}</p>${x.st==='prog'?`<button type="button" data-act="notify">${t('prog_btn')}</button>`:`<button type="button" data-order="focus">${t('order')}: ${t('svc_focus')} · ${usd(750)} + IVA</button>`}</div>`;
   const buyBtns=[ti<2&&x.st==='ver'?`<button type="button" data-order="focus">${t('svc_focus')} · ${usd(SVC.focus[ti])}</button>`:'',
-    `<button type="button" class="ghost" data-order="buy">${t('svc_buy')} · ${esc(priceLbl('buy',ti))}</button>`,
+    x.st==='ver'?'':`<button type="button" class="ghost" data-order="buy">${t('svc_buy')} · ${esc(priceLbl('buy',ti))}</button>`,
     x.st==='ver'?`<button type="button" class="ghost" data-order="rel">${t('svc_rel')} · ${usd(relPrice(ti))}</button>`:'',
     `<button type="button" class="ghost" data-order="legal">${t('svc_legal')} · ${esc(priceLbl('legal',ti))}</button>`].filter(Boolean).join('');
   $('#detail').innerHTML=`<p><a href="#buy" style="color:var(--goldink);text-decoration:none">${t('back_all')}</a></p><div class="det"><div>
@@ -1252,7 +1708,7 @@ const drawDetail=id=>{
   </div><aside>
     ${signed?'':`<div class="box"><h3>${t('access_h')}</h3><form id="access" novalidate><div style="display:grid;gap:14px"><div><label for="c_name">${t('f_name')}</label><input id="c_name" required></div><div><label for="c_mail">${t('f_mail')}</label><input id="c_mail" type="email" required></div><div><label for="c_fund">${t('fund')}</label><select id="c_fund">${opts(t('fund_o'))}</select></div><div><label for="c_msg">${t('f_msg')}</label><textarea id="c_msg" rows="3">${esc(t('msg_def'))}</textarea></div><label class="check"><input type="checkbox" id="c_nda"> <span>${t('nda_ck')}</span></label><p class="err" id="accErr" hidden></p><button type="submit">${t('access_btn')}</button></div></form></div>`}
     <div class="box next"><h3>${t('next_h')}</h3><ol>${t('next').map(s=>`<li>${esc(s)}</li>`).join('')}</ol><p class="small muted" style="margin:12px 0 0">${t('indep')}</p></div>
-    <div class="box" style="background:light-dark(#f4f1e8,#081f19)"><h3>${t('buyer_h')}</h3>${x.st==='ver'?`<p class="small muted">${esc(t('reliance')(usd(relPrice(ti))))}</p>`:''}<div style="display:grid;gap:10px">${buyBtns}</div><p class="small muted" style="margin:12px 0 0">USD + 13% IVA.</p></div>
+    <div class="box" style="background:var(--alt)"><h3>${t('buyer_h')}</h3>${x.st==='ver'?`<p class="small muted">${esc(t('reliance')(usd(relPrice(ti))))}</p>`:''}<div style="display:grid;gap:10px">${buyBtns}</div><p class="small muted" style="margin:12px 0 0">USD + 13% IVA.</p></div>
   </aside></div>`;
 };
 
@@ -1321,10 +1777,12 @@ const num=s=>{s=String(s).trim().replace(/[₡$\s]/g,'');if(/m$/i.test(s))return
 const toUsd=v=>$('#s_cur').value==='CRC'?v/RATE:v;
 const sellTier=()=>{const p=toUsd(num($('#s_price').value));return p?tierIdx(p):0};
 const is60=()=>$('#s_60').checked;const hasRef=()=>!!$('#s_ref').value.trim();
-const pubFee=ti=>is60()?SVC.leg[ti]:SVC.pub[ti];const sellFee=ti=>hasRef()?Math.round(SVC.sell[ti]*.9):SVC.sell[ti];
+const pubFee=ti=>is60()?SVC.leg[ti]:SVC.pub[ti];const priceUsd=()=>toUsd(num($('#s_price').value));
+const sellBase=ti=>ti===0&&priceUsd()>=500000?1750:SVC.sell[ti];const plusBase=ti=>sellBase(ti)+(ti?1290:440);const refOff=ti=>hasRef()?(ti?300:100):0;
+const sellFee=ti=>sellBase(ti)-refOff(ti);const plusFee=ti=>plusBase(ti)-refOff(ti);
 const drawSellPk=()=>{
   const ti=sellTier(),cur=document.querySelector('input[name=pk]:checked')?.value;
-  const o=ti===2?[['pc',t('opt_pc'),t('opt_pc_d')]]:[['pub',t('opt_pub')(usd(pubFee(ti))),t('opt_pub_d')+(is60()?' '+t('leg_fee_note'):'')],['sell',t('opt_sell')(usd(sellFee(ti))),t('opt_sell_d')+(hasRef()?' '+t('ref_note'):'')]];
+  const o=ti===2?[['pc',t('opt_pc'),t('opt_pc_d')]]:[['pub',t('opt_pub')(usd(pubFee(ti))),t('opt_pub_d')+(is60()?' '+t('leg_fee_note'):'')],['sell',t('opt_sell')(usd(sellFee(ti))),t('opt_sell_d')+(hasRef()?' '+t('ref_note'):'')],['plus',t('opt_plus')(usd(plusFee(ti))),t('opt_plus_d')+(hasRef()?' '+t('ref_note'):'')]];
   $('#sellPk').innerHTML=o.map(([v,n,d])=>`<label class="opt"><input type="radio" name="pk" value="${v}" ${cur===v?'checked':''}><span><b>${esc(n)}</b><br><span class="muted small">${esc(d)}</span></span></label>`).join('');
 };
 const priceHelp=()=>{const v=num($('#s_price').value);$('#s_price_h').textContent=v&&$('#s_cur').value==='CRC'?t('conv')(money(v/RATE)):''};
@@ -1333,11 +1791,11 @@ const drawReview=()=>{
   const p=toUsd(num($('#s_price').value)),rv=toUsd(num($('#s_rev').value)),cf=toUsd(num($('#s_cf').value)),ti=tierIdx(p);
   const pk=document.querySelector('input[name=pk]:checked').value;
   if(pk==='pc'){$('#review').innerHTML=`<p class="muted" style="margin-top:12px">${t('opt_pc_d')}</p><p class="small muted">${t('pc_p')}</p>`;return}
-  const base=pk==='pc'?null:SVC[pk][ti];const fee=pk==='pub'?pubFee(ti):pk==='sell'?sellFee(ti):base;
-  const fake={id:0,t:[$('#s_title').value,$('#s_title').value],ind:$('#s_ind').value===''?4:+$('#s_ind').value,city:'',prov:$('#s_prov').value,p,cf:cf||0,st:pk==='sell'?'prog':'none',lg:is60()||!!$('#s_story').value.trim()};
+  const base=pk==='pc'?null:pk==='pub'?SVC.pub[ti]:pk==='sell'?sellBase(ti):plusBase(ti);const fee=pk==='pub'?pubFee(ti):pk==='sell'?sellFee(ti):plusFee(ti);
+  const fake={id:0,t:[$('#s_title').value,$('#s_title').value],ind:$('#s_ind').value===''?4:+$('#s_ind').value,city:'',prov:$('#s_prov').value,p,cf:cf||0,st:pk!=='pub'?'prog':'none',lg:is60()||!!$('#s_story').value.trim()};
   const prev=`<a class="card" style="pointer-events:none;max-width:360px"><div class="thumb"><span class="mono" aria-hidden="true">${esc(tx(IND[fake.ind])[0])}</span><span>${esc(tx(IND[fake.ind]))}</span><span>${esc(tx(TIERS[ti].n))}</span></div><div class="body">${badge(fake)}<h3>${esc($('#s_title').value)}</h3><div class="kv"><span>${esc(fake.prov)}</span>${cf?`<span>${t('cash')} ${money(cf)}</span>`:''}${rv?`<span>${t('rev')} ${money(rv)}</span>`:''}</div><div style="padding-top:12px;border-top:1px solid var(--line)"><span class="price">${money(p)}</span><span class="crc">${crc(p)}</span></div></div></a>`;
-  const sum=fee==null?`<p class="muted">${t('opt_pc_d')}</p>`:`<div class="sumrow"><span>${pk==='pub'?t('svc_pub'):t('svc_sell')}</span><b>${usd(base)}</b></div>${fee<base?`<div class="sumrow"><span>${pk==='pub'?t('leg_disc'):t('ref_disc')}</span><span>− ${usd(base-fee)}</span></div>`:''}<div class="sumrow"><span>${t('iva')}</span><span>${usd2(fee*.13)}</span></div><div class="sumrow"><span>${t('total')}</span><b>${usd2(fee+fee*.13)}</b></div>`;
-  $('#review').innerHTML=`<p class="small muted" style="margin-top:12px">${t('preview')}</p>${prev}<h3 style="margin-top:24px;font-size:22px">${t('service')}</h3>${sum}<h3 style="margin-top:24px;font-size:22px">${t('pay_h')}</h3><p class="small muted">${t('pay_txt')}</p><div class="next"><h3 style="font-size:22px">${t('next_h')}</h3><ol>${t('sell_next').map(s=>`<li>${esc(s)}</li>`).join('')}</ol></div>`;
+  const sum=fee==null?`<p class="muted">${t('opt_pc_d')}</p>`:`<div class="sumrow"><span>${pk==='pub'?t('svc_pub'):pk==='sell'?t('svc_sell'):t('svc_plus')}</span><b>${usd(base)}</b></div>${fee<base?`<div class="sumrow"><span>${pk==='pub'?t('leg_disc'):t('ref_disc')}</span><span>− ${usd(base-fee)}</span></div>`:''}<div class="sumrow"><span>${t('iva')}</span><span>${usd2(fee*.13)}</span></div><div class="sumrow"><span>${t('total')}</span><b>${usd2(fee+fee*.13)}</b></div>`;
+  $('#review').innerHTML=`${pk!=='pub'?`<div class="note small" style="margin-top:12px">${t('stage_note')}</div>`:''}<p class="small muted" style="margin-top:12px">${t('preview')}</p>${prev}<h3 style="margin-top:24px;font-size:22px">${t('service')}</h3>${sum}<h3 style="margin-top:24px;font-size:22px">${t('pay_h')}</h3><p class="small muted">${t('pay_txt')}</p><div class="next"><h3 style="font-size:22px">${t('next_h')}</h3><ol>${t('sell_next').map(s=>`<li>${esc(s)}</li>`).join('')}</ol></div>`;
 };
 const showStep=()=>{document.querySelectorAll('.st').forEach(s=>s.hidden=+s.dataset.s!==step);
   document.querySelectorAll('#stepper span').forEach((s,i)=>s.classList.toggle('on',i<=step));
@@ -1346,6 +1804,7 @@ const showStep=()=>{document.querySelectorAll('.st').forEach(s=>s.hidden=+s.data
 const validStep=()=>{
   if(step===0&&!$('#s_title').value.trim())return fail('#sellErr',t('e_title'));
   if(step===0&&($('#s_ind').value===''||$('#s_prov').value===''))return fail('#sellErr',t('e_ind'));
+  if(step===0&&$('#s_form').value==='2')return fail('#sellErr',t('e_form'));
   if(step===1){const p=num($('#s_price').value);if(!p||toUsd(p)<10000)return fail('#sellErr',t('e_price'));
     const r=num($('#s_rev').value);if(r&&p>r*20)return fail('#sellErr',t('e_sanity'))}
   if(step===2&&!document.querySelector('input[name=pk]:checked'))return fail('#sellErr',t('e_pk'));
@@ -1390,6 +1849,76 @@ document.addEventListener('submit',e=>{const f=e.target;
     $('#alErr').hidden=true;f.reset();modal(t('ct_done_h'),`<p class="muted">${t('ct_done_p')}</p>`)}
 });
 
+// v5: tiers, toolkit, network
+const li=a=>`<ul class="tc-f">${a.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>`;
+const dl=a=>a.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('');
+const vals=(id,a)=>keepSel($(id),opts(a));
+const drawV5=()=>{
+  ['#respHome','#respAbout'].forEach(s=>$(s).innerHTML=t('RESP').map(([h,p])=>`<div><b>${esc(h)}</b><span class="muted small">${esc(p)}</span></div>`).join(''));
+  $('#sg1').innerHTML=dl(t('SG1'));$('#sg2').innerHTML=dl(t('SG2'));
+  const sb=t('spl_btn');
+  $('#sellTiers').innerHTML=t('SPL').map(([n,p,s,f,st,k])=>`<div class="${k==='sell'?'hl':''}"><span class="tc-n">${esc(n)}</span><span class="tc-p">${esc(p)}${s?` <small>${esc(s)}</small>`:''}</span>${li(f)}<span class="tc-s">${esc(st)}</span>${k==='check'?`<a class="btn ghost" href="#legado/check" style="color:inherit">${esc(sb[k])}</a>`:k==='sell'?`<button type="button" data-order="sell">${esc(sb[k])}</button>`:k==='pc'?`<button type="button" class="ghost" data-pc="1" style="color:inherit">${esc(sb[k])}</button>`:`<a class="btn ghost" href="#sell/form" style="color:inherit">${esc(sb[k])}</a>`}</div>`).join('');
+  $('#adCols').innerHTML=t('AD').map(([h,p,d])=>`<div><h3>${esc(h)}</h3><span class="tc-p" style="font-size:26px">${esc(p)}</span><p class="muted small" style="margin:6px 0 0">${esc(d)}</p></div>`).join('');
+  document.querySelectorAll('.memTiers').forEach(el=>el.innerHTML=t('MB').map(([n,p,s,f,st,k])=>`<div class="${k==='premium'?'hl':''}"><span class="tc-n">${esc(n)}</span><span class="tc-p">${esc(p)}${s?` <small>${esc(s)}</small>`:''}</span>${li(f)}<span class="tc-s">${esc(st)}</span>${k==='free'?`<a class="btn ghost" href="#herramientas" style="color:inherit">${t('mb_open')}</a>`:`<button type="button" class="${k==='premium'?'':'ghost'}" data-mem="${k}" style="${k==='premium'?'':'color:inherit'}">${t('mb_wait')}</button>`}</div>`).join(''));
+  vals('#vc_own',t('vc_own_o'));vals('#vc_con',t('vc_con_o'));vals('#vc_bk',t('vc_bk_o'));vals('#vc_rv',t('vc_rv_o'));
+  if(!$('#vc_rv').dataset.init){$('#vc_rv').value='1';$('#vc_own').value='1';$('#vc_rv').dataset.init=1}
+  vals('#l_struct',t('l_struct_o'));vals('#l_law',t('l_law_o'));vals('#s_form',t('s_form_o'));vals('#al_prof',t('al_prof_o'));
+  const ck=[...document.querySelectorAll('#l_conds input')].map(i=>i.checked);
+  $('#l_conds').innerHTML=t('L_CONDS').map((c,i)=>`<label class="check" style="font-size:14px;align-items:flex-start"><input type="checkbox" value="${i}" ${(ck.length?ck[i]:i<2)?'checked':''}> <span>${esc(c)}</span></label>`).join('');
+  drawCalc();drawLoi();drawDD();
+  $('#nwSteps').innerHTML=steps(t('NW'));
+  const ff=t('FF');$('#ffTable').innerHTML=`<thead><tr><th>${esc(ff[0][0])}</th><th>${esc(ff[0][1])}</th></tr></thead><tbody>${ff.slice(1).map(([a,b])=>`<tr><td>${esc(a)}</td><td><b>${esc(b)}</b></td></tr>`).join('')}</tbody>`;
+};
+const nv=id=>{const v=String($(id).value).replace(/[$\s,₡]/g,'').replace(/(\d)\.(?=\d{3}\b)/g,'$1');const n=parseFloat(v.replace(',','.'));return isFinite(n)?n:0};
+const fx=n=>dec(n.toFixed(1));
+const drawCalc=()=>{
+  const cf=nv('#vc_cf'),rev=nv('#vc_rev');
+  if(!cf){$('#calcOut').innerHTML=`<p class="muted" style="margin:0">${esc(t('vc_cf'))}</p>`;return}
+  const adj=[[0.3,0,-0.5][+$('#vc_own').value],[0.2,0,-0.4][+$('#vc_con').value],[0.2,0,-0.6][+$('#vc_bk').value],[0.2,0][+$('#vc_rv').value]].reduce((a,b)=>a+b,0);
+  const lo=Math.max(1,2.5+adj),hi=Math.max(1.5,4+adj),mid=cf*(lo+hi)/2;
+  const price=nv('#vc_price')||mid,dp=Math.min(100,Math.max(0,nv('#vc_dp')))/100,r=nv('#vc_rate')/100,y=Math.max(1,nv('#vc_yrs'));
+  const loan=price*(1-dp),ds=loan?(r?loan*r/(1-Math.pow(1+r,-y)):loan/y):0,cov=ds?cf/ds:Infinity;
+  $('#calcOut').innerHTML=`<span class="kicker" style="margin:0">${t('vc_range')}</span><span class="big">${money(cf*lo)} – ${money(cf*hi)}</span><p class="muted small" style="margin:2px 0 14px">${esc(t('vc_mult')(fx(lo),fx(hi)))}${rev?` · ${t('vc_rs')} ${dec((cf*lo/rev).toFixed(2))}x – ${dec((cf*hi/rev).toFixed(2))}x`:''}<br>${crc(cf*lo)} – ${crc(cf*hi).replace('≈ ','')}</p>
+  <div class="row2"><span>${t('vc_price')}</span><b>${usd(price)}</b></div>
+  <div class="row2"><span>${t('vc_down')}</span><b>${usd(price*dp)}</b></div>
+  <div class="row2"><span>${t('vc_loan')}</span><b>${usd(loan)}</b></div>
+  <div class="row2"><span>${t('vc_ds')}</span><b>${usd(ds)}</b></div>
+  <div class="row2"><span>${t('vc_dscr')}</span><b style="color:${cov>=1.25?'var(--gold)':'#e89a85'}">${isFinite(cov)?dec(cov.toFixed(2))+'x':'—'}</b></div>
+  <p class="small" style="margin:12px 0 6px">${t(cov>=1.25?'vc_ok':'vc_tight')}</p><p class="small muted" style="margin:0 0 16px">${t('vc_disc')}</p>
+  <button type="button" data-order="buy">${t('vc_cta')}</button>`;
+};
+['#calcForm'].forEach(s=>{$(s).addEventListener('input',drawCalc);$(s).addEventListener('change',drawCalc);$(s).addEventListener('submit',e=>e.preventDefault())});
+let loiText='';
+const drawLoi=()=>{
+  const date=new Date().toLocaleDateString(lang==='es'?'es-CR':'en-US',{year:'numeric',month:'long',day:'numeric'});
+  const conds=[...document.querySelectorAll('#l_conds input:checked')].map((i,k)=>`   ${String.fromCharCode(97+k)}) ${t('L_CONDS')[+i.value]}`).join('\n')||'   —';
+  const st=t('l_struct_o')[+$('#l_struct').value]||'';
+  loiText=t('LOI')({date,buyer:$('#l_buyer').value.trim()||t('l_buyer_def'),target:$('#l_target').value.trim()||t('l_target_def'),price:nf(nv('#l_price')),struct:st.charAt(0).toLowerCase()+st.slice(1),dd:nv('#l_dd')||45,excl:nv('#l_excl')||60,tr:nv('#l_tr')||0,conds,law:t('l_law_o')[+$('#l_law').value]});
+  $('#loiOut').textContent=loiText;
+};
+$('#loiForm').addEventListener('input',drawLoi);$('#loiForm').addEventListener('change',drawLoi);$('#loiForm').addEventListener('submit',e=>e.preventDefault());
+$('#loiCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(loiText);$('#loiCopy').textContent=t('l_copied');setTimeout(()=>$('#loiCopy').textContent=t('l_copy'),1800)}catch(e){const r=document.createRange();r.selectNodeContents($('#loiOut'));const s=getSelection();s.removeAllRanges();s.addRange(r)}});
+$('#loiDl').addEventListener('click',()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([loiText],{type:'text/plain;charset=utf-8'}));a.download=(lang==='es'?'carta-de-intencion':'letter-of-intent')+'.txt';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)});
+let ddState={};try{ddState=JSON.parse(localStorage.getItem('kv-dd')||'{}')}catch(e){}
+const drawDD=()=>{
+  const D=t('DD');let n=0,done=0;
+  $('#ddList').innerHTML=D.map(([c,items],ci)=>`<div class="ddcat"><h3>${esc(c)}</h3>${items.map((it,ii)=>{const k=ci+'-'+ii;n++;if(ddState[k])done++;return `<label><input type="checkbox" data-dd="${k}" ${ddState[k]?'checked':''}><span>${esc(it)}</span></label>`}).join('')}</div>`).join('');
+  $('#ddCount').textContent=t('dd_count')(done,n);$('#ddBar').style.width=(n?done/n*100:0)+'%';
+};
+$('#ddList').addEventListener('change',e=>{const k=e.target.dataset.dd;if(!k)return;if(e.target.checked)ddState[k]=1;else delete ddState[k];try{localStorage.setItem('kv-dd',JSON.stringify(ddState))}catch(_){}drawDD()});
+$('#ddReset').addEventListener('click',()=>{ddState={};try{localStorage.removeItem('kv-dd')}catch(_){}drawDD()});
+$('#ddPrint').addEventListener('click',()=>print());
+['#s_price','#s_cur'].forEach(s=>$(s).addEventListener('input',()=>{if(step===2)drawSellPk()}));
+document.addEventListener('click',e=>{
+  const m=e.target.closest('[data-mem]');
+  if(m){const tier=t('MB').find(x=>x[5]===m.dataset.mem);
+    modal(t('mem_h')(tier[0]),`<p class="small muted">${t('mem_p')}</p><form id="memForm" novalidate><div style="display:grid;gap:12px"><div><label for="m_name">${t('f_name')}</label><input id="m_name"></div><div><label for="m_mail">${t('f_mail')}</label><input id="m_mail" type="email"></div><div><label for="m_ind">${t('bk_ind')}</label><select id="m_ind">${opts(IND.map(tx),t('all_ind'))}</select></div><label class="check"><input type="checkbox" id="m_ok"> <span class="small">${t('consent')}</span></label><p class="err" id="mErr" hidden></p><button type="submit">${t('mb_wait')}</button></div></form>`);return}
+  if(e.target.closest('[data-pc]'))pcModal();
+});
+document.addEventListener('submit',e=>{if(e.target.id!=='memForm')return;e.preventDefault();
+  if(!$('#m_name').value.trim()||!okMail($('#m_mail').value)||!$('#m_ok').checked)return fail('#mErr',t('o_req'));
+  modal(t('mem_done_h'),`<p class="muted">${t('mem_done_p')}</p>`)});
+
 // router
 let prevView=null;
 const route=()=>{const h=location.hash.slice(1)||'home';let [v,anchor]=h.split('/');const m=v.match(/^listing-(\d+)$/);if(m){v='listing';drawDetail(+m[1])}
@@ -1406,10 +1935,10 @@ const route=()=>{const h=location.hash.slice(1)||'home';let [v,anchor]=h.split('
 addEventListener('hashchange',route);
 $('#menu').addEventListener('click',()=>{const o=$('#mainnav').classList.toggle('open');$('#menu').setAttribute('aria-expanded',String(o))});
 
-const render=()=>{applyStatic();fillSelects();drawHome();drawLeg();drawRisk();drawHow();showStep();priceHelp();
+const render=()=>{applyStatic();fillSelects();drawHome();drawLeg();drawV5();drawRisk();drawHow();showStep();priceHelp();
   const h=location.hash.slice(1);if(h.startsWith('listing-'))drawDetail(curId);if(h.startsWith('buy'))drawList()};
 $('#langBtn').addEventListener('click',()=>{lang=lang==='en'?'es':'en';try{localStorage.setItem('kv-lang',lang)}catch(e){}render()});
-applyStatic();fillSelects();F.s.value='new';drawHome();drawLeg();drawRisk();drawHow();showStep();route();
+applyStatic();fillSelects();F.s.value='new';drawHome();drawLeg();drawV5();drawRisk();drawHow();showStep();route();
 }
 </script>
 </body></html>
