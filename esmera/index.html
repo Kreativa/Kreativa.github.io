@@ -430,6 +430,45 @@ header nav{gap:2px 18px}
 @media(max-width:600px){#ribbon{opacity:.32;transform:translateY(-18%)}.acts-n{display:none}.acts-sticky{display:block}.mq-track{font-size:44px}}
 @media(min-width:1001px) and (max-width:1500px){.logo small{display:none}}
 
+/* v8 company profile */
+.pfgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--line);margin-top:16px}
+.pfgrid>div{padding:18px 18px 18px 0;border-bottom:1px solid var(--line)}
+.pfgrid>div:not(:nth-child(3n+1)){padding-left:18px;border-left:1px solid var(--line)}
+.pfgrid h4{margin:0 0 10px;font:600 12px/1.3 Manrope,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--goldink)}
+.pfgrid p{margin:0 0 4px}
+.pfl{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:15px}
+.pfl li{display:flex;justify-content:space-between;gap:10px}
+.yn{align-self:flex-start;white-space:nowrap;font-size:12px;font-weight:700;letter-spacing:.06em;padding:1px 8px;border:1px solid var(--line);color:var(--soft)}
+.yn.y{color:var(--ink);border-color:#3a4441}.yn.ok{color:#9fd9bf;border-color:#1f5a45}.yn.warn{color:#f0c08a;border-color:#6b4a22}
+.stdot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px;background:#3fbf8a;vertical-align:middle}.stdot.s1{background:#e0a84a}.stdot.s2{background:#8a918d}
+.trend{display:flex;align-items:flex-end;gap:10px;height:96px;margin-bottom:8px}
+.trend>div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;font-size:12px;color:var(--soft)}
+.trend i{display:block;width:100%;background:linear-gradient(180deg,var(--gold),#8f6d2e);min-height:4px}
+.trend b{font-size:11px;color:var(--ink);font-weight:600}
+.arrow{color:var(--gold);font-weight:700}
+.bar2{position:relative;height:10px;background:#1d2321;margin-top:6px}
+.bar2 .rg{position:absolute;top:0;bottom:0;background:rgba(201,169,97,.35);border:1px solid var(--gold)}
+.bar2 .pt{position:absolute;top:-5px;width:3px;height:20px;background:var(--ink);transform:translateX(-50%)}
+.gold{color:var(--goldink)}
+.pfd{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;margin:10px 0 0}
+.pfd dt{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--goldink);margin-top:10px}
+.pfd dd{margin:0}
+.badge.b-mer{border:1px solid #2c7a5c;color:#9fd9bf}.badge.b-st{border:1px solid #6b4a22;color:#f0c08a}
+.pfset{border:0;padding:0;margin:0}.pfset legend{font-weight:600;font-size:15px;margin-bottom:8px}
+.pfchk{display:flex;flex-wrap:wrap;gap:8px 20px}
+.qmer{border-top:1px solid var(--line);padding-top:12px;margin-bottom:16px}
+@media(max-width:900px){.pfgrid{grid-template-columns:minmax(0,1fr)}.pfgrid>div{padding:16px 0!important;border-left:0!important}}
+.fgp{margin-top:26px;display:grid;gap:10px}
+.fg{border:1px solid var(--line);border-left:3px solid var(--gold);background:rgba(0,0,0,.18)}
+.fg1{border-left-color:#e0a84a}.fg2{border-left-color:#7d8682}
+.fgh{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;padding:12px 14px 8px}
+.fgh b{font-size:15px}.fgh span{font-size:13px;color:var(--soft)}
+.fgi{padding:8px 14px 12px;font-size:15px;border-top:1px solid rgba(255,255,255,.06)}
+.rpg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:28px;border-top:1px solid var(--line)}
+.rpg>div{padding:22px 22px 22px 0}.rpg>div+div{padding-left:22px;border-left:1px solid var(--line)}
+.rpn{font-family:var(--serif);font-style:italic;color:var(--gold);font-size:34px;line-height:1}
+@media(max-width:900px){.rpg{grid-template-columns:minmax(0,1fr)}.rpg>div{padding:18px 0!important;border-left:0!important;border-bottom:1px solid var(--line)}}
+
 </style>
 </head>
 <body>
@@ -648,6 +687,15 @@ header nav{gap:2px 18px}
   <div class="tiers5" id="sellTiers" style="margin-top:22px"></div>
   <p class="small muted" style="margin-top:14px" data-i="spl_note"></p>
 </div></div>
+<div class="band" id="prep"><div class="wrap">
+  <span class="kicker" data-i="rp_k"></span>
+  <h2 style="max-width:20ch" data-i="rp_h"></h2>
+  <p class="muted" style="max-width:62ch" data-i="rp_p"></p>
+  <div class="rpg" id="rpSteps"></div>
+  <p class="small" style="margin-top:22px" data-i="rp_price"></p>
+  <p class="small muted" style="max-width:80ch" data-i="rp_ind"></p>
+  <a class="btn" href="#sell/plans"><span data-i="rp_btn"></span><i class="arr">→</i></a>
+</div></div>
 <div class="band" id="addons" style="background:var(--alt)"><div class="wrap">
   <span class="kicker" data-i="ad_k"></span>
   <h2 style="max-width:24ch" data-i="ad_h"></h2>
@@ -670,6 +718,8 @@ header nav{gap:2px 18px}
       <div><label for="s_emp" data-i="s_emp"></label><input id="s_emp" inputmode="numeric" placeholder="14"></div>
       <div class="full"><label for="s_desc" data-i="s_desc"></label><textarea id="s_desc" rows="4" data-ip="s_desc_ph"></textarea></div>
       <div class="full"><label for="s_form" data-i="s_form"></label><select id="s_form"></select><p class="help" data-i="s_form_h"></p></div>
+      <div><label for="s_stat" data-i="pf_stat"></label><select id="s_stat"></select></div>
+      <div><label for="s_hrs" data-i="s_hrs"></label><input id="s_hrs" inputmode="numeric" placeholder="45"></div>
       <label class="check full"><input type="checkbox" id="s_60"> <span data-i="s_60"></span></label>
       <div class="full"><label for="s_story" data-i="s_story"></label><textarea id="s_story" rows="3" data-ip="s_story_ph"></textarea><p class="help" data-i="s_story_h"></p></div>
       <label class="check full"><input type="checkbox" id="s_conf" checked> <span data-i="s_conf"></span></label>
@@ -682,6 +732,13 @@ header nav{gap:2px 18px}
       <div><label for="s_inv" data-i="s_inv"></label><input id="s_inv" inputmode="numeric" placeholder="25000"><p class="help" data-i="s_inv_h"></p></div>
       <div><label for="s_re" data-i="s_re"></label><select id="s_re"></select></div>
       <div class="full"><label for="s_fin" data-i="s_fin"></label><select id="s_fin"></select><p class="help" data-i="s_fin_h"></p></div>
+      <fieldset class="full pfset"><legend data-i="pf_res"></legend><div class="pfchk" id="s_res"></div></fieldset>
+      <fieldset class="full pfset"><legend data-i="pf_debt"></legend><div class="pfchk" id="s_debt"></div><p class="help" data-i="s_debt_h"></p></fieldset>
+      <div class="full" style="border-top:1px solid var(--line);padding-top:16px"><b data-i="bf_h"></b><p class="help" style="margin-top:4px" data-i="s_bf_h"></p></div>
+      <div><label for="s_inv2" data-i="bf_inv"></label><select id="s_inv2"></select></div>
+      <div><label for="s_stay" data-i="bf_stay"></label><input id="s_stay" inputmode="numeric" placeholder="12"></div>
+      <div class="full"><label for="s_skills" data-i="bf_sk"></label><input id="s_skills" data-ip="s_skills_ph"></div>
+      <label class="check full"><input type="checkbox" id="s_mer"> <span data-i="s_mer"></span></label>
     </div></div>
     <div class="st" data-s="2" hidden>
       <p data-i="s_choose"></p>
@@ -721,6 +778,10 @@ header nav{gap:2px 18px}
       <div><h3 data-i="r_sign_h"></h3><p class="muted" data-i="r_sign"></p></div>
       <div><h3 data-i="r_grade_h"></h3><div id="gradeLegend"></div></div>
     </div>
+  </div></div>
+  <div class="band" id="findings"><div class="wrap split" style="align-items:start">
+    <div><span class="kicker" data-i="fg_k"></span><h2 data-i="fg_h"></h2><p class="muted" data-i="fg_p"></p></div>
+    <div class="fgp" id="fgSample" style="margin:0"></div>
   </div></div>
   <div class="band em" id="records"><div class="wrap">
     <span class="kicker" data-i="pr_k"></span>
@@ -836,6 +897,7 @@ header nav{gap:2px 18px}
     </div>
     <form class="box" id="chkForm" novalidate style="margin:0">
       <div class="qz" id="chkQ"></div>
+      <div class="qz qmer"><fieldset><legend data-i="ck_mer"></legend><span class="rb" id="ckMer"></span></fieldset><p class="help" data-i="ck_mer_h"></p></div>
       <div style="border-top:1px solid var(--line);padding-top:16px"><label for="ck_cf" data-i="ck_cf"></label><input id="ck_cf" inputmode="numeric" placeholder="150000"><p class="help" data-i="ck_cf_h"></p></div>
       <p class="err" id="ckErr" hidden></p>
       <button type="submit" data-i="ck_btn"></button>
@@ -857,6 +919,7 @@ header nav{gap:2px 18px}
         <div><label for="bk_ind" data-i="bk_ind"></label><select id="bk_ind"></select></div>
         <div><label for="bk_bud" data-i="bk_bud"></label><select id="bk_bud"></select></div>
         <div><label for="bk_val" data-i="bk_val"></label><textarea id="bk_val" rows="3" data-ip="bk_val_ph"></textarea></div>
+        <label class="check"><input type="checkbox" id="bk_mer"> <span class="small" data-i="bk_mer"></span></label>
         <label class="check"><input type="checkbox" id="bk_ok"> <span class="small" data-i="consent"></span></label>
         <p class="err" id="bkErr" hidden></p>
         <button type="submit" data-i="bk_btn"></button>
@@ -893,17 +956,20 @@ header nav{gap:2px 18px}
     <p class="muted" data-i="vc_p"></p>
     <div class="tool" style="margin-top:20px">
       <form class="box" id="calcForm" novalidate style="margin:0"><div class="fields">
-        <div><label for="vc_cf" data-i="vc_cf"></label><input id="vc_cf" inputmode="numeric" value="165000"><p class="help" data-i="vc_cf_h"></p></div>
-        <div><label for="vc_rev" data-i="vc_rev"></label><input id="vc_rev" inputmode="numeric" value="980000"></div>
-        <div><label for="vc_own" data-i="vc_own"></label><select id="vc_own"></select></div>
-        <div><label for="vc_con" data-i="vc_con"></label><select id="vc_con"></select></div>
-        <div><label for="vc_bk" data-i="vc_bk"></label><select id="vc_bk"></select></div>
-        <div><label for="vc_rv" data-i="vc_rv"></label><select id="vc_rv"></select></div>
-        <div class="full" style="border-top:1px solid var(--line);padding-top:14px"><b data-i="vc_fin"></b></div>
-        <div><label for="vc_dp" data-i="vc_dp"></label><input id="vc_dp" inputmode="numeric" value="30"></div>
-        <div><label for="vc_rate" data-i="vc_rate"></label><input id="vc_rate" inputmode="decimal" value="11"></div>
-        <div><label for="vc_yrs" data-i="vc_yrs"></label><input id="vc_yrs" inputmode="numeric" value="7"></div>
-        <div><label for="vc_price" data-i="vc_price"></label><input id="vc_price" inputmode="numeric" data-ip="vc_price_ph"></div>
+        <div class="full"><label for="vc_st" data-i="pf_stat"></label><select id="vc_st"></select><p class="help" data-i="vc_st_h"></p></div>
+        <div class="vcA" hidden><label for="vc_as" data-i="vc_as"></label><input id="vc_as" inputmode="numeric" value="350000"><p class="help" data-i="vc_as_h"></p></div>
+        <div class="vcA" hidden><label for="vc_li" data-i="vc_li"></label><input id="vc_li" inputmode="numeric" value="60000"></div>
+        <div class="vcO"><label for="vc_cf" data-i="vc_cf"></label><input id="vc_cf" inputmode="numeric" value="165000"><p class="help" data-i="vc_cf_h"></p></div>
+        <div class="vcO"><label for="vc_rev" data-i="vc_rev"></label><input id="vc_rev" inputmode="numeric" value="980000"></div>
+        <div class="vcO"><label for="vc_own" data-i="vc_own"></label><select id="vc_own"></select></div>
+        <div class="vcO"><label for="vc_con" data-i="vc_con"></label><select id="vc_con"></select></div>
+        <div class="vcO"><label for="vc_bk" data-i="vc_bk"></label><select id="vc_bk"></select></div>
+        <div class="vcO"><label for="vc_rv" data-i="vc_rv"></label><select id="vc_rv"></select></div>
+        <div class="full vcO" style="border-top:1px solid var(--line);padding-top:14px"><b data-i="vc_fin"></b></div>
+        <div class="vcO"><label for="vc_dp" data-i="vc_dp"></label><input id="vc_dp" inputmode="numeric" value="30"></div>
+        <div class="vcO"><label for="vc_rate" data-i="vc_rate"></label><input id="vc_rate" inputmode="decimal" value="11"></div>
+        <div class="vcO"><label for="vc_yrs" data-i="vc_yrs"></label><input id="vc_yrs" inputmode="numeric" value="7"></div>
+        <div class="vcO"><label for="vc_price" data-i="vc_price"></label><input id="vc_price" inputmode="numeric" data-ip="vc_price_ph"></div>
       </div></form>
       <div class="out" id="calcOut" aria-live="polite"></div>
     </div>
@@ -1789,7 +1855,7 @@ const priceLbl=(s,ti)=>{const v=SVC[s][ti];if(v===0)return t('free');if(['photo'
 const relPrice=ti=>SVC.buy[ti];
 let ndaSigned={};
 
-const badge=x=>(x.lg?`<span class="badge b-leg">${t('b_leg')}</span>`:'')+(x.st==='ver'?`<span class="badge b-ver">${t('b_ver')}</span>`:x.st==='prog'?`<span class="badge b-prog">${t('b_prog')}</span>`:`<span class="badge b-none">${t('b_none')}</span>`);
+const badge=x=>((PRO[x.id]||{}).s>0?`<span class="badge b-st">${t('st_o')[PRO[x.id].s]}</span>`:'')+((PRO[x.id]||{}).mer?`<span class="badge b-mer">${t('b_mer')}</span>`:'')+(x.lg?`<span class="badge b-leg">${t('b_leg')}</span>`:'')+(x.st==='ver'?`<span class="badge b-ver">${t('b_ver')}</span>`:x.st==='prog'?`<span class="badge b-prog">${t('b_prog')}</span>`:`<span class="badge b-none">${t('b_none')}</span>`);
 const place=x=>`${x.city}, ${x.prov}`;
 const mini=x=>`<div class="mg">${gArr(x).map((v,i)=>`<span title="${esc(t(AREAS[i]))}">${esc(t(AREAS[i]).slice(0,3))} <i class="grade sm g${v}" style="font-style:normal">${v}</i></span>`).join('')}</div>`;
 const card=x=>`<a class="card" href="#listing-${x.id}"><div class="thumb"><span class="mono" aria-hidden="true">${esc(tx(IND[x.ind])[0])}</span><span>${esc(tx(IND[x.ind]))}</span><span>${esc(tx(TIERS[tierIdx(x.p)].n))}</span></div><div class="body"><div style="display:flex;gap:6px;flex-wrap:wrap">${badge(x)}</div><h3>${esc(tx(x.t))}</h3><div class="kv"><span>${esc(place(x))}</span><span>${t('cash')} ${money(x.cf)}</span></div>${x.st==='ver'?`<span class="prov">${esc(t('rv_line')(tx(x.rv),t('payer_s')))} · ${esc(t('mat')(matN(x)))}</span>${mini(x)}`:''}<div style="margin:auto 0 0;padding-top:12px;border-top:1px solid var(--line)"><span class="price">${money(x.p)}</span><span class="crc">${crc(x.p)}</span></div></div></a>`;
@@ -1872,7 +1938,7 @@ const drawDetail=id=>{
   const ti=tierIdx(x.p),signed=ndaSigned[id];
   const lockOrDone=signed?`<div class="lock" style="grid-template-columns:minmax(0,1fr)"><div><b>${t('nda_done_h')}</b><p class="small muted" style="margin:4px 0 0">${t('nda_done_p')}</p></div></div><h3 style="margin-top:24px;font-size:22px">${t('det_h')}</h3>${t('det_list').map(s=>`<div class="flag">${esc(s)}</div>`).join('')}`
    :`<div class="lock"><svg width="30" height="34" viewBox="0 0 30 34" aria-hidden="true"><rect x="2" y="14" width="26" height="18" fill="none" stroke="#c9a961" stroke-width="1.5"/><path d="M8 14V9a7 7 0 0 1 14 0v5" fill="none" stroke="#c9a961" stroke-width="1.5"/></svg><div><b>${t('lock_h')}</b><p class="small muted" style="margin:4px 0 14px">${t('lock_p')}</p><button type="button" data-act="access">${t('lock_btn')}</button></div></div>`;
-  const rep=x.st==='ver'?`<div class="dossier"><span class="kicker" style="margin-bottom:4px">${t('dos_k')}</span><h3 style="margin:0;font-size:28px">${t('dos_h')}</h3><p class="prov">${esc(t('prov_full')({asof:tx(x.asof),rv:tx(x.rv)}))}</p><div class="score" style="margin-top:20px">${scoreRows(gArr(x))}</div><h3 style="margin-top:28px;font-size:22px">${t('kf')}</h3>${x.flags.map(([s,f])=>`<div class="flag ${s}"><b>${s==='hi'?t('material'):t('noted')}</b>${esc(tx(f))}</div>`).join('')}${lockOrDone}</div>`
+  const rep=x.st==='ver'?`<div class="dossier"><span class="kicker" style="margin-bottom:4px">${t('dos_k')}</span><h3 style="margin:0;font-size:28px">${t('dos_h')}</h3><p class="prov">${esc(t('prov_full')({asof:tx(x.asof),rv:tx(x.rv)}))}</p><div class="score" style="margin-top:20px">${scoreRows(gArr(x))}</div>${findingsHtml(x)}${lockOrDone}</div>`
    :`<div class="box"><span class="kicker">${x.st==='prog'?t('b_prog'):t('b_none')}</span><h3>${x.st==='prog'?t('prog_h'):t('none_h')}</h3><p class="muted">${x.st==='prog'?t('prog_p'):t('none_p')}</p>${x.st==='prog'?`<button type="button" data-act="notify">${t('prog_btn')}</button>`:`<button type="button" data-order="focus">${t('order')}: ${t('svc_focus')} · ${usd(750)} + IVA</button>`}</div>`;
   const buyBtns=[ti<2&&x.st==='ver'?`<button type="button" data-order="focus">${t('svc_focus')} · ${usd(SVC.focus[ti])}</button>`:'',
     x.st==='ver'?'':`<button type="button" class="ghost" data-order="buy">${t('svc_buy')} · ${esc(priceLbl('buy',ti))}</button>`,
@@ -1882,11 +1948,13 @@ const drawDetail=id=>{
     <div style="display:flex;gap:6px;flex-wrap:wrap">${badge(x)}</div><h1 style="margin-top:14px">${esc(tx(x.t))}</h1><p class="muted">${esc(tx(IND[x.ind]))} · ${esc(place(x))} · ${t('founded')} ${x.yr} · ${x.emp} ${t('emp')} · ${esc(tx(TIERS[ti].n))}</p>
     <div class="thumb" style="height:200px;margin:8px 0 24px"><span class="mono" aria-hidden="true" style="font-size:240px;top:-40px">${esc(tx(IND[x.ind])[0])}</span><span>${t('photo')}</span></div>
     <div class="box"><div class="fin"><div><span class="muted">${t('ask')}</span><b>${money(x.p)}</b><span class="crc">${crc(x.p)}</span></div><div><span class="muted">${t('rev')}</span><b>${money(x.rev)}</b></div><div><span class="muted">${t('cf')}</span><b>${money(x.cf)}</b></div><div><span class="muted">${t('pcf')}</span><b>${dec((x.p/x.cf).toFixed(1))}×</b></div></div></div>
+    ${profileBox(x,signed)}
     ${x.lg?`<div class="box" style="border-color:var(--gold)"><span class="kicker">${t('b_leg')} · ${t('st_k')}</span><p class="story">“${esc(tx(x.lg.s))}”</p><p class="small muted" style="margin:0">${esc(t('st_keep'))}</p><div class="keep">${x.lg.keep.map(k=>`<span>${esc(t('kp_'+k))}</span>`).join('')}</div><p class="small" style="margin:14px 0 0"><b>${esc(t('st_stay')(x.lg.stay))}</b></p></div>`:''}
     <div class="box"><h3>${t('about_b')}</h3><p>${esc(tx(x.d))}</p><div class="kv"><span>${t('re')}: ${esc(t('re_o')[x.re])}</span><span>${t('sfin')}: ${esc(t('fin_o')[x.fin])}</span></div></div>
     ${rep}
   </div><aside>
     ${signed?'':`<div class="box"><h3>${t('access_h')}</h3><form id="access" novalidate><div style="display:grid;gap:14px"><div><label for="c_name">${t('f_name')}</label><input id="c_name" required></div><div><label for="c_mail">${t('f_mail')}</label><input id="c_mail" type="email" required></div><div><label for="c_fund">${t('fund')}</label><select id="c_fund">${opts(t('fund_o'))}</select></div><div><label for="c_msg">${t('f_msg')}</label><textarea id="c_msg" rows="3">${esc(t('msg_def'))}</textarea></div><label class="check"><input type="checkbox" id="c_nda"> <span>${t('nda_ck')}</span></label><p class="err" id="accErr" hidden></p><button type="submit">${t('access_btn')}</button></div></form></div>`}
+    ${fitBox(x)}
     <div class="box next"><h3>${t('next_h')}</h3><ol>${t('next').map(s=>`<li>${esc(s)}</li>`).join('')}</ol><p class="small muted" style="margin:12px 0 0">${t('indep')}</p></div>
     <div class="box" style="background:var(--alt)"><h3>${t('buyer_h')}</h3>${x.st==='ver'?`<p class="small muted">${esc(t('reliance')(usd(relPrice(ti))))}</p>`:''}<div style="display:grid;gap:10px">${buyBtns}</div><p class="small muted" style="margin:12px 0 0">USD + 13% IVA.</p></div>
   </aside></div>`;
@@ -2040,7 +2108,7 @@ const drawV5=()=>{
   $('#sellTiers').innerHTML=t('SPL').map(([n,p,s,f,st,k])=>`<div class="${k==='sell'?'hl':''}"><span class="tc-n">${esc(n)}</span><span class="tc-p">${esc(p)}${s?` <small>${esc(s)}</small>`:''}</span>${li(f)}<span class="tc-s">${esc(st)}</span>${k==='check'?`<a class="btn ghost" href="#sucesion/check" style="color:inherit">${esc(sb[k])}</a>`:k==='sell'?`<button type="button" data-order="sell">${esc(sb[k])}</button>`:k==='pc'?`<button type="button" class="ghost" data-pc="1" style="color:inherit">${esc(sb[k])}</button>`:`<a class="btn ghost" href="#sell/form" style="color:inherit">${esc(sb[k])}</a>`}</div>`).join('');
   $('#adCols').innerHTML=t('AD').map(([h,p,d])=>`<div><h3>${esc(h)}</h3><span class="tc-p" style="font-size:26px">${esc(p)}</span><p class="muted small" style="margin:6px 0 0">${esc(d)}</p></div>`).join('');
   document.querySelectorAll('.memTiers').forEach(el=>el.innerHTML=t('MB').map(([n,p,s,f,st,k])=>`<div class="${k==='premium'?'hl':''}"><span class="tc-n">${esc(n)}</span><span class="tc-p">${esc(p)}${s?` <small>${esc(s)}</small>`:''}</span>${li(f)}<span class="tc-s">${esc(st)}</span>${k==='free'?`<a class="btn ghost" href="#herramientas" style="color:inherit">${t('mb_open')}</a>`:`<button type="button" class="${k==='premium'?'':'ghost'}" data-mem="${k}" style="${k==='premium'?'':'color:inherit'}">${t('mb_wait')}</button>`}</div>`).join(''));
-  vals('#vc_own',t('vc_own_o'));vals('#vc_con',t('vc_con_o'));vals('#vc_bk',t('vc_bk_o'));vals('#vc_rv',t('vc_rv_o'));
+  vals('#vc_st',t('st_o'));vals('#vc_own',t('vc_own_o'));vals('#vc_con',t('vc_con_o'));vals('#vc_bk',t('vc_bk_o'));vals('#vc_rv',t('vc_rv_o'));
   if(!$('#vc_rv').dataset.init){$('#vc_rv').value='1';$('#vc_own').value='1';$('#vc_rv').dataset.init=1}
   vals('#l_struct',t('l_struct_o'));vals('#l_law',t('l_law_o'));vals('#s_form',t('s_form_o'));vals('#al_prof',t('al_prof_o'));
   const ck=[...document.querySelectorAll('#l_conds input')].map(i=>i.checked);
@@ -2052,6 +2120,7 @@ const drawV5=()=>{
 const nv=id=>{const v=String($(id).value).replace(/[$\s,₡]/g,'').replace(/(\d)\.(?=\d{3}\b)/g,'$1');const n=parseFloat(v.replace(',','.'));return isFinite(n)?n:0};
 const fx=n=>dec(n.toFixed(1));
 const drawCalc=()=>{
+  const dorm=$('#vc_st')&&$('#vc_st').value==='2';document.querySelectorAll('.vcA').forEach(e=>e.hidden=!dorm);document.querySelectorAll('.vcO').forEach(e=>e.hidden=dorm);if(dorm)return drawAssetCalc();
   const cf=nv('#vc_cf'),rev=nv('#vc_rev');
   if(!cf){$('#calcOut').innerHTML=`<p class="muted" style="margin:0">${esc(t('vc_cf'))}</p>`;return}
   const adj=[[0.3,0,-0.5][+$('#vc_own').value],[0.2,0,-0.4][+$('#vc_con').value],[0.2,0,-0.6][+$('#vc_bk').value],[0.2,0][+$('#vc_rv').value]].reduce((a,b)=>a+b,0);
@@ -2182,6 +2251,145 @@ const initMotion=()=>{
 };
 const countUp=el=>{const b=el.querySelector&&el.querySelector('b[data-c]');if(!b||RM)return;const m=b.dataset.c.match(/^(\d+)(.*)$/);if(!m)return;const end=+m[1],rest=m[2];let s=null;
   const st=ts=>{s=s||ts;const p=Math.min(1,(ts-s)/1400),e=1-Math.pow(1-p,3);b.innerHTML=Math.round(end*e)+rest;if(p<1)requestAnimationFrame(st)};requestAnimationFrame(st)};
+// ---- v8 (2026-12-22): shareholder feedback. Company profile, price vs range, ideal buyer, merger flag.
+// s: 0 operating, 1 operating with decline, 2 dormant/inactive. tr: sales 3 years ago, 2 years ago, as share of last year.
+// res: property, equipment, inventory, brand, permits (1 = transfers with the sale). d: bank debt, Hacienda up to date, CCSS up to date.
+// h: owner hours a week. b: buyer involvement 0 absentee, 1 part-time, 2 full-time operator. rg: Kreativa range as share of asking price.
+const PRO={
+ 1:{s:0,tr:[.86,.93],res:[0,1,1,1,1],d:[1,1,1],h:50,b:2,rg:[.92,1.12],mer:0,sk:['Food production or retail management','Gestión de producción de alimentos o comercio']},
+ 2:{s:0,tr:[.81,.9],res:[1,1,0,1,1],d:[1,1,1],h:30,b:1,rg:[.88,1.04],mer:1,sk:['Hospitality and online distribution','Hotelería y distribución en línea']},
+ 3:{s:0,tr:[.88,.95],res:[0,1,0,1,1],d:[0,1,1],h:40,b:1,rg:[.9,1.08],mer:1,sk:['Health services; a licensed physiotherapist as clinical lead','Servicios de salud; un fisioterapeuta colegiado como director clínico']},
+ 4:{s:0,tr:[.84,.92],res:[0,1,0,1,1],d:[0,1,1],h:35,b:1,rg:[.95,1.15],mer:1,sk:['IT services sales and account management','Venta y gestión de cuentas de servicios de TI']},
+ 5:{s:0,tr:[.9,.96],res:[1,1,1,1,1],d:[1,1,1],h:45,b:2,mer:0,sk:['Coffee sourcing and wholesale','Compra de café y venta mayorista']},
+ 6:{s:1,tr:[1.12,1.05],res:[1,1,1,1,1],d:[0,1,1],h:55,b:2,mer:1,sk:['Retail, purchasing and credit to builders','Comercio, compras y crédito a constructores']},
+ 7:{s:1,tr:[1.1,1.04],res:[0,1,0,1,1],d:[1,1,1],h:45,b:2,rg:[.98,1.18],mer:1,sk:['Field operations and payroll for large teams','Operaciones de campo y planillas de equipos grandes']},
+ 8:{s:0,tr:[.78,.89],res:[0,1,0,1,1],d:[1,1,1],h:40,b:1,mer:0,sk:['Logistics and fleet management','Logística y gestión de flotilla']},
+ 9:{s:0,tr:[.92,.97],res:[1,1,1,1,1],d:[1,1,1],h:50,b:2,mer:1,sk:['Industrial engineering and export sales','Ingeniería industrial y ventas de exportación']},
+ 10:{s:0,tr:[.83,.91],res:[0,1,1,1,0],d:[0,1,1],h:45,b:2,rg:[.86,1.02],mer:0,sk:['Surf instruction and tourism marketing','Instrucción de surf y mercadeo turístico']}
+};
+Object.assign(T.en,{
+st_o:['Operating','Operating, sales declining','Dormant or inactive'],b_mer:'Open to merger',
+pf_k:'Company profile',pf_h:'The state of the company',pf_stat:'Company status',pf_yrs:n=>`${n} years in business`,
+pf_prod:'Production',pf_res:'Resources that transfer with the sale',pf_ppl:'People',pf_debt:'Debts and commitments',
+pf_tr:'Sales, last three years',pf_up:'Growing',pf_down:'Declining',pf_flat:'Stable',
+res_o:['Property','Equipment','Inventory','Brand and domain','Permits and licences'],
+debt_o:['Bank debt','Hacienda up to date','CCSS up to date'],yes:'Yes',no:'No',
+pf_hc:n=>n<10?'Fewer than 10 staff':n<25?'10 to 24 staff':n<50?'25 to 49 staff':'50 staff or more',
+pf_hrs:h=>`Owner works about ${h} hours a week`,
+pf_lock:'Exact figures, the full resource list and debt amounts open after you sign the NDA.',
+pf_open:'Shown in full because you signed the NDA. Demo figures.',
+px_h:'Asking price and Kreativa range',px_lbl:['Below the Kreativa range','Inside the Kreativa range','Above the Kreativa range'],
+px_p:'The seller sets the price. Kreativa gives an independent value range, never the price.',px_lock:'The range itself is shown after the NDA.',
+px_none:'No Kreativa range yet: this company has not been reviewed.',px_rg:'Kreativa range',
+bf_h:'Ideal buyer',bf_inv:'Involvement needed',bf_inv_o:['Absentee owner with a manager in place','Part-time owner','Full-time owner-operator'],
+bf_sk:'Skills that help',bf_cash:'Cash needed at close',bf_cash_v:(a,f)=>`About ${a}${f?', less with seller financing':''}`,bf_stay:'Owner stays for the handover (months)',
+bf_p:'The successor bank uses this profile to show the company only to buyers it suits.',
+s_hrs:'Hours a week you work in the business',s_debt_h:'Tick what applies. Amounts are asked later, in private.',
+s_bf_h:'Who would suit your company best? This helps us introduce it only to the right people.',s_skills_ph:'For example: retail management, food safety',
+s_mer:'I would also consider merging with a compatible company',
+ck_mer:'Would you consider merging with a compatible company?',ck_mer_o:['Yes','Maybe','No'],ck_mer_h:'Not scored. A competitor, supplier or complementary business could keep your staff, clients and name alive.',
+ck_mer_r:'You are open to a merger. When a compatible company appears, we will ask you first. Kreativa assesses both sides on the same template; each side\'s lawyer and notary handle the deal.',
+bk_mer:'I also own a company and would consider merging it with a compatible one',
+vc_st_h:'A dormant or inactive company is valued on its assets, not on cash flow.',vc_as:'Market value of assets that transfer (property, equipment, inventory, permits, brand)',vc_as_h:'Property or heavy equipment needs a formal appraisal by a CFIA-registered appraiser.',vc_li:'Debts and liabilities that stay with the company',
+vc_ar:'Adjusted net assets',vc_ar_p:'Assets at 80 to 100% of market value, less debts and liabilities. An indicative figure for discussion, not an appraisal.'
+});
+Object.assign(T.es,{
+st_o:['En operación','En operación, ventas a la baja','Inactiva o latente'],b_mer:'Abierta a fusión',
+pf_k:'Ficha de la empresa',pf_h:'El estado de la empresa',pf_stat:'Estado de la empresa',pf_yrs:n=>`${n} años en operación`,
+pf_prod:'Producción',pf_res:'Recursos que se traspasan con la venta',pf_ppl:'Personas',pf_debt:'Deudas y compromisos',
+pf_tr:'Ventas, últimos tres años',pf_up:'Creciendo',pf_down:'A la baja',pf_flat:'Estable',
+res_o:['Inmueble','Equipo','Inventario','Marca y dominio','Permisos y licencias'],
+debt_o:['Deuda bancaria','Hacienda al día','CCSS al día'],yes:'Sí',no:'No',
+pf_hc:n=>n<10?'Menos de 10 colaboradores':n<25?'De 10 a 24 colaboradores':n<50?'De 25 a 49 colaboradores':'50 colaboradores o más',
+pf_hrs:h=>`El dueño trabaja unas ${h} horas por semana`,
+pf_lock:'Las cifras exactas, la lista completa de recursos y los montos de las deudas se abren al firmar el NDA.',
+pf_open:'Se muestra completo porque firmó el NDA. Cifras de demostración.',
+px_h:'Precio pedido y rango Kreativa',px_lbl:['Por debajo del rango Kreativa','Dentro del rango Kreativa','Por encima del rango Kreativa'],
+px_p:'El vendedor fija el precio. Kreativa da un rango de valor independiente, nunca el precio.',px_lock:'El rango se muestra después del NDA.',
+px_none:'Aún sin rango Kreativa: esta empresa no ha sido revisada.',px_rg:'Rango Kreativa',
+bf_h:'Comprador ideal',bf_inv:'Dedicación necesaria',bf_inv_o:['Dueño ausente con gerente en el puesto','Dueño a medio tiempo','Dueño que la opera a tiempo completo'],
+bf_sk:'Habilidades que ayudan',bf_cash:'Efectivo necesario al cierre',bf_cash_v:(a,f)=>`Cerca de ${a}${f?', menos con financiamiento del vendedor':''}`,bf_stay:'El dueño se queda para el traspaso (meses)',
+bf_p:'El banco de sucesores usa este perfil para mostrar la empresa solo a compradores a los que les calza.',
+s_hrs:'Horas por semana que trabaja en la empresa',s_debt_h:'Marque lo que aplica. Los montos se piden después, en privado.',
+s_bf_h:'¿A quién le calzaría mejor su empresa? Así la presentamos solo a las personas adecuadas.',s_skills_ph:'Por ejemplo: gestión de comercio, inocuidad de alimentos',
+s_mer:'También consideraría fusionarme con una empresa compatible',
+ck_mer:'¿Consideraría fusionarse con una empresa compatible?',ck_mer_o:['Sí','Tal vez','No'],ck_mer_h:'No suma puntos. Un competidor, proveedor o negocio complementario podría mantener vivos a su equipo, sus clientes y su nombre.',
+ck_mer_r:'Usted está abierto a una fusión. Cuando aparezca una empresa compatible, le consultaremos primero. Kreativa evalúa a ambas partes con la misma plantilla; el abogado y el notario de cada lado llevan el negocio.',
+bk_mer:'También tengo una empresa y consideraría fusionarla con una compatible',
+vc_st_h:'Una empresa inactiva o latente se valora por sus activos, no por su flujo de caja.',vc_as:'Valor de mercado de los activos que se traspasan (inmueble, equipo, inventario, permisos, marca)',vc_as_h:'Un inmueble o equipo pesado requiere un avalúo formal de un perito inscrito en el CFIA.',vc_li:'Deudas y pasivos que quedan en la empresa',
+vc_ar:'Activos netos ajustados',vc_ar_p:'Activos entre el 80 y el 100% de su valor de mercado, menos deudas y pasivos. Cifra indicativa para conversar, no un avalúo.'
+});
+const rng=(lo,hi)=>{const r=v=>{const p=Math.pow(10,Math.floor(Math.log10(v))-1);return Math.round(v/p)*p};return `${money(r(lo))} – ${money(r(hi))}`};
+const profileBox=(x,signed)=>{
+  const P=PRO[x.id];if(!P)return '';
+  const yrs=2026-x.yr,s=[P.tr[0]*x.rev,P.tr[1]*x.rev,x.rev],dir=s[2]>s[0]*1.04?'up':s[2]<s[0]*.96?'down':'flat';
+  const mx=Math.max(...s),yrsL=['2024','2025','2026'];
+  const bars=`<div class="trend" role="img" aria-label="${esc(t('pf_tr'))}">${s.map((v,i)=>`<div><i style="height:${Math.max(10,Math.round((v-mx*.7)/(mx*.3)*100))}%"></i><span>${yrsL[i]}</span>${signed?`<b>${money(v)}</b>`:''}</div>`).join('')}</div>`;
+  const yn=(v,good)=>`<span class="yn ${v?'y':'n'}${good===undefined?'':v===good?' ok':' warn'}">${v?t('yes'):t('no')}</span>`;
+  const range=P.rg&&x.st==='ver'?(()=>{const lo=x.p*P.rg[0],hi=x.p*P.rg[1],pos=x.p<lo?0:x.p>hi?2:1;
+    const a=Math.min(lo,x.p)*.85,b=Math.max(hi,x.p)*1.12,pc=v=>((v-a)/(b-a)*100).toFixed(1);
+    return `<div class="pr"><div class="bar2"><span class="rg" style="left:${pc(lo)}%;width:${(pc(hi)-pc(lo)).toFixed(1)}%"></span><span class="pt" style="left:${pc(x.p)}%"></span></div><p class="small" style="margin:10px 0 2px"><b class="gold">${t('px_lbl')[pos]}</b>${signed?` · ${t('px_rg')}: ${rng(lo,hi)}`:''}</p><p class="small muted" style="margin:0">${t('px_p')} ${signed?'':t('px_lock')}</p></div>`})()
+    :`<p class="small muted" style="margin:0">${t('px_none')} ${t('px_p')}</p>`;
+  return `<div class="box pfbox"><span class="kicker">${t('pf_k')}</span><h3>${t('pf_h')}</h3>
+  <div class="pfgrid">
+   <div><h4>${t('pf_stat')}</h4><p><span class="stdot s${P.s}"></span>${t('st_o')[P.s]}</p><p class="small muted">${esc(t('pf_yrs')(yrs))}</p></div>
+   <div><h4>${t('pf_prod')}</h4>${bars}<p class="small"><span class="arrow ${dir}">${dir==='up'?'↗':dir==='down'?'↘':'→'}</span> ${t('pf_'+dir)}</p></div>
+   <div><h4>${t('pf_res')}</h4><ul class="pfl">${t('res_o').map((r,i)=>`<li><span>${esc(r)}</span>${yn(P.res[i])}</li>`).join('')}</ul></div>
+   <div><h4>${t('pf_ppl')}</h4><p>${signed?`${x.emp} ${t('emp')}`:esc(t('pf_hc')(x.emp))}</p><p class="small muted">${esc(t('pf_hrs')(P.h))}</p></div>
+   <div><h4>${t('pf_debt')}</h4><ul class="pfl">${t('debt_o').map((r,i)=>`<li><span>${esc(r)}</span>${yn(P.d[i],i?1:0)}</li>`).join('')}</ul></div>
+   <div><h4>${t('px_h')}</h4>${range}</div>
+  </div><p class="small muted" style="margin:14px 0 0">${signed?t('pf_open'):t('pf_lock')}</p></div>`;
+};
+const fitBox=x=>{const P=PRO[x.id];if(!P)return '';
+  const stay=x.lg?x.lg.stay:3,f=x.fin>0;
+  return `<div class="box fitbox"><span class="kicker">${t('bf_h')}</span><dl class="pfd">
+  <dt>${t('bf_inv')}</dt><dd>${esc(t('bf_inv_o')[P.b])}</dd>
+  <dt>${t('bf_sk')}</dt><dd>${esc(tx(P.sk))}</dd>
+  <dt>${t('bf_cash')}</dt><dd>${esc(t('bf_cash_v')(money(Math.round(x.p*(f?.3:.4)/1000)*1000),f))}</dd>
+  <dt>${t('bf_stay')}</dt><dd>${stay}</dd>
+  ${P.mer?`<dt>${t('b_mer')}</dt><dd>${t('yes')}</dd>`:''}</dl><p class="small muted" style="margin:10px 0 0">${t('bf_p')}</p></div>`};
+const drawAssetCalc=()=>{const as=nv('#vc_as'),li=nv('#vc_li'),lo=Math.max(0,as*.8-li),hi=Math.max(0,as-li);
+  $('#calcOut').innerHTML=`<span class="kicker" style="margin:0">${t('vc_ar')}</span><span class="big">${money(lo)} – ${money(hi)}</span><p class="muted small" style="margin:2px 0 14px">${crc(lo)} – ${crc(hi).replace('≈ ','')}</p><p class="small muted" style="margin:0 0 16px">${t('vc_ar_p')}</p><button type="button" data-order="buy">${t('vc_cta')}</button>`};
+const drawV8=()=>{
+  const sel=(id,a)=>{const e=$(id);if(e)keepSel(e,opts(a))};
+  sel('#s_stat',t('st_o'));sel('#s_inv2',t('bf_inv_o'));
+  const box=(id,a,p)=>{const e=$(id);if(!e)return;const on=[...e.querySelectorAll('input:checked')].map(i=>i.value);e.innerHTML=a.map((r,i)=>`<label class="check"><input type="checkbox" name="${p}" value="${i}" ${on.includes(String(i))?'checked':''}> <span>${esc(r)}</span></label>`).join('')};
+  box('#s_res',t('res_o'),'sres');box('#s_debt',t('debt_o'),'sdebt');
+  const m=$('#ckMer');if(m){const v=document.querySelector('input[name=qmer]:checked')?.value;m.innerHTML=t('ck_mer_o').map((o,i)=>`<label><input type="radio" name="qmer" value="${i}" ${v===String(i)?'checked':''}>${esc(o)}</label>`).join('')}
+  if($('#vc_st')){keepSel($('#vc_st'),opts(t('st_o')));if(typeof drawCalc==='function')drawCalc()}
+};
+$('#chkForm').addEventListener('submit',()=>{const v=document.querySelector('input[name=qmer]:checked')?.value;const o=$('#chkOut .box');if(o&&(v==='0'||v==='1'))o.insertAdjacentHTML('beforeend',`<div class="flag" style="margin-top:12px;border-color:var(--gold)">${esc(t('ck_mer_r'))}</div>`)});
+// findings page (approved 2026-12-22) and get-ready-to-sell service (approved 2026-12-22)
+Object.assign(T.en,{
+fg_k:'Findings page',fg_h:'Every review opens with one page',
+fg_g:[['Resolve before closing','Can be fixed, with the proof that clears it'],['Known risks that remain','Cannot be cleared; the buyer weighs them in the decision and the price'],['Not reviewed','Outside the scope, or documents were not provided']],
+fg_nr:'Physical stock count (not ordered; available as an add-on)',
+fg_ex:[['CCSS employer debt','Proof of payment and a clean CCSS check'],['One customer is 45% of sales','Weighed in the price and the handover plan'],['Stock count at a second site','Not ordered; the buyer can add it']],
+fg_p:'A buyer sees in one minute what must be fixed, what stays, and what nobody looked at.',
+rp_k:'Get it ready to sell',rp_h:'Like fixing up a house <em>before you list it.</em>',
+rp_p:'The private assessment gives you a list of fixes. We turn it into a 3 to 12 month preparation plan, and professionals from our network do the work, so your company sells faster and for more.',
+rp_s:[['Preparation plan','From your fix list: what to correct, in what order, who does it and what it costs.'],['Books and taxes','A CPA cleans up the books. Hacienda and CCSS debts are regularised.'],['Legal house in order','A lawyer updates corporate books, contracts, permits and the beneficial-owner filing.'],['Less dependence on you','You document key procedures and name a second-in-command, so the company can run without you.']],
+rp_price:'Preparation plan $750, then $450 a month for coordination. Professionals\' work at fixed fees agreed up front. No fee tied to the sale price. Indicative prices.',
+rp_ind:'Independence: Kreativa never reviews its own fixes. The final assessment that buyers rely on is signed by a CPA and a lawyer who did not do the work, and it states the dates Kreativa advised your company.',
+rp_btn:'Start with the private assessment'
+});
+Object.assign(T.es,{
+fg_k:'Página de hallazgos',fg_h:'Cada revisión abre con una sola página',
+fg_g:[['Resolver antes del cierre','Se puede corregir, con la prueba que lo cierra'],['Riesgos conocidos que permanecen','No se pueden eliminar; el comprador los pondera en la decisión y el precio'],['No revisado','Fuera del alcance, o no se entregaron documentos']],
+fg_nr:'Conteo físico de inventario (no contratado; disponible como complemento)',
+fg_ex:[['Deuda patronal con la CCSS','Comprobante de pago y constancia de la CCSS al día'],['Un cliente es el 45% de las ventas','Se pondera en el precio y en el plan de traspaso'],['Inventario en una segunda sede','No contratado; el comprador puede agregarlo']],
+fg_p:'Un comprador ve en un minuto qué debe corregirse, qué permanece y qué no revisó nadie.',
+rp_k:'Prepárela para vender',rp_h:'Como arreglar una casa <em>antes de venderla.</em>',
+rp_p:'La evaluación privada le da una lista de correcciones. La convertimos en un plan de preparación de 3 a 12 meses, y profesionales de nuestra red hacen el trabajo, para que su empresa se venda más rápido y por más.',
+rp_s:[['Plan de preparación','A partir de su lista: qué corregir, en qué orden, quién lo hace y cuánto cuesta.'],['Contabilidad e impuestos','Un contador ordena la contabilidad. Se regularizan las deudas con Hacienda y la CCSS.'],['La casa legal en orden','Un abogado actualiza libros legales, contratos, permisos y la declaración de beneficiarios finales.'],['Menos dependencia de usted','Usted documenta los procesos clave y nombra a un segundo al mando, para que la empresa funcione sin usted.']],
+rp_price:'Plan de preparación $750, luego $450 al mes de coordinación. El trabajo de los profesionales a tarifa fija acordada de antemano. Ningún cobro ligado al precio de venta. Precios indicativos.',
+rp_ind:'Independencia: Kreativa nunca revisa sus propias correcciones. La evaluación final en la que confían los compradores la firman un contador y un abogado que no hicieron el trabajo, e indica las fechas en que Kreativa asesoró a su empresa.',
+rp_btn:'Empezar con la evaluación privada'
+});
+const findingsHtml=x=>{const g=[[],[],[]];x.flags.forEach(([s,f])=>g[s==='hi'?0:1].push(tx(f)));g[2].push(t('fg_nr'));
+  return `<div class="fgp"><span class="kicker" style="margin:0 0 8px">${t('fg_k')}</span>${t('fg_g').map(([h,p],i)=>`<div class="fg fg${i}"><div class="fgh"><b>${esc(h)}</b><span>${esc(p)}</span></div>${g[i].length?g[i].map(f=>`<div class="fgi">${esc(f)}</div>`).join(''):`<div class="fgi muted">—</div>`}</div>`).join('')}</div>`};
+const drawFg=()=>{const e=$('#fgSample');if(e)e.innerHTML=t('fg_g').map(([h,p],i)=>`<div class="fg fg${i}"><div class="fgh"><b>${esc(h)}</b><span>${esc(p)}</span></div><div class="fgi"><b>${esc(t('fg_ex')[i][0])}</b> · ${esc(t('fg_ex')[i][1])}</div></div>`).join('');
+  const r=$('#rpSteps');if(r)r.innerHTML=t('rp_s').map(([h,p],i)=>`<div><span class="rpn">0${i+1}</span><h3>${esc(h)}</h3><p class="muted small" style="margin:0">${esc(p)}</p></div>`).join('')};
 
 // router
 let prevView=null;
@@ -2199,10 +2407,10 @@ const route=()=>{const h=location.hash.slice(1)||'home';let [v,anchor]=h.split('
 addEventListener('hashchange',route);
 $('#menu').addEventListener('click',()=>{const o=$('#mainnav').classList.toggle('open');$('#menu').setAttribute('aria-expanded',String(o))});
 
-const render=()=>{applyStatic();drawV6();fillSelects();drawHome();drawLeg();drawV5();drawRisk();drawHow();showStep();priceHelp();
+const render=()=>{applyStatic();drawV6();drawV8();drawFg();fillSelects();drawHome();drawLeg();drawV5();drawRisk();drawHow();showStep();priceHelp();
   const h=location.hash.slice(1);if(h.startsWith('listing-'))drawDetail(curId);if(h.startsWith('buy'))drawList()};
 $('#langBtn').addEventListener('click',()=>{lang=lang==='en'?'es':'en';try{localStorage.setItem('kv-lang',lang)}catch(e){}render()});
-applyStatic();fillSelects();F.s.value='new';drawHome();drawLeg();drawV5();drawV6();drawRisk();drawHow();showStep();route();initMotion();
+applyStatic();fillSelects();F.s.value='new';drawHome();drawLeg();drawV5();drawV6();drawV8();drawFg();drawRisk();drawHow();showStep();route();initMotion();
 }
 </script>
 </body></html>
